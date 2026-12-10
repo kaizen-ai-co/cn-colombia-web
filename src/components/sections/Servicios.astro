@@ -1,0 +1,23 @@
+---
+import type { z } from "astro/zod";
+import type { serviciosSchema } from "@/content/schemas";
+
+type Props = z.infer<typeof serviciosSchema>;
+const { id, heading, items } = Astro.props;
+---
+
+<section class="seccion" id={id} aria-labelledby={`${id}-titulo`}>
+  <div class="contenedor">
+    <div class="cabeza-seccion">
+      <h2 id={`${id}-titulo`}>{heading}</h2>
+    </div>
+    <ul class="servicios">
+      {items.map((s) => (
+        <li>
+          <h3>{s.titulo}</h3>
+          <p>{s.texto}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

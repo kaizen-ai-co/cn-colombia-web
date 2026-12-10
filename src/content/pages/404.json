@@ -1,0 +1,19 @@
+{
+  "title": "Página no encontrada",
+  "description": "La dirección que busca no existe o cambió.",
+  "noindex": true,
+  "sections": [
+    {
+      "type": "texto",
+      "id": "no-encontrada",
+      "heading": "No encontramos esta página",
+      "parrafos": [
+        "Puede que el enlace esté mal escrito o que la página haya cambiado de dirección."
+      ],
+      "cta": {
+        "label": "Volver al inicio",
+        "href": "/"
+      }
+    }
+  ]
+}

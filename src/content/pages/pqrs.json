@@ -1,0 +1,23 @@
+{
+  "title": "Peticiones, quejas y reclamos",
+  "description": "Peticiones, quejas y reclamos de CN Colombia Viajes y Turismo S.A.S.",
+  "sections": [
+    {
+      "type": "texto",
+      "id": "pqrs",
+      "heading": "Peticiones, quejas y reclamos",
+      "estado": {
+        "status": "pendiente",
+        "label": "Texto legal pendiente del cliente"
+      },
+      "parrafos": [
+        "Aquí irá el canal para radicar peticiones, quejas y reclamos, con sus tiempos de respuesta.",
+        "El texto definitivo lo entrega el cliente, revisado por su asesor legal. Mientras tanto, puede escribirnos por WhatsApp para cualquier consulta."
+      ],
+      "cta": {
+        "label": "Volver al inicio",
+        "href": "/"
+      }
+    }
+  ]
+}

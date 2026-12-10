@@ -1,0 +1,24 @@
+---
+import type { z } from "astro/zod";
+import type { textoSchema } from "@/content/schemas";
+import Estado from "@/components/ui/Estado.astro";
+
+type Props = z.infer<typeof textoSchema> & { headingLevel?: 1 | 2 };
+const { id, heading, estado, parrafos, cta, headingLevel = 1 } = Astro.props;
+const Titulo = headingLevel === 1 ? "h1" : "h2";
+---
+
+<section class="seccion texto" id={id} aria-labelledby={`${id}-titulo`}>
+  <div class="contenedor">
+    <Titulo id={`${id}-titulo`}>{heading}</Titulo>
+    {estado && <Estado {...estado} />}
+    {parrafos.map((p) => <p>{p}</p>)}
+    {cta && (
+      <div>
+        <a class="boton boton--verde" href={cta.href}>
+          {cta.label}
+        </a>
+      </div>
+    )}
+  </div>
+</section>

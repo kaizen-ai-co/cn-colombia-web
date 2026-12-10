@@ -1,0 +1,26 @@
+---
+import type { Imagen } from "@/content/schemas";
+
+interface Props extends Imagen {
+  class?: string;
+  lazy?: boolean;
+  prioridad?: boolean;
+  parallax?: number;
+}
+
+const { src, srcset, sizes, alt, width, height, lazy = true, prioridad = false, parallax } = Astro.props;
+---
+
+<img
+  class={Astro.props.class}
+  src={src}
+  srcset={srcset}
+  sizes={srcset ? sizes : undefined}
+  alt={alt}
+  width={width}
+  height={height}
+  loading={lazy && !prioridad ? "lazy" : undefined}
+  decoding="async"
+  fetchpriority={prioridad ? "high" : undefined}
+  data-parallax={parallax}
+/>

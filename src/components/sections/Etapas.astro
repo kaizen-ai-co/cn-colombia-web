@@ -1,0 +1,30 @@
+---
+import type { z } from "astro/zod";
+import type { etapasSchema } from "@/content/schemas";
+
+type Props = z.infer<typeof etapasSchema>;
+const { id, heading, intro, pasos, cta } = Astro.props;
+const ultimo = pasos.length - 1;
+---
+
+<section class="seccion" id={id} aria-labelledby={`${id}-titulo`}>
+  <div class="contenedor">
+    <div class="cabeza-seccion">
+      <h2 id={`${id}-titulo`}>{heading}</h2>
+      <p class="entrada">{intro}</p>
+    </div>
+    <ol class="etapas">
+      {pasos.map((paso, i) => (
+        <li>
+          <h3>{paso.titulo}</h3>
+          <p>{paso.texto}</p>
+          {i === ultimo && (
+            <a class="boton boton--linea" href={cta.href}>
+              {cta.label}
+            </a>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

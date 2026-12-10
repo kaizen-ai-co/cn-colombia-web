@@ -1,0 +1,9 @@
+---
+/** Etiqueta de estado honesto: Disponible / Prototipo / Pendiente. El texto llega del contenido. */
+import type { Estado } from "@/content/schemas";
+
+type Props = Estado;
+const { status, label } = Astro.props;
+---
+
+<span class={`estado estado--${status}`}>{label}</span>

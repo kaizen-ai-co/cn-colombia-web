@@ -1,0 +1,23 @@
+{
+  "title": "Política de tratamiento de datos",
+  "description": "Política de tratamiento de datos de CN Colombia Viajes y Turismo S.A.S.",
+  "sections": [
+    {
+      "type": "texto",
+      "id": "politica-de-datos",
+      "heading": "Política de tratamiento de datos",
+      "estado": {
+        "status": "pendiente",
+        "label": "Texto legal pendiente del cliente"
+      },
+      "parrafos": [
+        "Aquí irá la política de tratamiento de datos personales de CN Colombia Viajes y Turismo S.A.S., conforme a la Ley 1581 de 2012.",
+        "El texto definitivo lo entrega el cliente, revisado por su asesor legal. Mientras tanto, puede escribirnos por WhatsApp para cualquier consulta."
+      ],
+      "cta": {
+        "label": "Volver al inicio",
+        "href": "/"
+      }
+    }
+  ]
+}

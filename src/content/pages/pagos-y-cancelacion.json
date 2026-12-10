@@ -1,0 +1,23 @@
+{
+  "title": "Condiciones de pago y cancelación",
+  "description": "Condiciones de pago y cancelación de CN Colombia Viajes y Turismo S.A.S.",
+  "sections": [
+    {
+      "type": "texto",
+      "id": "pagos-y-cancelacion",
+      "heading": "Condiciones de pago y cancelación",
+      "estado": {
+        "status": "pendiente",
+        "label": "Texto legal pendiente del cliente"
+      },
+      "parrafos": [
+        "Aquí irán los medios de pago, los plazos y las condiciones de cambio, cancelación y reembolso.",
+        "El texto definitivo lo entrega el cliente, revisado por su asesor legal. Mientras tanto, puede escribirnos por WhatsApp para cualquier consulta."
+      ],
+      "cta": {
+        "label": "Volver al inicio",
+        "href": "/"
+      }
+    }
+  ]
+}

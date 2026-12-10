@@ -1,0 +1,23 @@
+{
+  "title": "Términos y condiciones de viaje",
+  "description": "Términos y condiciones de viaje de CN Colombia Viajes y Turismo S.A.S.",
+  "sections": [
+    {
+      "type": "texto",
+      "id": "terminos-y-condiciones",
+      "heading": "Términos y condiciones de viaje",
+      "estado": {
+        "status": "pendiente",
+        "label": "Texto legal pendiente del cliente"
+      },
+      "parrafos": [
+        "Aquí irán los términos y condiciones que aplican a los planes, tiquetes y servicios que vende la agencia.",
+        "El texto definitivo lo entrega el cliente, revisado por su asesor legal. Mientras tanto, puede escribirnos por WhatsApp para cualquier consulta."
+      ],
+      "cta": {
+        "label": "Volver al inicio",
+        "href": "/"
+      }
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+import { z } from "astro/zod";
+
+/** Esquemas del contenido. Todo texto, precio, lista o imagen visible pasa por aquí. */
+
+export const linkSchema = z.object({
+  label: z.string().min(1),
+  href: z.string().min(1),
+});
+
+export const imageSchema = z.object({
+  src: z.string().min(1),
+  srcset: z.string().optional(),
+  sizes: z.string().optional(),
+  alt: z.string(), // "" solo si la imagen es decorativa
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+});
+
+/** Estado honesto de cada función: Disponible / Prototipo / Pendiente. */
+export const featureStatus = z.enum(["disponible", "prototipo", "pendiente"]);
+export const estadoSchema = z.object({ status: featureStatus, label: z.string().min(1) });
+
+export const siteConfigSchema = z.object({
+  name: z.string().min(1),
+  url: z.url(),
+  /** false mientras el sitio sea vista previa: agrega noindex a todas las páginas. */
+  indexar: z.boolean().default(true),
+  lang: z.string().default("es"),
+  locale: z.string().default("es_CO"),
+  description: z.string().min(1).max(160),
+  ogImage: imageSchema,
+  skipLinkLabel: z.string().min(1),
+  menuLabel: z.string().min(1),
+  logo: imageSchema,
+  nav: z.array(linkSchema),
+  headerCta: linkSchema,
+  barraMovil: linkSchema,
+  whatsapp: z.object({
+    numero: z.string().regex(/^\d{10,15}$/), // ficticio hasta que el cliente entregue el real
+    plantilla: z.string().min(1), // admite {destino}, {mes} y {viajeros}
+    errorFaltan: z.string().min(1), // admite {faltan}
+    faltaDestino: z.string().min(1),
+    faltaConsentimiento: z.string().min(1),
+    conector: z.string().min(1),
+    listo: z.string().min(1),
+    abrir: z.string().min(1),
+  }),
+  movimiento: z.object({
+    reducir: z.string().min(1),
+    activar: z.string().min(1),
+    sistema: z.string().min(1),
+  }),
+  footer: z.object({
+    logo: imageSchema,
+    empresa: z.object({ heading: z.string().min(1), datos: z.array(z.string().min(1)).min(1) }),
+    legal: z.object({ heading: z.string().min(1), links: z.array(linkSchema).min(1) }),
+    avisos: z.array(z.string().min(1)),
+    nota: z.string().min(1),
+    creditos: z.string().min(1),
+  }),
+});
+
+// ---- Secciones (una por componente en src/components/sections) ----
+
+const base = { id: z.string().regex(/^[a-z0-9-]+$/) };
+
+export const portadaSchema = z.object({
+  type: z.literal("portada"),
+  ...base,
+  heading: z.string().min(1),
+  intro: z.string().min(1),
+  imagen: imageSchema,
+  pie: z.string().min(1),
+  cotizar: z.object({
+    heading: z.string().min(1),
+    estado: estadoSchema,
+    destino: z.object({ label: z.string().min(1), placeholder: z.string() }),
+    mes: z.object({ label: z.string().min(1), opciones: z.array(z.string().min(1)).min(1) }),
+    viajeros: z.object({
+      label: z.string().min(1),
+      opciones: z.array(z.string().min(1)).min(1),
+      seleccionado: z.string().min(1),
+    }),
+    consentimiento: z.string().min(1),
+    enviar: z.string().min(1),
+  }),
+});
+
+export const confianzaSchema = z.object({
+  type: z.literal("confianza"),
+  ...base,
+  ariaLabel: z.string().min(1),
+  sello: imageSchema,
+  datos: z
+    .array(
+      z.object({
+        titulo: z.string().min(1),
+        texto: z.string().min(1),
+        enlace: linkSchema.optional(),
+      }),
+    )
+    .min(1),
+});
+
+export const etapasSchema = z.object({
+  type: z.literal("etapas"),
+  ...base,
+  heading: z.string().min(1),
+  intro: z.string().min(1),
+  pasos: z.array(z.object({ titulo: z.string().min(1), texto: z.string().min(1) })).min(2),
+  cta: linkSchema,
+});
+
+const fichaSchema = z.object({
+  lugar: z.string().min(1),
+  titulo: z.string().min(1),
+  texto: z.string().min(1),
+  imagen: imageSchema,
+  dias: z.array(z.object({ dia: z.string().min(1), texto: z.string().min(1) })).default([]),
+  valor: z.object({ label: z.string().min(1), monto: z.string().min(1) }), // «Por definir» hasta aprobación
+  cta: linkSchema.optional(),
+});
+
+export const destinosSchema = z.object({
+  type: z.literal("destinos"),
+  ...base,
+  heading: z.string().min(1),
+  intro: z.string().min(1),
+  estado: estadoSchema,
+  fichas: z.array(fichaSchema).min(1),
+});
+
+export const serviciosSchema = z.object({
+  type: z.literal("servicios"),
+  ...base,
+  heading: z.string().min(1),
+  items: z.array(z.object({ titulo: z.string().min(1), texto: z.string().min(1) })).min(1),
+});
+
+export const asesorSchema = z.object({
+  type: z.literal("asesor"),
+  ...base,
+  heading: z.string().min(1),
+  retrato: z.object({ ariaLabel: z.string().min(1), estado: estadoSchema }),
+  cita: z.string().min(1),
+  firma: z.string().min(1),
+});
+
+export const exteriorSchema = z.object({
+  type: z.literal("exterior"),
+  ...base,
+  heading: z.string().min(1),
+  intro: z.string().min(1),
+  horarios: z.array(z.object({ lugar: z.string().min(1), detalle: z.string().min(1) })).min(1),
+  cta: linkSchema,
+  globo: z.object({
+    ariaLabel: z.string().min(1),
+    miami: z.string().min(1),
+    madrid: z.string().min(1),
+    bogota: z.string().min(1),
+    bogotaSub: z.string().min(1),
+  }),
+});
+
+export const cierreSchema = z.object({
+  type: z.literal("cierre"),
+  ...base,
+  heading: z.string().min(1),
+  texto: z.string().min(1),
+  cta: linkSchema,
+});
+
+/** Páginas de texto (legales, 404): encabezado, estado y párrafos. */
+export const textoSchema = z.object({
+  type: z.literal("texto"),
+  ...base,
+  heading: z.string().min(1),
+  estado: estadoSchema.optional(),
+  parrafos: z.array(z.string().min(1)).min(1),
+  cta: linkSchema.optional(),
+});
+
+export const sectionSchema = z.discriminatedUnion("type", [
+  portadaSchema,
+  confianzaSchema,
+  etapasSchema,
+  destinosSchema,
+  serviciosSchema,
+  asesorSchema,
+  exteriorSchema,
+  cierreSchema,
+  textoSchema,
+]);
+
+export const pageSchema = z.object({
+  title: z.string().min(1).max(60),
+  description: z.string().min(1).max(160),
+  ogImage: imageSchema.optional(),
+  noindex: z.boolean().default(false),
+  sections: z.array(sectionSchema).min(1),
+});
+
+export type SiteConfig = z.infer<typeof siteConfigSchema>;
+export type Section = z.infer<typeof sectionSchema>;
+export type FeatureStatus = z.infer<typeof featureStatus>;
+export type Estado = z.infer<typeof estadoSchema>;
+export type Imagen = z.infer<typeof imageSchema>;

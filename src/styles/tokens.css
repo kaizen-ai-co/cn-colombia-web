@@ -1,0 +1,55 @@
+/*
+ * Tokens de marca de CN Colombia Viajes y Turismo — ÚNICA fuente de identidad visual.
+ * Origen: manual de marca, ed. 2 (págs. 22–25). Ningún componente usa hex, fuentes ni radios sueltos.
+ * Verifica con `npm run contrast` (también corre dentro de `npm run check`).
+ */
+:root {
+  /* Paleta del manual */
+  --k-cn-noche: #1c2541;
+  --k-cn-oceano: #4c82aa; /* solo superficies, texto grande y acentos (4,13:1 sobre blanco) */
+  --k-cn-oceano-texto: #3a6a8e; /* océano oscurecido para texto: 5,05:1 sobre arena */
+  --k-cn-cielo: #9ccbe8;
+  --k-cn-verde: #8cc65e; /* acento; texto encima siempre en noche (7,45:1) */
+  --k-cn-verde-claro: #9dd170; /* hover del botón verde */
+  --k-cn-pizarra: #2d3e46;
+  --k-cn-arena: #f4efe6;
+  --k-cn-arena-2: #ebe4d6;
+  --k-cn-borde-campo: #8f8778; /* borde de campos: 3,3:1 sobre blanco */
+  --k-cn-blanco: #ffffff;
+  --k-cn-texto-oscuro: #dfe8f1; /* texto sobre noche */
+  --k-cn-pie-texto: #c9d6e3; /* texto del pie sobre noche */
+
+  /* Puente con los nombres de la plantilla (Tailwind y scripts de control) */
+  --k-color-bg: #f4efe6;
+  --k-color-surface: #ffffff;
+  --k-color-fg: #2d3e46;
+  --k-color-muted: #3a6a8e;
+  --k-color-border: #ebe4d6;
+  --k-color-primary: #1c2541;
+  --k-color-primary-fg: #ffffff;
+  --k-color-accent: #8cc65e;
+  --k-color-accent-fg: #1c2541;
+  --k-color-focus: #3a6a8e;
+  --k-color-danger: #9b2c1f;
+  --k-color-success: #2f6f1f;
+
+  /* Estado honesto de funciones: Disponible / Prototipo / Pendiente */
+  --k-status-available: #2f6f1f;
+  --k-status-prototype: #3a6a8e;
+  --k-status-pending: #8a4f12;
+
+  /* Tipografía del manual: Montserrat (titulares) y Lora (texto) */
+  --k-font-body: "Lora", Georgia, serif;
+  --k-font-display: "Montserrat", Arial, sans-serif;
+  --k-text-base: 1.0625rem;
+  --k-leading-body: 1.65;
+
+  /* Radios */
+  --k-radius-sm: 6px;
+  --k-radius-md: 14px;
+  --k-radius-lg: 999px;
+
+  /* Layout */
+  --k-container: 72rem;
+  --k-tap-min: 2.75rem; /* 44px */
+}

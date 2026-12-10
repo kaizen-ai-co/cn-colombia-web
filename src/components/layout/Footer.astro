@@ -1,0 +1,45 @@
+---
+import { site } from "@/content/site";
+
+const { footer, movimiento } = site;
+---
+
+<footer class="pie oscuro">
+  <div class="contenedor">
+    <img
+      src={footer.logo.src}
+      alt={footer.logo.alt}
+      width={footer.logo.width}
+      height={footer.logo.height}
+      loading="lazy"
+    />
+    <div>
+      <h2>{footer.empresa.heading}</h2>
+      <ul>{footer.empresa.datos.map((dato) => <li>{dato}</li>)}</ul>
+    </div>
+    <div>
+      <h2>{footer.legal.heading}</h2>
+      <ul>
+        {footer.legal.links.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="aviso">
+      <p>
+        <button
+          type="button"
+          class="boton-mov"
+          data-mov-boton
+          data-reducir={movimiento.reducir}
+          data-activar={movimiento.activar}
+          data-sistema={movimiento.sistema}>{movimiento.reducir}</button
+        >
+      </p>
+      {footer.avisos.map((aviso) => <p>{aviso}</p>)}
+      <p><strong>{footer.nota}</strong> {footer.creditos}</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,276 @@
+{
+  "title": "CN Colombia Viajes y Turismo · Agencia de viajes en Bogotá",
+  "description": "Desde el año 2000 diseñamos planes, tiquetes, alojamiento y visados, y lo acompañamos hasta que regresa a casa. Cotice su viaje por WhatsApp.",
+  "sections": [
+    {
+      "type": "portada",
+      "id": "inicio",
+      "heading": "Su viaje, en manos expertas.",
+      "intro": "Desde el año 2000 diseñamos planes, gestionamos tiquetes, alojamiento y visados, y lo acompañamos hasta que regresa a casa. Cuéntenos su próximo viaje.",
+      "imagen": {
+        "src": "/img/cocora-800.webp",
+        "alt": "Palmas de cera en el Valle de Cocora, Quindío, bajo un cielo con nubes.",
+        "width": 800,
+        "height": 533,
+        "srcset": "/img/cocora-800.webp 800w, /img/cocora-1600.webp 1600w",
+        "sizes": "(min-width: 960px) 440px, 90vw"
+      },
+      "pie": "Valle de Cocora, Quindío.",
+      "cotizar": {
+        "heading": "Cotice en un minuto",
+        "estado": {
+          "status": "disponible",
+          "label": "Disponible: abre WhatsApp"
+        },
+        "destino": {
+          "label": "¿A dónde quiere ir?",
+          "placeholder": "San Andrés, Madrid, Cusco…"
+        },
+        "mes": {
+          "label": "¿Cuándo?",
+          "opciones": [
+            "Enero 2027",
+            "Febrero 2027",
+            "Marzo 2027",
+            "Semana Santa 2027",
+            "Mitad de año 2027",
+            "Aún no lo sé"
+          ]
+        },
+        "viajeros": {
+          "label": "Viajeros",
+          "opciones": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5 o más"
+          ],
+          "seleccionado": "2"
+        },
+        "consentimiento": "Autorizo el tratamiento de mis datos para recibir esta cotización (Ley 1581 de 2012).",
+        "enviar": "Cotizar por WhatsApp"
+      }
+    },
+    {
+      "type": "confianza",
+      "id": "respaldo",
+      "ariaLabel": "Respaldo",
+      "sello": {
+        "src": "/logo/reducido-color.webp",
+        "alt": "Sello de CN Colombia Viajes y Turismo S.A.S.",
+        "width": 120,
+        "height": 113
+      },
+      "datos": [
+        {
+          "titulo": "Registro Nacional de Turismo 94657",
+          "texto": "Agencia de viajes y turismo.",
+          "enlace": {
+            "label": "Verificar en el RNT",
+            "href": "https://rntsiturweb.mincit.gov.co/"
+          }
+        },
+        {
+          "titulo": "Desde el año 2000",
+          "texto": "Más de dos décadas organizando viajes, y creciendo por la recomendación de nuestros viajeros."
+        },
+        {
+          "titulo": "Atención donde usted esté",
+          "texto": "En Colombia, Estados Unidos y España, por WhatsApp, correo o videollamada."
+        }
+      ]
+    },
+    {
+      "type": "etapas",
+      "id": "acompanamiento",
+      "heading": "Lo acompañamos antes, durante y después.",
+      "intro": "No terminamos cuando se emite la reserva. Esta es la ruta que recorremos con cada viajero.",
+      "pasos": [
+        {
+          "titulo": "Primera conversación",
+          "texto": "Nos cuenta qué sueña conocer, con quién viaja y cuánto quiere invertir."
+        },
+        {
+          "titulo": "Propuesta a su medida",
+          "texto": "Le enviamos un itinerario día por día, con lo que incluye y lo que no."
+        },
+        {
+          "titulo": "Durante el viaje",
+          "texto": "Un asesor responde a tiempo ante dudas o cambios en el itinerario."
+        },
+        {
+          "titulo": "Al regresar",
+          "texto": "Escuchamos cómo le fue para que el próximo viaje sea todavía mejor."
+        }
+      ],
+      "cta": {
+        "label": "Empezar la conversación",
+        "href": "#cotizar"
+      }
+    },
+    {
+      "type": "destinos",
+      "id": "destinos",
+      "heading": "Destinos y estilos de viaje",
+      "intro": "Cada plan se ajusta a sus fechas, sus tiempos y su presupuesto. Estos itinerarios son un punto de partida.",
+      "estado": {
+        "status": "prototipo",
+        "label": "Itinerarios de ejemplo, por confirmar con el catálogo del cliente"
+      },
+      "fichas": [
+        {
+          "lugar": "Caribe colombiano",
+          "titulo": "San Andrés y Providencia",
+          "texto": "El mar de siete colores, a dos horas de Bogotá. Ideal para descansar en familia o en pareja.",
+          "imagen": {
+            "src": "/img/johnny-cay-800.webp",
+            "alt": "Johnny Cay rodeado de mar turquesa, frente a San Andrés.",
+            "width": 800,
+            "height": 532,
+            "srcset": "/img/johnny-cay-800.webp 800w, /img/johnny-cay-1600.webp 1600w",
+            "sizes": "(min-width: 900px) 640px, 100vw"
+          },
+          "dias": [
+            {
+              "dia": "Día 1",
+              "texto": "Vuelo desde Bogotá y traslado al hotel."
+            },
+            {
+              "dia": "Día 2",
+              "texto": "Vuelta a la isla y tarde en Johnny Cay."
+            },
+            {
+              "dia": "Día 3",
+              "texto": "Acuario y Haynes Cay."
+            },
+            {
+              "dia": "Día 4",
+              "texto": "Día libre y regreso."
+            }
+          ],
+          "valor": {
+            "label": "Valor por persona",
+            "monto": "Por definir"
+          },
+          "cta": {
+            "label": "Cotice este plan",
+            "href": "#cotizar"
+          }
+        },
+        {
+          "lugar": "Antioquia",
+          "titulo": "Guatapé y El Peñol",
+          "texto": "Zócalos de colores, embalse y 740 escalones hasta la vista más famosa de Antioquia.",
+          "imagen": {
+            "src": "/img/penol-800.webp",
+            "alt": "La Piedra del Peñol junto al embalse de Guatapé, vista desde el aire.",
+            "width": 800,
+            "height": 449
+          },
+          "valor": {
+            "label": "Valor por persona",
+            "monto": "Por definir"
+          }
+        },
+        {
+          "lugar": "Bolívar",
+          "titulo": "Cartagena de Indias",
+          "texto": "Ciudad amurallada, islas del Rosario y atardeceres desde la muralla.",
+          "imagen": {
+            "src": "/img/cartagena-garita-800.webp",
+            "alt": "Garita de la muralla de Cartagena al atardecer, frente al mar.",
+            "width": 800,
+            "height": 531
+          },
+          "valor": {
+            "label": "Valor por persona",
+            "monto": "Por definir"
+          }
+        }
+      ]
+    },
+    {
+      "type": "servicios",
+      "id": "servicios",
+      "heading": "Todo su viaje, con un solo asesor",
+      "items": [
+        {
+          "titulo": "Planes turísticos",
+          "texto": "Nacionales e internacionales, armados a su medida o a partir de nuestros itinerarios."
+        },
+        {
+          "titulo": "Tiquetes aéreos",
+          "texto": "Comparamos rutas y horarios, y le explicamos las condiciones de cada tarifa antes de comprar."
+        },
+        {
+          "titulo": "Alojamiento",
+          "texto": "Hoteles y casas que conocemos, según el plan y el estilo de su viaje."
+        },
+        {
+          "titulo": "Asistencia médica",
+          "texto": "Tarjetas de asistencia en viaje con la cobertura que exige cada destino."
+        },
+        {
+          "titulo": "Visados",
+          "texto": "Le orientamos en los requisitos y el trámite, para que viaje tranquilo."
+        }
+      ]
+    },
+    {
+      "type": "asesor",
+      "id": "asesor",
+      "heading": "Quién lo acompaña",
+      "retrato": {
+        "ariaLabel": "Espacio para la foto del asesor",
+        "estado": {
+          "status": "pendiente",
+          "label": "Foto real del asesor, pendiente"
+        }
+      },
+      "cita": "«Cada viajero tiene un asesor que conoce su itinerario de principio a fin. Si algo cambia, usted no empieza de cero.»",
+      "firma": "Nombre y cargo del asesor por confirmar con el cliente."
+    },
+    {
+      "type": "exterior",
+      "id": "exterior",
+      "heading": "¿Vive en Estados Unidos o en España?",
+      "intro": "Planeamos su regreso a Colombia o su próximo viaje desde donde usted esté, con asesoría remota y en su horario.",
+      "horarios": [
+        {
+          "lugar": "Miami",
+          "detalle": "Misma hora de Bogotá (una hora más de marzo a noviembre)"
+        },
+        {
+          "lugar": "Madrid",
+          "detalle": "Seis horas más que Bogotá (siete en verano europeo)"
+        },
+        {
+          "lugar": "Horario de atención",
+          "detalle": "Por confirmar con el cliente"
+        }
+      ],
+      "cta": {
+        "label": "Hablar con un asesor",
+        "href": "#cotizar"
+      },
+      "globo": {
+        "ariaLabel": "Globo terráqueo con las rutas de vuelo de Miami y de Madrid hacia Bogotá, nuestra base desde el 2000.",
+        "miami": "Miami",
+        "madrid": "Madrid",
+        "bogota": "Bogotá",
+        "bogotaSub": "nuestra base desde el 2000"
+      }
+    },
+    {
+      "type": "cierre",
+      "id": "contacto",
+      "heading": "Cuéntenos su próximo viaje.",
+      "texto": "Le respondemos con una propuesta clara: fechas, lo que incluye y las condiciones de cada tarifa.",
+      "cta": {
+        "label": "Cotizar por WhatsApp",
+        "href": "#cotizar"
+      }
+    }
+  ]
+}

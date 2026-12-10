@@ -1,0 +1,49 @@
+---
+/**
+ * Ensambla una página a partir de su JSON. Para una sección nueva:
+ * 1) agrega su esquema a src/content/schemas.ts (sectionSchema),
+ * 2) crea el componente en esta carpeta,
+ * 3) regístralo aquí.
+ */
+import type { Section } from "@/content/schemas";
+import Portada from "./Portada.astro";
+import Confianza from "./Confianza.astro";
+import Etapas from "./Etapas.astro";
+import Destinos from "./Destinos.astro";
+import Servicios from "./Servicios.astro";
+import Asesor from "./Asesor.astro";
+import Exterior from "./Exterior.astro";
+import Cierre from "./Cierre.astro";
+import Texto from "./Texto.astro";
+
+interface Props {
+  sections: Section[];
+}
+
+const { sections } = Astro.props;
+---
+
+{sections.map((section, index) => {
+  // El primer bloque lleva el único <h1> de la página
+  const headingLevel = index === 0 ? 1 : 2;
+  switch (section.type) {
+    case "portada":
+      return <Portada {...section} headingLevel={headingLevel} />;
+    case "confianza":
+      return <Confianza {...section} />;
+    case "etapas":
+      return <Etapas {...section} />;
+    case "destinos":
+      return <Destinos {...section} />;
+    case "servicios":
+      return <Servicios {...section} />;
+    case "asesor":
+      return <Asesor {...section} />;
+    case "exterior":
+      return <Exterior {...section} />;
+    case "cierre":
+      return <Cierre {...section} />;
+    case "texto":
+      return <Texto {...section} headingLevel={headingLevel} />;
+  }
+})}

@@ -1,0 +1,38 @@
+---
+import { site } from "@/content/site";
+---
+
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="marca" href="/">
+      <img
+        src={site.logo.src}
+        alt={site.logo.alt}
+        width={site.logo.width}
+        height={site.logo.height}
+        fetchpriority="high"
+      />
+    </a>
+    <nav class="menu" aria-label={site.menuLabel}>
+      {site.nav.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+    <a class="boton boton--verde" href={site.headerCta.href}>{site.headerCta.label}</a>
+
+    <!-- Móvil: <details> funciona sin JavaScript -->
+    <details class="menu-movil">
+      <summary>{site.menuLabel}</summary>
+      <nav aria-label={site.menuLabel}>
+        {site.nav.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  // Cierra el menú móvil al elegir una sección de la misma página.
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>(".menu-movil")) {
+    menu.addEventListener("click", (e) => {
+      if (e.target instanceof Element && e.target.closest("a")) menu.open = false;
+    });
+  }
+</script>

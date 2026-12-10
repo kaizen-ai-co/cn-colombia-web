@@ -1,0 +1,50 @@
+---
+import type { z } from "astro/zod";
+import type { destinosSchema } from "@/content/schemas";
+import Estado from "@/components/ui/Estado.astro";
+import Imagen from "@/components/ui/Imagen.astro";
+
+type Props = z.infer<typeof destinosSchema>;
+const { id, heading, intro, estado, fichas } = Astro.props;
+---
+
+<section class="seccion blanco" id={id} aria-labelledby={`${id}-titulo`}>
+  <div class="contenedor">
+    <div class="cabeza-seccion">
+      <h2 id={`${id}-titulo`}>{heading}</h2>
+      <p class="entrada">{intro}</p>
+      <Estado {...estado} />
+    </div>
+    <div class="destinos">
+      {fichas.map((f, i) => (
+        <article class={`ficha foco ${i === 0 ? "ficha--grande" : "ficha--compacta"}`}>
+          <Imagen {...f.imagen} parallax={0.08} />
+          <div class="ficha__cuerpo">
+            <p class="ficha__lugar">{f.lugar}</p>
+            <h3>{f.titulo}</h3>
+            <p>{f.texto}</p>
+            {f.dias.length > 0 && (
+              <ol class="dias">
+                {f.dias.map((d) => (
+                  <li>
+                    <b>{d.dia}</b>
+                    <span>{d.texto}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+            <div class="valor">
+              <span>{f.valor.label}</span>
+              <strong>{f.valor.monto}</strong>
+            </div>
+            {f.cta && (
+              <a class="boton boton--verde" href={f.cta.href}>
+                {f.cta.label}
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

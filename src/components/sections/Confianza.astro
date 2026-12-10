@@ -1,0 +1,27 @@
+---
+import type { z } from "astro/zod";
+import type { confianzaSchema } from "@/content/schemas";
+import Imagen from "@/components/ui/Imagen.astro";
+
+type Props = z.infer<typeof confianzaSchema>;
+const { id, ariaLabel, sello, datos } = Astro.props;
+---
+
+<section class="confianza" id={id} aria-label={ariaLabel}>
+  <div class="contenedor">
+    <Imagen {...sello} />
+    {datos.map((d) => (
+      <p class="dato">
+        <strong>{d.titulo}</strong>
+        <span>
+          {d.texto}{" "}
+          {d.enlace && (
+            <a href={d.enlace.href} rel="noopener">
+              {d.enlace.label}
+            </a>
+          )}
+        </span>
+      </p>
+    ))}
+  </div>
+</section>
