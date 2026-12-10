@@ -14,6 +14,7 @@ import Servicios from "./Servicios.astro";
 import Asesor from "./Asesor.astro";
 import Exterior from "./Exterior.astro";
 import Cierre from "./Cierre.astro";
+import Cabecera from "./Cabecera.astro";
 import Texto from "./Texto.astro";
 
 interface Props {
@@ -43,6 +44,8 @@ const { sections } = Astro.props;
       return <Exterior {...section} />;
     case "cierre":
       return <Cierre {...section} />;
+    case "cabecera":
+      return <Cabecera {...section} headingLevel={headingLevel} />;
     case "texto":
       return <Texto {...section} headingLevel={headingLevel} />;
   }

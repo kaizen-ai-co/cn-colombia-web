@@ -1,5 +1,8 @@
 ---
 import { site } from "@/content/site";
+
+const actual = Astro.url.pathname.replace(/\/$/, "") || "/";
+const esActual = (href: string) => (href === actual ? "page" : undefined);
 ---
 
 <header class="cabecera">
@@ -14,15 +17,25 @@ import { site } from "@/content/site";
       />
     </a>
     <nav class="menu" aria-label={site.menuLabel}>
-      {site.nav.map((link) => <a href={link.href}>{link.label}</a>)}
+      {site.nav.map((link) => (
+        <a href={link.href} aria-current={esActual(link.href)}>
+          {link.label}
+        </a>
+      ))}
     </nav>
-    <a class="boton boton--verde" href={site.headerCta.href}>{site.headerCta.label}</a>
+    <a class="boton boton--verde" href={site.headerCta.href}>
+      {site.headerCta.label}
+    </a>
 
     <!-- Móvil: <details> funciona sin JavaScript -->
     <details class="menu-movil">
       <summary>{site.menuLabel}</summary>
       <nav aria-label={site.menuLabel}>
-        {site.nav.map((link) => <a href={link.href}>{link.label}</a>)}
+        {site.nav.map((link) => (
+          <a href={link.href} aria-current={esActual(link.href)}>
+            {link.label}
+          </a>
+        ))}
       </nav>
     </details>
   </div>

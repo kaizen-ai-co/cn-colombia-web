@@ -19,7 +19,11 @@ const { id, heading, intro, horarios, cta, globo } = Astro.props;
           </li>
         ))}
       </ul>
-      <div><a class="boton boton--verde" href={cta.href}>{cta.label}</a></div>
+      <div>
+        <a class="boton boton--verde" href={cta.href}>
+          {cta.label}
+        </a>
+      </div>
     </div>
     <canvas
       class="globo"
@@ -29,6 +33,7 @@ const { id, heading, intro, horarios, cta, globo } = Astro.props;
       data-miami={globo.miami}
       data-madrid={globo.madrid}
       data-bogota={globo.bogota}
-      data-bogota-sub={globo.bogotaSub}></canvas>
+      data-bogota-sub={globo.bogotaSub}
+    ></canvas>
   </div>
 </section>

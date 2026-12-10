@@ -1,0 +1,100 @@
+{
+  "title": "Nosotros · CN Colombia Viajes y Turismo",
+  "description": "Agencia de viajes y turismo en Bogotá desde el año 2000, con Registro Nacional de Turismo 94657 y atención en Colombia, Estados Unidos y España.",
+  "sections": [
+    {
+      "type": "cabecera",
+      "id": "encabezado",
+      "heading": "Agencia de viajes en Bogotá desde el año 2000",
+      "intro": "Somos CN Colombia Viajes y Turismo S.A.S. Hemos crecido por la recomendación de nuestros viajeros.",
+      "estado": {
+        "status": "pendiente",
+        "label": "Historia y equipo por confirmar con el cliente"
+      }
+    },
+    {
+      "type": "confianza",
+      "id": "respaldo",
+      "ariaLabel": "Respaldo",
+      "sello": {
+        "src": "/logo/reducido-color.webp",
+        "alt": "Sello de CN Colombia Viajes y Turismo S.A.S.",
+        "width": 120,
+        "height": 113
+      },
+      "datos": [
+        {
+          "titulo": "Registro Nacional de Turismo 94657",
+          "texto": "Agencia de viajes y turismo.",
+          "enlace": {
+            "label": "Verificar en el RNT",
+            "href": "https://rntsiturweb.mincit.gov.co/"
+          }
+        },
+        {
+          "titulo": "Desde el año 2000",
+          "texto": "Más de dos décadas organizando viajes, y creciendo por la recomendación de nuestros viajeros."
+        },
+        {
+          "titulo": "Atención donde usted esté",
+          "texto": "En Colombia, Estados Unidos y España, por WhatsApp, correo o videollamada."
+        }
+      ]
+    },
+    {
+      "type": "asesor",
+      "id": "asesor",
+      "heading": "Quién lo acompaña",
+      "retrato": {
+        "ariaLabel": "Espacio para la foto del asesor",
+        "estado": {
+          "status": "pendiente",
+          "label": "Foto real del asesor, pendiente"
+        }
+      },
+      "cita": "«Cada viajero tiene un asesor que conoce su itinerario de principio a fin. Si algo cambia, usted no empieza de cero.»",
+      "firma": "Nombre y cargo del asesor por confirmar con el cliente."
+    },
+    {
+      "type": "exterior",
+      "id": "exterior",
+      "heading": "¿Vive en Estados Unidos o en España?",
+      "intro": "Planeamos su regreso a Colombia o su próximo viaje desde donde usted esté, con asesoría remota y en su horario.",
+      "horarios": [
+        {
+          "lugar": "Miami",
+          "detalle": "Misma hora de Bogotá (una hora más de marzo a noviembre)"
+        },
+        {
+          "lugar": "Madrid",
+          "detalle": "Seis horas más que Bogotá (siete en verano europeo)"
+        },
+        {
+          "lugar": "Horario de atención",
+          "detalle": "Por confirmar con el cliente"
+        }
+      ],
+      "cta": {
+        "label": "Hablar con un asesor",
+        "href": "/cotizar"
+      },
+      "globo": {
+        "ariaLabel": "Globo terráqueo con las rutas de vuelo de Miami y de Madrid hacia Bogotá, nuestra base desde el 2000.",
+        "miami": "Miami",
+        "madrid": "Madrid",
+        "bogota": "Bogotá",
+        "bogotaSub": "nuestra base desde el 2000"
+      }
+    },
+    {
+      "type": "cierre",
+      "id": "contacto",
+      "heading": "Cuéntenos su próximo viaje.",
+      "texto": "Le respondemos con una propuesta clara: fechas, lo que incluye y las condiciones de cada tarifa.",
+      "cta": {
+        "label": "Cotizar por WhatsApp",
+        "href": "/cotizar"
+      }
+    }
+  ]
+}

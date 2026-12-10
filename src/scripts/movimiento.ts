@@ -120,7 +120,11 @@ const arco = (a: Vec, b: Vec): Vec[] => {
     const k1 = Math.sin((1 - f) * om) / so;
     const k2 = Math.sin(f * om) / so;
     const alto = 1 + 0.12 * Math.sin(Math.PI * f);
-    return [(a[0] * k1 + b[0] * k2) * alto, (a[1] * k1 + b[1] * k2) * alto, (a[2] * k1 + b[2] * k2) * alto];
+    return [
+      (a[0] * k1 + b[0] * k2) * alto,
+      (a[1] * k1 + b[1] * k2) * alto,
+      (a[2] * k1 + b[2] * k2) * alto,
+    ];
   });
 };
 
@@ -147,7 +151,13 @@ for (const lienzo of document.querySelectorAll<Lienzo>("canvas[data-globo]")) {
   const ciudades = [
     { v: vec(25.8, -80.2), nombre: d.miami ?? "", lado: "right" as const, base: false },
     { v: vec(40.4, -3.7), nombre: d.madrid ?? "", lado: "left" as const, base: false },
-    { v: vec(4.7, -74.1), nombre: d.bogota ?? "", sub: d.bogotaSub, lado: "center" as const, base: true },
+    {
+      v: vec(4.7, -74.1),
+      nombre: d.bogota ?? "",
+      sub: d.bogotaSub,
+      lado: "center" as const,
+      base: true,
+    },
   ];
   const rutas = [arco(ciudades[0].v, ciudades[2].v), arco(ciudades[1].v, ciudades[2].v)];
 
@@ -270,7 +280,8 @@ const sincronizar = () =>
   document.querySelectorAll<HTMLButtonElement>("[data-mov-boton]").forEach((b) => {
     b.disabled = sistemaReduce();
     b.textContent =
-      (sistemaReduce() ? b.dataset.sistema : completo() ? b.dataset.reducir : b.dataset.activar) ?? "";
+      (sistemaReduce() ? b.dataset.sistema : completo() ? b.dataset.reducir : b.dataset.activar) ??
+      "";
   });
 const fijar = (m: "full" | "soft", guardar: boolean) => {
   raiz.dataset.motion = sistemaReduce() ? "soft" : m;
@@ -291,5 +302,7 @@ document.addEventListener("click", (e) => {
     fijar(completo() ? "soft" : "full", true);
   }
 });
-matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => fijar(modo(), false));
+matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () =>
+  fijar(modo(), false),
+);
 sincronizar();

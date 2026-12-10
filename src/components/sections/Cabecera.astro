@@ -1,0 +1,17 @@
+---
+import type { z } from "astro/zod";
+import type { cabeceraSchema } from "@/content/schemas";
+import Estado from "@/components/ui/Estado.astro";
+
+type Props = z.infer<typeof cabeceraSchema> & { headingLevel?: 1 | 2 };
+const { id, heading, intro, estado, headingLevel = 1 } = Astro.props;
+const Titulo = headingLevel === 1 ? "h1" : "h2";
+---
+
+<section class="seccion encabezado-pagina" id={id} aria-labelledby={`${id}-titulo`}>
+  <div class="contenedor">
+    <Titulo id={`${id}-titulo`}>{heading}</Titulo>
+    <p class="entrada">{intro}</p>
+    {estado && <Estado {...estado} />}
+  </div>
+</section>

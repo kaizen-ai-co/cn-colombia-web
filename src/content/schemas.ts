@@ -170,6 +170,15 @@ export const cierreSchema = z.object({
   cta: linkSchema,
 });
 
+/** Encabezado de páginas internas: el <h1>, una entrada y su estado opcional. */
+export const cabeceraSchema = z.object({
+  type: z.literal("cabecera"),
+  ...base,
+  heading: z.string().min(1),
+  intro: z.string().min(1),
+  estado: estadoSchema.optional(),
+});
+
 /** Páginas de texto (legales, 404): encabezado, estado y párrafos. */
 export const textoSchema = z.object({
   type: z.literal("texto"),
@@ -189,6 +198,7 @@ export const sectionSchema = z.discriminatedUnion("type", [
   asesorSchema,
   exteriorSchema,
   cierreSchema,
+  cabeceraSchema,
   textoSchema,
 ]);
 

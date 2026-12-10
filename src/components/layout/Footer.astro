@@ -15,7 +15,11 @@ const { footer, movimiento } = site;
     />
     <div>
       <h2>{footer.empresa.heading}</h2>
-      <ul>{footer.empresa.datos.map((dato) => <li>{dato}</li>)}</ul>
+      <ul>
+        {footer.empresa.datos.map((dato) => (
+          <li>{dato}</li>
+        ))}
+      </ul>
     </div>
     <div>
       <h2>{footer.legal.heading}</h2>
@@ -35,11 +39,17 @@ const { footer, movimiento } = site;
           data-mov-boton
           data-reducir={movimiento.reducir}
           data-activar={movimiento.activar}
-          data-sistema={movimiento.sistema}>{movimiento.reducir}</button
+          data-sistema={movimiento.sistema}
         >
+          {movimiento.reducir}
+        </button>
       </p>
-      {footer.avisos.map((aviso) => <p>{aviso}</p>)}
-      <p><strong>{footer.nota}</strong> {footer.creditos}</p>
+      {footer.avisos.map((aviso) => (
+        <p>{aviso}</p>
+      ))}
+      <p>
+        <strong>{footer.nota}</strong> {footer.creditos}
+      </p>
     </div>
   </div>
 </footer>

@@ -16,7 +16,9 @@ for (const form of document.querySelectorAll<HTMLFormElement>("form[data-cotizar
     if (!destino) faltan.push(d.faltaDestino ?? "");
     if (!datos.get("acepto")) faltan.push(d.faltaConsentimiento ?? "");
     if (faltan.length && error) {
-      error.textContent = rellenar(d.errorFaltan ?? "", { faltan: faltan.join(d.conector ?? " y ") });
+      error.textContent = rellenar(d.errorFaltan ?? "", {
+        faltan: faltan.join(d.conector ?? " y "),
+      });
       error.hidden = false;
       const foco = destino
         ? form.querySelector<HTMLInputElement>("[name=acepto]")

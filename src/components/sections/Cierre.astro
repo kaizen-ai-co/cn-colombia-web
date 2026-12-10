@@ -10,6 +10,8 @@ const { id, heading, texto, cta } = Astro.props;
   <div class="contenedor cierre__cuerpo">
     <h2 id={`${id}-titulo`}>{heading}</h2>
     <p class="entrada">{texto}</p>
-    <a class="boton boton--verde" href={cta.href}>{cta.label}</a>
+    <a class="boton boton--verde" href={cta.href}>
+      {cta.label}
+    </a>
   </div>
 </section>

@@ -8,7 +8,17 @@ interface Props extends Imagen {
   parallax?: number;
 }
 
-const { src, srcset, sizes, alt, width, height, lazy = true, prioridad = false, parallax } = Astro.props;
+const {
+  src,
+  srcset,
+  sizes,
+  alt,
+  width,
+  height,
+  lazy = true,
+  prioridad = false,
+  parallax,
+} = Astro.props;
 ---
 
 <img

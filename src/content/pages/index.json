@@ -39,13 +39,7 @@
         },
         "viajeros": {
           "label": "Viajeros",
-          "opciones": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5 o más"
-          ],
+          "opciones": ["1", "2", "3", "4", "5 o más"],
           "seleccionado": "2"
         },
         "consentimiento": "Autorizo el tratamiento de mis datos para recibir esta cotización (Ley 1581 de 2012).",

@@ -12,7 +12,9 @@ const Titulo = headingLevel === 1 ? "h1" : "h2";
   <div class="contenedor">
     <Titulo id={`${id}-titulo`}>{heading}</Titulo>
     {estado && <Estado {...estado} />}
-    {parrafos.map((p) => <p>{p}</p>)}
+    {parrafos.map((p) => (
+      <p>{p}</p>
+    ))}
     {cta && (
       <div>
         <a class="boton boton--verde" href={cta.href}>

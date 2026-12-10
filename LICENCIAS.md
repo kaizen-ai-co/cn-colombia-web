@@ -20,24 +20,24 @@ Solo entran recursos con licencia permisiva. Imágenes y modelos: solo **CC0** o
 
 > Las fotos son **provisionales**: se reemplazan por fotos del cliente antes de publicar. Créditos visibles en el pie del sitio. Detalle de autores y URLs en `../LICENCIAS.md`.
 
-| Archivo | Origen | Licencia | Fecha | Atribución |
-| --- | --- | --- | --- | --- |
-| cocora-800.webp, cocora-1600.webp | «Paisaje Valle del Cocora», Estebanhphoto, Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Paisaje_Valle_del_Cocora.jpg) | CC BY 4.0 | 10/12/2026 | Sí |
-| johnny-cay-800.webp, johnny-cay-1600.webp | «Johny Cay», Mario Carvajal, Wikimedia Commons | CC BY 3.0 | 10/12/2026 | Sí |
-| penol-800.webp | «Piedra y Embalse del Peñol desde dron 05», Juan Gómez, Wikimedia Commons | CC BY 2.0 | 10/12/2026 | Sí |
-| cartagena-garita-800.webp | «Sunset-cartagena-tower», Igvir Ramirez, Wikimedia Commons | CC BY-SA 2.0 | 10/12/2026 | Sí (y compartir igual) |
-| horizontal.webp, reducido-color.webp, reducido-negativo.webp | Logo del cliente, rasterizado del manual de marca ed. 2 (provisional hasta el kit oficial) | Propiedad de CN Colombia; uso autorizado para su web | 10/12/2026 | No |
-| favicon.png, apple-touch-icon.png | Isotipo del manual de marca del cliente | Propiedad de CN Colombia; uso autorizado para su web | 10/12/2026 | No |
-| og-default.png | Generada con `npm run og` desde los tokens | CC0 | 10/12/2026 | No |
+| Archivo                                                      | Origen                                                                                                                              | Licencia                                             | Fecha      | Atribución             |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ---------- | ---------------------- |
+| cocora-800.webp, cocora-1600.webp                            | «Paisaje Valle del Cocora», Estebanhphoto, Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Paisaje_Valle_del_Cocora.jpg) | CC BY 4.0                                            | 10/12/2026 | Sí                     |
+| johnny-cay-800.webp, johnny-cay-1600.webp                    | «Johny Cay», Mario Carvajal, Wikimedia Commons                                                                                      | CC BY 3.0                                            | 10/12/2026 | Sí                     |
+| penol-800.webp                                               | «Piedra y Embalse del Peñol desde dron 05», Juan Gómez, Wikimedia Commons                                                           | CC BY 2.0                                            | 10/12/2026 | Sí                     |
+| cartagena-garita-800.webp                                    | «Sunset-cartagena-tower», Igvir Ramirez, Wikimedia Commons                                                                          | CC BY-SA 2.0                                         | 10/12/2026 | Sí (y compartir igual) |
+| horizontal.webp, reducido-color.webp, reducido-negativo.webp | Logo del cliente, rasterizado del manual de marca ed. 2 (provisional hasta el kit oficial)                                          | Propiedad de CN Colombia; uso autorizado para su web | 10/12/2026 | No                     |
+| favicon.png, apple-touch-icon.png                            | Isotipo del manual de marca del cliente                                                                                             | Propiedad de CN Colombia; uso autorizado para su web | 10/12/2026 | No                     |
+| og-default.png                                               | Generada con `npm run og` desde los tokens                                                                                          | CC0                                                  | 10/12/2026 | No                     |
 
 ## Fuentes
 
-| Fuente                           | Origen                          | Licencia | Fecha      | Atribución |
-| -------------------------------- | ------------------------------- | -------- | ---------- | ---------- |
-| Montserrat y Lora | Google Fonts (enlace; pendiente alojarlas en el sitio) | SIL Open Font License 1.1 | 10/12/2026 | No |
+| Fuente            | Origen                                                 | Licencia                  | Fecha      | Atribución |
+| ----------------- | ------------------------------------------------------ | ------------------------- | ---------- | ---------- |
+| Montserrat y Lora | Google Fonts (enlace; pendiente alojarlas en el sitio) | SIL Open Font License 1.1 | 10/12/2026 | No         |
 
 ## Código
 
-| Recurso | Origen | Licencia | Fecha | Atribución |
-| --- | --- | --- | --- | --- |
-| `src/scripts/movimiento.ts` | Adaptado de kaizen-web (`motion.ts`, `premium.ts`, `Fondo3D.astro`) | Propiedad de Kaizen | 10/12/2026 | No |
+| Recurso                     | Origen                                                              | Licencia            | Fecha      | Atribución |
+| --------------------------- | ------------------------------------------------------------------- | ------------------- | ---------- | ---------- |
+| `src/scripts/movimiento.ts` | Adaptado de kaizen-web (`motion.ts`, `premium.ts`, `Fondo3D.astro`) | Propiedad de Kaizen | 10/12/2026 | No         |

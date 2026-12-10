@@ -50,14 +50,18 @@ const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <a class="salto" href="#contenido">{site.skipLinkLabel}</a>
+    <a class="salto" href="#contenido">
+      {site.skipLinkLabel}
+    </a>
     <Header />
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
     <Footer />
     <div class="barra-movil" hidden>
-      <a class="boton boton--verde" href={site.barraMovil.href}>{site.barraMovil.label}</a>
+      <a class="boton boton--verde" href={site.barraMovil.href}>
+        {site.barraMovil.label}
+      </a>
     </div>
     <script>
       import "@/scripts/cotizar";

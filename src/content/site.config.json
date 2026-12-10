@@ -22,28 +22,24 @@
   "nav": [
     {
       "label": "Destinos",
-      "href": "/#destinos"
+      "href": "/destinos"
     },
     {
       "label": "Servicios",
-      "href": "/#servicios"
+      "href": "/servicios"
     },
     {
-      "label": "Cómo trabajamos",
-      "href": "/#acompanamiento"
-    },
-    {
-      "label": "Desde el exterior",
-      "href": "/#exterior"
+      "label": "Nosotros",
+      "href": "/nosotros"
     }
   ],
   "headerCta": {
     "label": "Hablar con un asesor",
-    "href": "/#cotizar"
+    "href": "/cotizar"
   },
   "barraMovil": {
     "label": "Hablar con un asesor",
-    "href": "/#cotizar"
+    "href": "/cotizar"
   },
   "whatsapp": {
     "numero": "573000000001",

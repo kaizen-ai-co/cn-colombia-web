@@ -1,0 +1,77 @@
+{
+  "title": "Servicios · CN Colombia Viajes y Turismo",
+  "description": "Planes turísticos, tiquetes aéreos, alojamiento, asistencia médica y visados, con un solo asesor de principio a fin.",
+  "sections": [
+    {
+      "type": "cabecera",
+      "id": "encabezado",
+      "heading": "Todo su viaje, con un solo asesor",
+      "intro": "Desde el tiquete hasta el visado, el mismo asesor organiza cada parte de su viaje y le responde cuando lo necesita."
+    },
+    {
+      "type": "servicios",
+      "id": "servicios",
+      "heading": "Lo que organizamos por usted",
+      "items": [
+        {
+          "titulo": "Planes turísticos",
+          "texto": "Nacionales e internacionales, armados a su medida o a partir de nuestros itinerarios."
+        },
+        {
+          "titulo": "Tiquetes aéreos",
+          "texto": "Comparamos rutas y horarios, y le explicamos las condiciones de cada tarifa antes de comprar."
+        },
+        {
+          "titulo": "Alojamiento",
+          "texto": "Hoteles y casas que conocemos, según el plan y el estilo de su viaje."
+        },
+        {
+          "titulo": "Asistencia médica",
+          "texto": "Tarjetas de asistencia en viaje con la cobertura que exige cada destino."
+        },
+        {
+          "titulo": "Visados",
+          "texto": "Le orientamos en los requisitos y el trámite, para que viaje tranquilo."
+        }
+      ]
+    },
+    {
+      "type": "etapas",
+      "id": "acompanamiento",
+      "heading": "Lo acompañamos antes, durante y después.",
+      "intro": "No terminamos cuando se emite la reserva. Esta es la ruta que recorremos con cada viajero.",
+      "pasos": [
+        {
+          "titulo": "Primera conversación",
+          "texto": "Nos cuenta qué sueña conocer, con quién viaja y cuánto quiere invertir."
+        },
+        {
+          "titulo": "Propuesta a su medida",
+          "texto": "Le enviamos un itinerario día por día, con lo que incluye y lo que no."
+        },
+        {
+          "titulo": "Durante el viaje",
+          "texto": "Un asesor responde a tiempo ante dudas o cambios en el itinerario."
+        },
+        {
+          "titulo": "Al regresar",
+          "texto": "Escuchamos cómo le fue para que el próximo viaje sea todavía mejor."
+        }
+      ],
+      "cta": {
+        "label": "Empezar la conversación",
+        "href": "/cotizar"
+      }
+    },
+    {
+      "type": "cierre",
+      "id": "contacto",
+      "heading": "Cuéntenos su próximo viaje.",
+      "texto": "Le respondemos con una propuesta clara: fechas, lo que incluye y las condiciones de cada tarifa.",
+      "cta": {
+        "label": "Cotizar por WhatsApp",
+        "href": "/cotizar"
+      }
+    }
+  ]
+}

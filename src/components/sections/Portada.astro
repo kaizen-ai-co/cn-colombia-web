@@ -49,7 +49,9 @@ const wa = site.whatsapp;
           <div class="campo">
             <label for="cotizar-mes">{cotizar.mes.label}</label>
             <select id="cotizar-mes" name="mes">
-              {cotizar.mes.opciones.map((o) => <option>{o}</option>)}
+              {cotizar.mes.opciones.map((o) => (
+                <option>{o}</option>
+              ))}
             </select>
           </div>
           <div class="campo">
@@ -66,7 +68,9 @@ const wa = site.whatsapp;
             <input type="checkbox" name="acepto" />
             <span>{cotizar.consentimiento}</span>
           </label>
-          <button class="boton boton--verde" type="submit">{cotizar.enviar}</button>
+          <button class="boton boton--verde" type="submit">
+            {cotizar.enviar}
+          </button>
         </div>
         <p class="error" role="alert" hidden></p>
       </form>
