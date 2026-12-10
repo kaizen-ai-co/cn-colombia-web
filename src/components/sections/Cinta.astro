@@ -1,0 +1,29 @@
+---
+import type { z } from "astro/zod";
+import type { cintaSchema } from "@/content/schemas";
+import Icono from "@/components/ui/Icono.astro";
+
+type Props = z.infer<typeof cintaSchema>;
+const { id, ariaLabel, items } = Astro.props;
+---
+
+<section class="cinta" id={id} aria-label={ariaLabel}>
+  <div class="cinta__pista">
+    <ul class="cinta__lista">
+      {items.map((t) => (
+        <li>
+          <Icono nombre="airplane-tilt" />
+          {t}
+        </li>
+      ))}
+    </ul>
+    <ul class="cinta__lista" aria-hidden="true">
+      {items.map((t) => (
+        <li>
+          <Icono nombre="airplane-tilt" />
+          {t}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

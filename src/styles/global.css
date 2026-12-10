@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./cn.css";
+@import "./cn-fuerte.css";
 
 /* Puente tokens → utilidades de Tailwind. No agregues valores de marca aquí: van en tokens.css */
 @theme inline {

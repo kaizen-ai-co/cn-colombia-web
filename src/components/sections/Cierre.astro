@@ -1,16 +1,28 @@
 ---
 import type { z } from "astro/zod";
 import type { cierreSchema } from "@/content/schemas";
+import Imagen from "@/components/ui/Imagen.astro";
+import Icono from "@/components/ui/Icono.astro";
 
 type Props = z.infer<typeof cierreSchema>;
-const { id, heading, texto, cta } = Astro.props;
+const { id, heading, texto, cta, imagen } = Astro.props;
 ---
 
-<section class="seccion cierre" id={id} aria-labelledby={`${id}-titulo`}>
+<section
+  class:list={["seccion cierre", { "cierre--foto": imagen }]}
+  id={id}
+  aria-labelledby={`${id}-titulo`}
+>
+  {imagen && (
+    <div class="cierre__fondo">
+      <Imagen {...imagen} parallax={0.05} />
+    </div>
+  )}
   <div class="contenedor cierre__cuerpo">
     <h2 id={`${id}-titulo`}>{heading}</h2>
     <p class="entrada">{texto}</p>
-    <a class="boton boton--verde" href={cta.href}>
+    <a class="boton boton--verde boton--grande" href={cta.href}>
+      <Icono nombre="whatsapp-logo" />
       {cta.label}
     </a>
   </div>

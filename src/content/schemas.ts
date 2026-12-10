@@ -64,6 +64,27 @@ export const siteConfigSchema = z.object({
 
 const base = { id: z.string().regex(/^[a-z0-9-]+$/) };
 
+/** Íconos Phosphor copiados en src/icons (MIT). */
+export const iconoSchema = z.enum([
+  "airplane-tilt",
+  "airplane-takeoff",
+  "airplane-landing",
+  "bed",
+  "first-aid",
+  "identification-card",
+  "map-trifold",
+  "suitcase-rolling",
+  "whatsapp-logo",
+  "calendar-check",
+  "chat-circle-dots",
+  "users-three",
+  "compass",
+  "ticket",
+  "map-pin",
+  "globe-hemisphere-west",
+]);
+export type Icono = z.infer<typeof iconoSchema>;
+
 export const portadaSchema = z.object({
   type: z.literal("portada"),
   ...base,
@@ -134,7 +155,18 @@ export const serviciosSchema = z.object({
   type: z.literal("servicios"),
   ...base,
   heading: z.string().min(1),
-  items: z.array(z.object({ titulo: z.string().min(1), texto: z.string().min(1) })).min(1),
+  intro: z.string().min(1).optional(),
+  items: z
+    .array(z.object({ icono: iconoSchema, titulo: z.string().min(1), texto: z.string().min(1) }))
+    .min(1),
+});
+
+/** Cinta de destinos en movimiento (decorativa; se detiene con movimiento reducido). */
+export const cintaSchema = z.object({
+  type: z.literal("cinta"),
+  ...base,
+  ariaLabel: z.string().min(1),
+  items: z.array(z.string().min(1)).min(3),
 });
 
 export const asesorSchema = z.object({
@@ -168,6 +200,7 @@ export const cierreSchema = z.object({
   heading: z.string().min(1),
   texto: z.string().min(1),
   cta: linkSchema,
+  imagen: imageSchema.optional(),
 });
 
 /** Encabezado de páginas internas: el <h1>, una entrada y su estado opcional. */
@@ -177,6 +210,8 @@ export const cabeceraSchema = z.object({
   heading: z.string().min(1),
   intro: z.string().min(1),
   estado: estadoSchema.optional(),
+  imagen: imageSchema.optional(),
+  pie: z.string().min(1).optional(),
 });
 
 /** Páginas de texto (legales, 404): encabezado, estado y párrafos. */
@@ -198,6 +233,7 @@ export const sectionSchema = z.discriminatedUnion("type", [
   asesorSchema,
   exteriorSchema,
   cierreSchema,
+  cintaSchema,
   cabeceraSchema,
   textoSchema,
 ]);

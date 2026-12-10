@@ -6,7 +6,16 @@
       "type": "cabecera",
       "id": "encabezado",
       "heading": "Todo su viaje, con un solo asesor",
-      "intro": "Desde el tiquete hasta el visado, el mismo asesor organiza cada parte de su viaje y le responde cuando lo necesita."
+      "intro": "Desde el tiquete hasta el visado, el mismo asesor organiza cada parte de su viaje y le responde cuando lo necesita.",
+      "imagen": {
+        "src": "/img/tayrona-800.webp",
+        "alt": "Sendero de arena entre vegetación, con montañas al fondo, en el Parque Tayrona.",
+        "width": 800,
+        "height": 532,
+        "srcset": "/img/tayrona-800.webp 800w, /img/tayrona-1600.webp 1600w",
+        "sizes": "100vw"
+      },
+      "pie": "Parque Nacional Natural Tayrona."
     },
     {
       "type": "servicios",
@@ -15,23 +24,28 @@
       "items": [
         {
           "titulo": "Planes turísticos",
-          "texto": "Nacionales e internacionales, armados a su medida o a partir de nuestros itinerarios."
+          "texto": "Nacionales e internacionales, armados a su medida o a partir de nuestros itinerarios.",
+          "icono": "map-trifold"
         },
         {
           "titulo": "Tiquetes aéreos",
-          "texto": "Comparamos rutas y horarios, y le explicamos las condiciones de cada tarifa antes de comprar."
+          "texto": "Comparamos rutas y horarios, y le explicamos las condiciones de cada tarifa antes de comprar.",
+          "icono": "airplane-takeoff"
         },
         {
           "titulo": "Alojamiento",
-          "texto": "Hoteles y casas que conocemos, según el plan y el estilo de su viaje."
+          "texto": "Hoteles y casas que conocemos, según el plan y el estilo de su viaje.",
+          "icono": "bed"
         },
         {
           "titulo": "Asistencia médica",
-          "texto": "Tarjetas de asistencia en viaje con la cobertura que exige cada destino."
+          "texto": "Tarjetas de asistencia en viaje con la cobertura que exige cada destino.",
+          "icono": "first-aid"
         },
         {
           "titulo": "Visados",
-          "texto": "Le orientamos en los requisitos y el trámite, para que viaje tranquilo."
+          "texto": "Le orientamos en los requisitos y el trámite, para que viaje tranquilo.",
+          "icono": "identification-card"
         }
       ]
     },
@@ -71,6 +85,14 @@
       "cta": {
         "label": "Cotizar por WhatsApp",
         "href": "/cotizar"
+      },
+      "imagen": {
+        "src": "/img/tayrona-atardecer-800.webp",
+        "alt": "Atardecer sobre una playa del Parque Tayrona, con el mar dorado y palmeras en silueta.",
+        "width": 800,
+        "height": 534,
+        "srcset": "/img/tayrona-atardecer-800.webp 800w, /img/tayrona-atardecer-1600.webp 1600w",
+        "sizes": "100vw"
       }
     }
   ]

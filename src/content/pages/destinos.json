@@ -6,7 +6,16 @@
       "type": "cabecera",
       "id": "encabezado",
       "heading": "Destinos y estilos de viaje",
-      "intro": "Planes en Colombia y en el exterior, para descansar en familia, en pareja o con amigos."
+      "intro": "Planes en Colombia y en el exterior, para descansar en familia, en pareja o con amigos.",
+      "imagen": {
+        "src": "/img/cartagena-calle-800.webp",
+        "alt": "Calle colonial de Cartagena con balcones de madera y fachadas azules y amarillas.",
+        "width": 800,
+        "height": 534,
+        "srcset": "/img/cartagena-calle-800.webp 800w, /img/cartagena-calle-1600.webp 1600w",
+        "sizes": "100vw"
+      },
+      "pie": "Centro histórico de Cartagena."
     },
     {
       "type": "destinos",
@@ -105,6 +114,14 @@
       "cta": {
         "label": "Cotizar por WhatsApp",
         "href": "/cotizar"
+      },
+      "imagen": {
+        "src": "/img/tayrona-atardecer-800.webp",
+        "alt": "Atardecer sobre una playa del Parque Tayrona, con el mar dorado y palmeras en silueta.",
+        "width": 800,
+        "height": 534,
+        "srcset": "/img/tayrona-atardecer-800.webp 800w, /img/tayrona-atardecer-1600.webp 1600w",
+        "sizes": "100vw"
       }
     }
   ]

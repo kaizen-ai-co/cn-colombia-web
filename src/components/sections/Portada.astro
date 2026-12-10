@@ -4,6 +4,7 @@ import type { portadaSchema } from "@/content/schemas";
 import { site } from "@/content/site";
 import Estado from "@/components/ui/Estado.astro";
 import Imagen from "@/components/ui/Imagen.astro";
+import Icono from "@/components/ui/Icono.astro";
 
 type Props = z.infer<typeof portadaSchema> & { headingLevel?: 1 | 2 };
 const { id, heading, intro, imagen, pie, cotizar, headingLevel = 1 } = Astro.props;
@@ -11,84 +12,86 @@ const Titulo = headingLevel === 1 ? "h1" : "h2";
 const wa = site.whatsapp;
 ---
 
-<section class="portada" id={id} aria-labelledby={`${id}-titulo`}>
+<section class="portada portada--plena" id={id} aria-labelledby={`${id}-titulo`}>
+  <div class="portada__fondo">
+    <Imagen {...imagen} prioridad parallax={0.06} />
+  </div>
+  <svg class="ruta-portada ruta" viewBox="0 0 400 220" aria-hidden="true">
+    <defs>
+      <mask id="m-ruta" maskUnits="userSpaceOnUse">
+        <path class="trazo" d="M 16 190 C 90 30, 260 10, 382 120"></path>
+      </mask>
+    </defs>
+    <path class="punteada" mask="url(#m-ruta)" d="M 16 190 C 90 30, 260 10, 382 120"></path>
+    <circle class="inicio" cx="16" cy="190" r="6"></circle>
+    <circle class="fin" cx="382" cy="120" r="6"></circle>
+  </svg>
   <div class="contenedor">
     <div class="portada__texto">
       <Titulo id={`${id}-titulo`}>{heading}</Titulo>
       <p class="entrada">{intro}</p>
-
-      <form
-        class="expres foco"
-        id="cotizar"
-        data-cotizar
-        data-numero={wa.numero}
-        data-plantilla={wa.plantilla}
-        data-error-faltan={wa.errorFaltan}
-        data-falta-destino={wa.faltaDestino}
-        data-falta-consentimiento={wa.faltaConsentimiento}
-        data-conector={wa.conector}
-        data-listo={wa.listo}
-        data-abrir={wa.abrir}
-        novalidate
-        aria-labelledby="cotizar-titulo"
-      >
-        <div class="expres__cabeza">
-          <h2 id="cotizar-titulo">{cotizar.heading}</h2>
-          <Estado {...cotizar.estado} />
-        </div>
-        <div class="expres__campos">
-          <div class="campo">
-            <label for="cotizar-destino">{cotizar.destino.label}</label>
-            <input
-              id="cotizar-destino"
-              name="destino"
-              autocomplete="off"
-              placeholder={cotizar.destino.placeholder}
-            />
-          </div>
-          <div class="campo">
-            <label for="cotizar-mes">{cotizar.mes.label}</label>
-            <select id="cotizar-mes" name="mes">
-              {cotizar.mes.opciones.map((o) => (
-                <option>{o}</option>
-              ))}
-            </select>
-          </div>
-          <div class="campo">
-            <label for="cotizar-viajeros">{cotizar.viajeros.label}</label>
-            <select id="cotizar-viajeros" name="viajeros">
-              {cotizar.viajeros.opciones.map((o) => (
-                <option selected={o === cotizar.viajeros.seleccionado}>{o}</option>
-              ))}
-            </select>
-          </div>
-        </div>
-        <div class="expres__pie">
-          <label class="consentimiento">
-            <input type="checkbox" name="acepto" />
-            <span>{cotizar.consentimiento}</span>
-          </label>
-          <button class="boton boton--verde" type="submit">
-            {cotizar.enviar}
-          </button>
-        </div>
-        <p class="error" role="alert" hidden></p>
-      </form>
     </div>
-
-    <figure class="arco">
-      <svg class="ruta-portada ruta" viewBox="0 0 400 220" aria-hidden="true">
-        <defs>
-          <mask id="m-ruta" maskUnits="userSpaceOnUse">
-            <path class="trazo" d="M 16 150 C 90 10, 260 -10, 382 96"></path>
-          </mask>
-        </defs>
-        <path class="punteada" mask="url(#m-ruta)" d="M 16 150 C 90 10, 260 -10, 382 96"></path>
-        <circle class="inicio" cx="16" cy="150" r="7"></circle>
-        <circle class="fin" cx="382" cy="96" r="7"></circle>
-      </svg>
-      <Imagen {...imagen} prioridad />
-      <figcaption>{pie}</figcaption>
-    </figure>
+    <form
+      class="expres pasabordo"
+      id="cotizar"
+      data-cotizar
+      data-numero={wa.numero}
+      data-plantilla={wa.plantilla}
+      data-error-faltan={wa.errorFaltan}
+      data-falta-destino={wa.faltaDestino}
+      data-falta-consentimiento={wa.faltaConsentimiento}
+      data-conector={wa.conector}
+      data-listo={wa.listo}
+      data-abrir={wa.abrir}
+      novalidate
+      aria-labelledby="cotizar-titulo"
+    >
+      <div class="expres__cabeza pasabordo__talon">
+        <Icono nombre="ticket" class="pasabordo__icono" />
+        <h2 id="cotizar-titulo">{cotizar.heading}</h2>
+        <Estado {...cotizar.estado} />
+      </div>
+      <div class="expres__campos">
+        <div class="campo">
+          <label for="cotizar-destino">{cotizar.destino.label}</label>
+          <input
+            id="cotizar-destino"
+            name="destino"
+            autocomplete="off"
+            placeholder={cotizar.destino.placeholder}
+          />
+        </div>
+        <div class="campo">
+          <label for="cotizar-mes">{cotizar.mes.label}</label>
+          <select id="cotizar-mes" name="mes">
+            {cotizar.mes.opciones.map((o) => (
+              <option>{o}</option>
+            ))}
+          </select>
+        </div>
+        <div class="campo">
+          <label for="cotizar-viajeros">{cotizar.viajeros.label}</label>
+          <select id="cotizar-viajeros" name="viajeros">
+            {cotizar.viajeros.opciones.map((o) => (
+              <option selected={o === cotizar.viajeros.seleccionado}>{o}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <div class="expres__pie">
+        <label class="consentimiento">
+          <input type="checkbox" name="acepto" />
+          <span>{cotizar.consentimiento}</span>
+        </label>
+        <button class="boton boton--verde" type="submit">
+          {cotizar.enviar}
+        </button>
+      </div>
+      <p class="error" role="alert" hidden></p>
+    </form>
   </div>
+  <p class="portada__pie">
+    <Icono nombre="map-pin" />
+    {pie}
+  </p>
 </section>

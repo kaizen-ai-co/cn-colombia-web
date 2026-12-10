@@ -780,7 +780,7 @@ html.con-mov[data-motion="full"] .etapas.visto::before {
   content: "";
   position: absolute;
   bottom: -5px;
-  left: calc(var(--progreso, 0) * 100% - 4px);
+  left: min(calc(var(--progreso, 0) * 100% - 4px), calc(100% - 9px));
   width: 9px;
   height: 9px;
   border-radius: 50%;

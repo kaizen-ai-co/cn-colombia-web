@@ -1,0 +1,23 @@
+---
+/** Ícono Phosphor en línea (src/icons, MIT). Decorativo por defecto. */
+import type { Icono } from "@/content/schemas";
+
+interface Props {
+  nombre: Icono;
+  class?: string;
+}
+
+const svgs = import.meta.glob<string>("/src/icons/*.svg", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+const { nombre, class: clase } = Astro.props;
+const crudo = svgs[`/src/icons/${nombre}.svg`] ?? "";
+const svg = crudo.replace(
+  "<svg ",
+  `<svg aria-hidden="true" focusable="false" class="icono${clase ? ` ${clase}` : ""}" `,
+);
+---
+
+<Fragment set:html={svg} />
