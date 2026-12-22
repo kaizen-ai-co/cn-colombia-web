@@ -1,0 +1,368 @@
+/* Prototipo de /admin. Solo tokens de marca. Letra de datos: Montserrat. */
+.adm {
+  font-family: var(--titular);
+  font-size: 0.95rem;
+  background: var(--arena);
+}
+.adm h1 {
+  font-size: 1.6rem;
+}
+.adm h2 {
+  font-size: 1.05rem;
+}
+.adm-aviso {
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.82rem;
+  background: var(--noche);
+  color: var(--blanco);
+}
+.adm-caja {
+  background: var(--blanco);
+  border: 1px solid var(--arena-2);
+  border-radius: var(--radio-m);
+  padding: 1.25rem;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  min-width: 0;
+}
+.adm-entrada {
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - 6rem);
+  padding: 1rem;
+}
+.adm-entrada .adm-caja {
+  width: min(100%, 25rem);
+  padding: 2rem;
+  justify-items: center;
+  text-align: center;
+}
+.adm-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.6rem max(1rem, calc((100vw - 72rem) / 2));
+  background: var(--blanco);
+  border-bottom: 1px solid var(--arena-2);
+}
+.adm-cabecera img {
+  height: 44px;
+  width: auto;
+}
+.adm-cabecera nav {
+  display: flex;
+  gap: 0.25rem;
+  margin-right: auto;
+}
+.adm-cabecera nav button {
+  min-height: var(--tap);
+  padding: 0 0.8rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font: 600 0.9rem var(--titular);
+  color: var(--pizarra);
+  cursor: pointer;
+}
+.adm-cabecera nav button[aria-current] {
+  color: var(--noche);
+  border-color: var(--verde);
+}
+@media (max-width: 699px) {
+  .adm-cabecera nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .adm-cabecera nav button {
+    padding: 0 0.4rem;
+  }
+  .adm-cabecera > .adm-accion {
+    margin-left: auto;
+  }
+}
+.adm-cuerpo {
+  width: min(100% - 2rem, 72rem);
+  margin: 1.75rem auto 4rem;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.adm-filtros,
+.adm-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: end;
+}
+.adm label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--noche);
+}
+.adm input,
+.adm select {
+  min-height: var(--tap);
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 1.5px solid var(--k-cn-borde-campo);
+  border-radius: var(--radio-s);
+  background: var(--blanco);
+  font: 400 0.95rem var(--titular);
+  color: var(--noche);
+}
+.adm-form {
+  display: grid;
+}
+@media (min-width: 700px) {
+  .adm-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .adm-form > .adm-previa,
+  .adm-form > .error {
+    grid-column: 1 / -1;
+  }
+}
+.adm-form .boton {
+  justify-self: start;
+}
+.adm .error:empty {
+  display: none;
+}
+.adm-cifras {
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+.adm-cifras .adm-caja {
+  gap: 0.25rem;
+}
+.adm-cifras dt {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.adm-cifras dd {
+  margin: 0;
+  font: 700 2rem/1.2 var(--titular);
+  color: var(--noche);
+}
+.adm-cifras .adm-cambio,
+.adm-ayuda {
+  font: 400 0.82rem/1.5 var(--titular);
+  color: var(--pizarra);
+}
+.adm-dos {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 900px) {
+  .adm-dos {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+  .adm-dos--pareja {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.adm-grafica {
+  position: relative;
+}
+.adm-grafica svg {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+}
+.adm-guia {
+  stroke: var(--arena-2);
+}
+.adm-eje {
+  font: 400 11px var(--titular);
+  fill: var(--pizarra);
+}
+@media (max-width: 699px) {
+  .adm-eje {
+    font-size: 18px;
+  }
+}
+.adm-linea {
+  fill: none;
+  stroke: var(--oceano-texto);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.adm-cruz {
+  stroke: var(--k-cn-borde-campo);
+}
+.adm-punto {
+  fill: var(--oceano-texto);
+  stroke: var(--blanco);
+  stroke-width: 2;
+}
+.adm-nota {
+  position: absolute;
+  top: 0;
+  translate: -50% -50%;
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radio-s);
+  background: var(--noche);
+  color: var(--blanco);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.adm-barras,
+.adm-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.adm-barras li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem 1rem;
+  font-size: 0.9rem;
+}
+.adm-barras__pista {
+  grid-column: 1 / -1;
+  height: 10px;
+}
+.adm-barras__pista span {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0;
+  background: var(--oceano-texto);
+}
+.adm-desliza {
+  overflow-x: auto;
+}
+.adm table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+.adm th,
+.adm td {
+  padding: 0.65rem 0.75rem;
+  text-align: right;
+  border-bottom: 1px solid var(--arena-2);
+  white-space: nowrap;
+}
+.adm th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.adm thead th {
+  font-weight: 600;
+  color: var(--noche);
+}
+.adm tbody th {
+  font-weight: 500;
+}
+.adm summary {
+  cursor: pointer;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--oceano-texto);
+}
+.adm-previa {
+  padding: 1rem;
+  border-radius: var(--radio-s);
+  background: var(--arena);
+}
+.adm-previa dl,
+.adm-links dl {
+  margin: 0;
+  display: grid;
+  gap: 0.2rem;
+}
+.adm-previa dt,
+.adm-links dt {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--noche);
+}
+.adm-previa dd,
+.adm-links dd {
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
+  font-size: 0.88rem;
+}
+.adm-links > li {
+  display: grid;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--arena-2);
+}
+.adm-links > li > div:first-child {
+  display: grid;
+}
+.adm-links dd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.adm-acciones {
+  display: flex;
+  gap: 0.5rem;
+}
+.adm-links > .adm-acceso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+.adm-acceso strong {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.adm-accion {
+  flex: none;
+  min-height: var(--tap);
+  padding: 0 0.9rem;
+  border: 1px solid var(--k-cn-borde-campo);
+  border-radius: 999px;
+  background: var(--blanco);
+  font: 600 0.82rem var(--titular);
+  color: var(--noche);
+  cursor: pointer;
+}
+.adm-accion:hover {
+  background: var(--arena);
+}
+.adm-archivado strong,
+.adm-archivado dl {
+  opacity: 0.65;
+}
+/* En celular la tabla cabe completa: la conversión es el dato que más se mira. */
+@media (max-width: 699px) {
+  .adm table {
+    font-size: 0.76rem;
+  }
+  .adm th,
+  .adm td {
+    padding: 0.6rem 0.25rem;
+    white-space: normal;
+  }
+  .adm td {
+    white-space: nowrap;
+  }
+}

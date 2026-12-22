@@ -13,10 +13,10 @@ const site = JSON.parse(
 export default defineConfig({
   site: site.url,
   trailingSlash: "ignore",
-  // Las demos llevan noindex: no van al sitemap
+  // Las demos y el panel llevan noindex: no van al sitemap
   integrations: [
     react(),
-    sitemap({ filter: (page) => !new URL(page).pathname.startsWith("/demo/") }),
+    sitemap({ filter: (page) => !/^\/(demo|admin)\b/.test(new URL(page).pathname) }),
   ],
   vite: {
     plugins: [tailwindcss()],

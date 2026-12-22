@@ -1,0 +1,22 @@
+---
+/** PROTOTIPO del panel (datos ficticios). La versión real exige servidor, Google y lista de correos. */
+import "@/styles/global.css";
+import "@/styles/admin.css";
+import { site } from "@/content/site";
+import textos from "@/content/demos/admin.json";
+import PanelAdmin from "@/demo/admin/PanelAdmin";
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{textos.titulo}</title>
+    <link rel="icon" href="/favicon.png" type="image/png" />
+  </head>
+  <body class="adm">
+    <PanelAdmin client:load logo={site.logo.src} />
+  </body>
+</html>

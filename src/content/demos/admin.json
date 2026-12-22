@@ -1,0 +1,137 @@
+{
+  "titulo": "Panel de CN Colombia",
+  "estado": "Prototipo",
+  "aviso": "Datos ficticios. La entrada con Google está simulada y nada se guarda en un servidor.",
+  "logoAlt": "CN Colombia Viajes y Turismo",
+  "entrada": {
+    "titulo": "Panel de pautas y métricas",
+    "texto": "Solo entran los correos autorizados.",
+    "google": "Entrar con Google",
+    "rechazo": "Probar con un correo no autorizado",
+    "sinAccesoTitulo": "Sin acceso",
+    "sinAcceso": "Este correo no está en la lista. Pida acceso a quien administra el panel.",
+    "volver": "Volver"
+  },
+  "salir": "Salir",
+  "secciones": { "metricas": "Métricas", "links": "Links de pauta", "accesos": "Accesos" },
+  "filtros": {
+    "periodo": "Período",
+    "dias7": "Últimos 7 días",
+    "dias30": "Últimos 30 días",
+    "origen": "Origen",
+    "todos": "Todos los orígenes",
+    "csv": "Descargar CSV"
+  },
+  "metricas": {
+    "visitas": "Visitas",
+    "visitantes": "Visitantes aproximados",
+    "inicia": "Cotizaciones iniciadas",
+    "abre": "WhatsApp abiertos",
+    "anterior": "frente al período anterior",
+    "sinAnterior": "Sin período anterior",
+    "porDia": "Visitas por día",
+    "embudo": "De la visita a WhatsApp",
+    "porLink": "Resultado por link",
+    "link": "Link",
+    "conversion": "Conversión",
+    "conversionAyuda": "Conversión: WhatsApp abiertos sobre visitas. Abrir WhatsApp no es un mensaje recibido ni una venta.",
+    "sinLink": "Sin link de pauta",
+    "paginas": "Páginas más vistas",
+    "dispositivos": "Dispositivos",
+    "tabla": "Ver los datos por día",
+    "fecha": "Fecha"
+  },
+  "links": {
+    "titulo": "Crear un link",
+    "destino": "Página de destino",
+    "plataforma": "Dónde se va a publicar",
+    "campana": "Campaña",
+    "campanaEjemplo": "San Andrés enero",
+    "anuncio": "Anuncio o variante",
+    "anuncioEjemplo": "Video 1",
+    "crear": "Crear link",
+    "falta": "Escriba la campaña y el anuncio.",
+    "repetido": "Ya existe un link con esa campaña, lugar y anuncio.",
+    "completo": "Link completo, para anuncios",
+    "corto": "Link corto, para biografía, historias o impresos",
+    "referencia": "Referencia en WhatsApp",
+    "copiar": "Copiar",
+    "copiado": "Copiado",
+    "lista": "Links creados",
+    "duplicar": "Duplicar",
+    "archivar": "Archivar",
+    "activar": "Reactivar",
+    "archivado": "Archivado",
+    "vacio": "Complete campaña y anuncio para ver el link.",
+    "qr": "El código QR y la redirección del link corto se activan con el servidor."
+  },
+  "accesos": {
+    "titulo": "Correos autorizados",
+    "texto": "Quien no esté aquí no entra, aunque tenga cuenta de Google.",
+    "correo": "Correo de Google",
+    "permiso": "Permiso",
+    "administrar": "Administrar",
+    "ver": "Solo ver",
+    "agregar": "Agregar",
+    "quitar": "Quitar",
+    "error": "Escriba un correo válido que no esté en la lista.",
+    "propio": "Es su cuenta"
+  },
+  "destinos": [
+    { "valor": "/", "nombre": "Inicio" },
+    { "valor": "/destinos", "nombre": "Destinos" },
+    { "valor": "/servicios", "nombre": "Servicios" },
+    { "valor": "/cotizar", "nombre": "Cotizar" }
+  ],
+  "plataformas": [
+    {
+      "id": "instagram-ads",
+      "nombre": "Anuncio en Instagram",
+      "fuente": "instagram",
+      "medio": "paid_social",
+      "sigla": "IG"
+    },
+    {
+      "id": "facebook-ads",
+      "nombre": "Anuncio en Facebook",
+      "fuente": "facebook",
+      "medio": "paid_social",
+      "sigla": "FB"
+    },
+    {
+      "id": "google-ads",
+      "nombre": "Anuncio en Google",
+      "fuente": "google",
+      "medio": "cpc",
+      "sigla": "GO"
+    },
+    {
+      "id": "tiktok-ads",
+      "nombre": "Anuncio en TikTok",
+      "fuente": "tiktok",
+      "medio": "paid_social",
+      "sigla": "TT"
+    },
+    {
+      "id": "instagram",
+      "nombre": "Biografía o historia de Instagram",
+      "fuente": "instagram",
+      "medio": "social",
+      "sigla": "BI"
+    },
+    {
+      "id": "whatsapp",
+      "nombre": "Mensaje de WhatsApp",
+      "fuente": "whatsapp",
+      "medio": "mensaje",
+      "sigla": "WA"
+    },
+    {
+      "id": "impreso",
+      "nombre": "Impreso con código QR",
+      "fuente": "impreso",
+      "medio": "qr",
+      "sigla": "QR"
+    }
+  ]
+}
