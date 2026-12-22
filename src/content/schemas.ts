@@ -40,6 +40,7 @@ export const siteConfigSchema = z.object({
   whatsapp: z.object({
     numero: z.string().regex(/^\d{10,15}$/), // ficticio hasta que el cliente entregue el real
     plantilla: z.string().min(1), // admite {destino}, {mes} y {viajeros}
+    referencia: z.string().min(1), // admite {ref}: de qué anuncio llegó la persona
     errorFaltan: z.string().min(1), // admite {faltan}
     faltaDestino: z.string().min(1),
     faltaConsentimiento: z.string().min(1),

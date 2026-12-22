@@ -1,4 +1,4 @@
-/* Prototipo de /admin. Solo tokens de marca. Letra de datos: Montserrat. */
+/* Panel /admin. Solo tokens de marca. Letra de datos: Montserrat. */
 .adm {
   font-family: var(--titular);
   font-size: 0.95rem;
@@ -87,6 +87,10 @@
   }
   .adm-cabecera > .adm-accion {
     margin-left: auto;
+  }
+  .adm-cuenta {
+    order: 1;
+    flex-basis: 100%;
   }
 }
 .adm-cuerpo {
@@ -365,4 +369,39 @@
   .adm td {
     white-space: nowrap;
   }
+}
+
+.adm button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.adm-cuenta {
+  overflow-wrap: anywhere;
+}
+.adm-niveles {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem;
+  border-radius: var(--radio-s);
+  background: var(--arena);
+}
+@media (min-width: 700px) {
+  .adm-niveles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.adm-niveles dt {
+  font-weight: 600;
+  color: var(--noche);
+}
+.adm-niveles dd {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.adm-acceso select {
+  width: auto;
+}
+.adm-acciones {
+  flex-wrap: wrap;
 }

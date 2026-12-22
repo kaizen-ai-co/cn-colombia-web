@@ -1,11 +1,14 @@
-// Capturas de evidencia en 390px (móvil) y 1440px (escritorio) de todas las páginas de dist/.
+// Capturas de evidencia en 390px (móvil) y 1440px (escritorio) de todas las páginas estáticas de dist/client/.
+// El panel /admin necesita servidor y sesión: no sale aquí.
 // Uso: npm run build && npm run shots   → archivos en screenshots/<fecha>/
 // Usa Chrome instalado; si no existe, Chromium de Playwright (npx playwright install chromium).
-import { spawn } from "node:child_process";
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
 import { mkdirSync, readdirSync, statSync, existsSync } from "node:fs";
-import { join, relative } from "node:path";
+import { extname, join, normalize, relative } from "node:path";
 import { chromium } from "@playwright/test";
 
+const DIST = "dist/client";
 const PORT = 4322;
 const BASE = `http://localhost:${PORT}`;
 const WIDTHS = [
@@ -13,7 +16,7 @@ const WIDTHS = [
   { name: "1440", width: 1440, height: 900 },
 ];
 
-if (!existsSync("dist")) {
+if (!existsSync(DIST)) {
   console.error("No existe dist/. Corre primero: npm run build");
   process.exit(1);
 }
@@ -23,28 +26,32 @@ const routes = [];
   for (const n of readdirSync(dir)) {
     const p = join(dir, n);
     if (statSync(p).isDirectory()) walk(p);
-    else if (n === "index.html") routes.push("/" + relative("dist", dir).split("\\").join("/"));
+    else if (n === "index.html") routes.push("/" + relative(DIST, dir).split("\\").join("/"));
   }
-})("dist");
+})(DIST);
 const paths = routes.map((r) => (r === "/" ? "/" : r.replace(/^\/+/, "/") + "/"));
 
-const server = spawn(`npx astro preview --port ${PORT}`, { shell: true, stdio: "ignore" });
-const stop = () => {
-  if (process.platform === "win32") spawn("taskkill", ["/pid", String(server.pid), "/f", "/t"]);
-  else server.kill();
+// Servidor estático mínimo: el adaptador de Vercel no trae `astro preview`.
+const TIPOS = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css",
+  ".js": "text/javascript",
+  ".webp": "image/webp",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
+  ".woff2": "font/woff2",
 };
-
-async function waitForServer() {
-  for (let i = 0; i < 60; i++) {
-    try {
-      if ((await fetch(BASE)).ok) return;
-    } catch {
-      /* aún no arranca */
-    }
-    await new Promise((r) => setTimeout(r, 500));
+const server = createServer(async (req, res) => {
+  const ruta = normalize(decodeURIComponent(new URL(req.url, BASE).pathname));
+  const archivo = join(DIST, extname(ruta) ? ruta : join(ruta, "index.html"));
+  try {
+    const datos = await readFile(archivo);
+    res.writeHead(200, { "content-type": TIPOS[extname(archivo)] ?? "application/octet-stream" });
+    res.end(datos);
+  } catch {
+    res.writeHead(404).end();
   }
-  throw new Error("El servidor de preview no arrancó");
-}
+}).listen(PORT);
 
 const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
 const out = join("screenshots", stamp);
@@ -52,7 +59,6 @@ mkdirSync(out, { recursive: true });
 
 let browser;
 try {
-  await waitForServer();
   browser = await chromium.launch({ channel: "chrome" }).catch(() => chromium.launch());
   // Un ancho por pestaña, en paralelo.
   const capturar = async (w) => {
@@ -89,5 +95,5 @@ try {
   process.exitCode = 1;
 } finally {
   await browser?.close();
-  stop();
+  server.close();
 }

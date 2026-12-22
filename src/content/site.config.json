@@ -44,6 +44,7 @@
   "whatsapp": {
     "numero": "573000000001",
     "plantilla": "Hola, quisiera cotizar un viaje.\nDestino: {destino}\nMes: {mes}\nViajeros: {viajeros}",
+    "referencia": "Ref: {ref}",
     "errorFaltan": "Para continuar, indique {faltan}.",
     "faltaDestino": "el destino",
     "faltaConsentimiento": "su autorización de datos",

@@ -1,0 +1,14 @@
+---
+/** Ruta propia para que Vercel la entregue también cuando el servidor no encuentra una dirección. */
+import { getEntry } from "astro:content";
+import BaseLayout from "@/components/layout/BaseLayout.astro";
+import SectionRenderer from "@/components/sections/SectionRenderer.astro";
+
+const pagina = await getEntry("pages", "404");
+if (!pagina) throw new Error("Falta src/content/pages/404.json");
+const { title, description, ogImage, noindex, sections } = pagina.data;
+---
+
+<BaseLayout {title} {description} {ogImage} {noindex}>
+  <SectionRenderer {sections} />
+</BaseLayout>

@@ -2,11 +2,14 @@
  * Cotización exprés → WhatsApp con el mensaje armado. Todos los textos y el número llegan
  * en data-* desde site.config.json (el número es ficticio hasta que el cliente entregue el real).
  */
+import { medir, referencia } from "./medir";
+
 const rellenar = (plantilla: string, datos: Record<string, string>) =>
   plantilla.replace(/\{(\w+)\}/g, (_, k: string) => datos[k] ?? "");
 
 for (const form of document.querySelectorAll<HTMLFormElement>("form[data-cotizar]")) {
   const d = form.dataset;
+  form.addEventListener("input", () => void medir("inicia"), { once: true });
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const datos = new FormData(form);
@@ -27,11 +30,13 @@ for (const form of document.querySelectorAll<HTMLFormElement>("form[data-cotizar
       return;
     }
     if (error) error.hidden = true;
-    const texto = rellenar(d.plantilla ?? "", {
+    const ref = referencia();
+    const mensaje = rellenar(d.plantilla ?? "", {
       destino,
       mes: String(datos.get("mes") ?? ""),
       viajeros: String(datos.get("viajeros") ?? ""),
     });
+    const texto = ref ? `${mensaje}\n${rellenar(d.referencia ?? "", { ref })}` : mensaje;
     const url = `https://wa.me/${d.numero}?text=${encodeURIComponent(texto)}`;
 
     // Enlace de respaldo por si el navegador bloquea la ventana nueva.
@@ -47,6 +52,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>("form[data-cotizar
     enlace.rel = "noopener";
     enlace.textContent = d.abrir ?? "";
     aviso.replaceChildren(`${d.listo ?? ""} `, enlace);
+    void medir("abre");
     window.open(url, "_blank", "noopener");
   });
 }

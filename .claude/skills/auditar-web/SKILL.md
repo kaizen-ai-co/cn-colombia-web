@@ -28,7 +28,7 @@ Solo lectura: no corrijas nada hasta que el usuario elija qué arreglar.
 
 - Capturas de 390px y 1440px: desbordes, texto cortado, menú móvil usable, CTA visible.
 
-**SEO técnico** (revisa el HTML de `dist/`)
+**SEO técnico** (revisa el HTML de `dist/client/`)
 
 - `<title>` ≤ 60 y `description` ≤ 160 únicos por página; `canonical`; `lang`.
 - Open Graph: `og:title`, `og:description`, `og:image` (existe el archivo y mide 1200×630), `og:url`.

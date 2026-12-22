@@ -1,10 +1,46 @@
 ---
-/** PROTOTIPO del panel (datos ficticios). La versión real exige servidor, Google y lista de correos. */
+/** Panel de CN. Se arma en el servidor en cada visita: sin sesión válida no sale ningún dato. */
 import "@/styles/global.css";
 import "@/styles/admin.css";
 import { site } from "@/content/site";
-import textos from "@/content/demos/admin.json";
-import PanelAdmin from "@/demo/admin/PanelAdmin";
+import PanelAdmin from "@/panel/PanelAdmin";
+import { textos } from "@/panel/datos";
+import { listarAccesos } from "@/servidor/accesos";
+import { hayBase } from "@/servidor/db";
+import { hayGoogle } from "@/servidor/google";
+import { listarLinks } from "@/servidor/links";
+import { usuarioActual } from "@/servidor/sesion";
+
+export const prerender = false;
+
+const e = textos.entrada;
+const faltan = [!hayBase() && e.base, !hayGoogle() && e.claves].filter(Boolean);
+const aviso = Astro.url.searchParams.get("aviso");
+
+const cargar = async () => {
+  const usuario = await usuarioActual(Astro.cookies);
+  if (!usuario) return null;
+  const admin = usuario.nivel === "administrador";
+  const [links, accesos] = await Promise.all([listarLinks(), admin ? listarAccesos() : []]);
+  return { usuario, links, accesos };
+};
+let caida = false;
+const datos = faltan.length
+  ? null
+  : await cargar().catch((error) => {
+      console.error(error);
+      caida = true;
+      return null;
+    });
+
+Astro.response.headers.set("Cache-Control", "no-store");
+Astro.response.headers.set("X-Frame-Options", "DENY");
+Astro.response.headers.set("Referrer-Policy", "same-origin");
+const titulo = faltan.length
+  ? e.configurarTitulo
+  : aviso === "sin-acceso"
+    ? e.sinAccesoTitulo
+    : e.titulo;
 ---
 
 <!doctype html>
@@ -17,6 +53,42 @@ import PanelAdmin from "@/demo/admin/PanelAdmin";
     <link rel="icon" href="/favicon.png" type="image/png" />
   </head>
   <body class="adm">
-    <PanelAdmin client:load logo={site.logo.src} />
+    <p class="adm-aviso">
+      <span class="estado estado--prototipo">{textos.estado}</span>
+      {textos.aviso}
+    </p>
+    {datos ? (
+      <PanelAdmin client:load logo={site.logo.src} base={Astro.url.origin} {...datos} />
+    ) : (
+      <main class="adm-entrada">
+        <div class="adm-caja">
+          <img src={site.logo.src} alt={textos.logoAlt} width="171" height="53" />
+          <h1>{titulo}</h1>
+          {faltan.length > 0 && (
+            <>
+              <p>{e.configurar}</p>
+              <ul>
+                {faltan.map((f) => (
+                  <li>{f}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          {!faltan.length && (
+            <>
+              <p>{aviso === "sin-acceso" ? e.sinAcceso : e.texto}</p>
+              {(caida || aviso === "fallo") && (
+                <p class="error" role="alert">
+                  {caida ? e.caida : e.fallo}
+                </p>
+              )}
+              <a class="boton boton--azul" href="/api/auth/google">
+                {aviso === "sin-acceso" ? e.otra : e.google}
+              </a>
+            </>
+          )}
+        </div>
+      </main>
+    )}
   </body>
 </html>

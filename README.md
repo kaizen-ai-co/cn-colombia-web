@@ -41,3 +41,11 @@ npm run dev
 `/demo/lead-crm`: formulario móvil → asignación por ciudad y servicio → lead en un CRM ficticio. Datos de `src/demo/fixtures/`, todo en el navegador, sin red.
 
 Reglas completas del proyecto en [CLAUDE.md](CLAUDE.md).
+
+## Panel /admin
+
+Necesita Postgres y un cliente de Google. Copie `.env.example`, complete los valores y cárguelos en
+el entorno. Las tablas se crean solas en el primer uso. `ADMIN_INICIAL` es el correo que entra como
+primer administrador; las demás cuentas se manejan desde el panel. Ningún valor va en el repo.
+
+En Google, la dirección de retorno autorizada es `<dominio>/api/auth/callback`.

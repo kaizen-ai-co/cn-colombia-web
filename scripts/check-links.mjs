@@ -1,9 +1,9 @@
-// Revisa enlaces internos y anclas en dist/ (correr después de `npm run build`).
+// Revisa enlaces internos y anclas en dist/client/ (correr después de `npm run build`).
 // Externos no se consultan para no depender de la red; se listan para revisión manual.
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, relative, posix } from "node:path";
 
-const DIST = "dist";
+const DIST = "dist/client";
 if (!existsSync(DIST)) {
   console.error("No existe dist/. Corre primero: npm run build");
   process.exit(1);

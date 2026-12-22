@@ -1,7 +1,8 @@
+import qrcode from "qrcode-generator";
 import { useState } from "react";
 import {
   crearLink,
-  normalizar,
+  pedir,
   plataforma,
   textos,
   urlCompleta,
@@ -33,18 +34,49 @@ function Copiar({ texto, nombre }: { texto: string; nombre: string }) {
   );
 }
 
+/** El QR lleva el link corto: tiene menos puntos y se lee mejor impreso. */
+const bajarQr = (base: string, codigo: string) => {
+  const qr = qrcode(0, "M");
+  qr.addData(urlCorta(base, codigo));
+  qr.make();
+  const svg = qr.createSvgTag({ cellSize: 10, margin: 40, scalable: true });
+  const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `qr-${codigo}.svg`;
+  a.click();
+  URL.revokeObjectURL(url);
+};
+
 interface Props {
+  base: string;
   links: LinkPauta[];
   puedeEditar: boolean;
   alCambiar: (links: LinkPauta[]) => void;
 }
 
-export default function Links({ links, puedeEditar, alCambiar }: Props) {
+export default function Links({ base, links, puedeEditar, alCambiar }: Props) {
   const inicial = { destino: "/destinos", plataforma: "instagram-ads", campana: "", anuncio: "" };
   const [datos, setDatos] = useState(inicial);
   const [error, setError] = useState("");
-  const completo = normalizar(datos.campana) !== "" && normalizar(datos.anuncio) !== "";
-  const nuevo = completo ? crearLink(datos, links) : null;
+  const [ocupado, setOcupado] = useState(false);
+  const nuevo = crearLink(
+    datos,
+    links.map((l) => l.ref),
+  );
+  const guardar = async (metodo: string, cambio: unknown) => {
+    setOcupado(true);
+    setError("");
+    try {
+      alCambiar(await pedir<LinkPauta[]>("links", metodo, cambio));
+      return true;
+    } catch (e) {
+      setError((e as Error).message);
+      return false;
+    } finally {
+      setOcupado(false);
+    }
+  };
   const poner = (campo: keyof typeof inicial) => (e: { target: { value: string } }) => {
     setDatos({ ...datos, [campo]: e.target.value });
     setError("");
@@ -58,17 +90,10 @@ export default function Links({ links, puedeEditar, alCambiar }: Props) {
           <form
             className="adm-form"
             noValidate
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
-              if (!nuevo) return setError(t.falta);
-              if (
-                links.some(
-                  (l) => urlCompleta(l) === urlCompleta(nuevo) || l.codigo === nuevo.codigo,
-                )
-              )
-                return setError(t.repetido);
-              alCambiar([nuevo, ...links]);
-              setDatos({ ...datos, anuncio: "" });
+              if (!nuevo) return setError(textos.errores.falta);
+              if (await guardar("POST", datos)) setDatos({ ...datos, anuncio: "" });
             }}
           >
             <label>
@@ -111,9 +136,9 @@ export default function Links({ links, puedeEditar, alCambiar }: Props) {
               {nuevo ? (
                 <dl>
                   <dt>{t.completo}</dt>
-                  <dd>{urlCompleta(nuevo)}</dd>
+                  <dd>{urlCompleta(base, nuevo)}</dd>
                   <dt>{t.corto}</dt>
-                  <dd>{urlCorta(nuevo.codigo)}</dd>
+                  <dd>{urlCorta(base, nuevo.codigo)}</dd>
                   <dt>{t.referencia}</dt>
                   <dd>{`Ref: ${nuevo.ref}`}</dd>
                 </dl>
@@ -124,70 +149,76 @@ export default function Links({ links, puedeEditar, alCambiar }: Props) {
             <p className="error" role="alert">
               {error}
             </p>
-            <button type="submit" className="boton boton--verde">
+            <button type="submit" className="boton boton--verde" disabled={ocupado}>
               {t.crear}
             </button>
           </form>
-          <p className="adm-ayuda">{t.qr}</p>
         </section>
       )}
 
       <section className="adm-caja">
         <h2>{t.lista}</h2>
+        {links.length === 0 && <p>{t.ninguno}</p>}
         <ul className="adm-links">
           {links.map((l) => (
             <li key={l.codigo} className={l.archivado ? "adm-archivado" : undefined}>
               <div>
                 <strong>{l.codigo}</strong>
                 <span className="adm-ayuda">
-                  {plataforma(l.plataforma).nombre} · Ref: {l.ref}
+                  {plataforma(l.plataforma)?.nombre} · Ref: {l.ref}
                   {l.archivado && ` · ${t.archivado}`}
                 </span>
               </div>
               <dl>
                 <dt>{t.completo}</dt>
                 <dd>
-                  <span>{urlCompleta(l)}</span>
-                  <Copiar texto={urlCompleta(l)} nombre={`${t.completo}, ${l.codigo}`} />
+                  <span>{urlCompleta(base, l)}</span>
+                  <Copiar texto={urlCompleta(base, l)} nombre={`${t.completo}, ${l.codigo}`} />
                 </dd>
                 <dt>{t.corto}</dt>
                 <dd>
-                  <span>{urlCorta(l.codigo)}</span>
-                  <Copiar texto={urlCorta(l.codigo)} nombre={`${t.corto}, ${l.codigo}`} />
+                  <span>{urlCorta(base, l.codigo)}</span>
+                  <Copiar texto={urlCorta(base, l.codigo)} nombre={`${t.corto}, ${l.codigo}`} />
                 </dd>
               </dl>
-              {puedeEditar && (
-                <div className="adm-acciones">
-                  <button
-                    type="button"
-                    className="adm-accion"
-                    onClick={() => {
-                      setDatos({
-                        destino: l.destino,
-                        plataforma: l.plataforma,
-                        campana: l.campana,
-                        anuncio: "",
-                      });
-                      scrollTo({ top: 0 });
-                    }}
-                  >
-                    {t.duplicar}
-                  </button>
-                  <button
-                    type="button"
-                    className="adm-accion"
-                    onClick={() =>
-                      alCambiar(
-                        links.map((x) =>
-                          x.codigo === l.codigo ? { ...x, archivado: !x.archivado } : x,
-                        ),
-                      )
-                    }
-                  >
-                    {l.archivado ? t.activar : t.archivar}
-                  </button>
-                </div>
-              )}
+              <div className="adm-acciones">
+                <button
+                  type="button"
+                  className="adm-accion"
+                  onClick={() => bajarQr(base, l.codigo)}
+                >
+                  {t.qr}
+                </button>
+                {puedeEditar && (
+                  <>
+                    <button
+                      type="button"
+                      className="adm-accion"
+                      onClick={() => {
+                        setDatos({
+                          destino: l.destino,
+                          plataforma: l.plataforma,
+                          campana: l.campana,
+                          anuncio: "",
+                        });
+                        scrollTo({ top: 0 });
+                      }}
+                    >
+                      {t.duplicar}
+                    </button>
+                    <button
+                      type="button"
+                      className="adm-accion"
+                      disabled={ocupado}
+                      onClick={() =>
+                        void guardar("PATCH", { codigo: l.codigo, archivado: !l.archivado })
+                      }
+                    >
+                      {l.archivado ? t.activar : t.archivar}
+                    </button>
+                  </>
+                )}
+              </div>
             </li>
           ))}
         </ul>

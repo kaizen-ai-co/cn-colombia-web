@@ -1,26 +1,36 @@
 {
   "titulo": "Panel de CN Colombia",
-  "estado": "Prototipo",
-  "aviso": "Datos ficticios. La entrada con Google está simulada y nada se guarda en un servidor.",
+  "estado": "En pruebas",
+  "aviso": "Versión de prueba. Las cifras salen solo de las visitas a esta vista previa.",
   "logoAlt": "CN Colombia Viajes y Turismo",
   "entrada": {
     "titulo": "Panel de pautas y métricas",
     "texto": "Solo entran los correos autorizados.",
     "google": "Entrar con Google",
-    "rechazo": "Probar con un correo no autorizado",
+    "otra": "Entrar con otra cuenta",
     "sinAccesoTitulo": "Sin acceso",
-    "sinAcceso": "Este correo no está en la lista. Pida acceso a quien administra el panel.",
-    "volver": "Volver"
+    "sinAcceso": "Su correo no está en la lista. Pida acceso a quien administra el panel.",
+    "fallo": "No se pudo entrar con Google. Intente de nuevo.",
+    "configurarTitulo": "Falta configurar el panel",
+    "configurar": "Todavía faltan estos datos en Vercel:",
+    "base": "La base de datos",
+    "claves": "Las claves de Google",
+    "caida": "No se pudo abrir la base de datos. Intente de nuevo en un momento."
   },
   "salir": "Salir",
-  "secciones": { "metricas": "Métricas", "links": "Links de pauta", "accesos": "Accesos" },
+  "secciones": {
+    "metricas": "Métricas",
+    "links": "Links de pauta",
+    "accesos": "Accesos"
+  },
   "filtros": {
     "periodo": "Período",
     "dias7": "Últimos 7 días",
     "dias30": "Últimos 30 días",
     "origen": "Origen",
     "todos": "Todos los orígenes",
-    "csv": "Descargar CSV"
+    "csv": "Descargar CSV",
+    "dias90": "Últimos 90 días"
   },
   "metricas": {
     "visitas": "Visitas",
@@ -39,7 +49,14 @@
     "paginas": "Páginas más vistas",
     "dispositivos": "Dispositivos",
     "tabla": "Ver los datos por día",
-    "fecha": "Fecha"
+    "fecha": "Fecha",
+    "cargando": "Cargando…",
+    "vacio": "Todavía no hay visitas en este período.",
+    "nombresDispositivo": {
+      "celular": "Celular",
+      "computador": "Computador",
+      "tableta": "Tableta"
+    }
   },
   "links": {
     "titulo": "Crear un link",
@@ -50,8 +67,6 @@
     "anuncio": "Anuncio o variante",
     "anuncioEjemplo": "Video 1",
     "crear": "Crear link",
-    "falta": "Escriba la campaña y el anuncio.",
-    "repetido": "Ya existe un link con esa campaña, lugar y anuncio.",
     "completo": "Link completo, para anuncios",
     "corto": "Link corto, para biografía, historias o impresos",
     "referencia": "Referencia en WhatsApp",
@@ -63,25 +78,53 @@
     "activar": "Reactivar",
     "archivado": "Archivado",
     "vacio": "Complete campaña y anuncio para ver el link.",
-    "qr": "El código QR y la redirección del link corto se activan con el servidor."
+    "qr": "Descargar QR",
+    "ninguno": "Todavía no hay links. Cree el primero."
   },
   "accesos": {
-    "titulo": "Correos autorizados",
-    "texto": "Quien no esté aquí no entra, aunque tenga cuenta de Google.",
+    "titulo": "Cuentas con acceso",
+    "texto": "Quien no esté aquí no entra, aunque tenga cuenta de Google. Los cambios se aplican de inmediato.",
     "correo": "Correo de Google",
-    "permiso": "Permiso",
-    "administrar": "Administrar",
-    "ver": "Solo ver",
+    "nivel": "Nivel de acceso",
     "agregar": "Agregar",
     "quitar": "Quitar",
-    "error": "Escriba un correo válido que no esté en la lista.",
-    "propio": "Es su cuenta"
+    "confirmar": "¿Quitar el acceso a {correo}?",
+    "propio": "Es su cuenta",
+    "niveles": [
+      {
+        "id": "administrador",
+        "nombre": "Administrador",
+        "detalle": "Hace todo y maneja las cuentas."
+      },
+      {
+        "id": "editor",
+        "nombre": "Editor",
+        "detalle": "Crea y archiva links, y ve las métricas."
+      },
+      {
+        "id": "lector",
+        "nombre": "Lector",
+        "detalle": "Ve las métricas y copia links, sin cambiar nada."
+      }
+    ]
   },
   "destinos": [
-    { "valor": "/", "nombre": "Inicio" },
-    { "valor": "/destinos", "nombre": "Destinos" },
-    { "valor": "/servicios", "nombre": "Servicios" },
-    { "valor": "/cotizar", "nombre": "Cotizar" }
+    {
+      "valor": "/",
+      "nombre": "Inicio"
+    },
+    {
+      "valor": "/destinos",
+      "nombre": "Destinos"
+    },
+    {
+      "valor": "/servicios",
+      "nombre": "Servicios"
+    },
+    {
+      "valor": "/cotizar",
+      "nombre": "Cotizar"
+    }
   ],
   "plataformas": [
     {
@@ -133,5 +176,17 @@
       "medio": "qr",
       "sigla": "QR"
     }
-  ]
+  ],
+  "cuenta": "Cuenta",
+  "errores": {
+    "sesion": "Su sesión terminó. Entre de nuevo.",
+    "permiso": "Su nivel de acceso no permite este cambio.",
+    "origen": "No se pudo hacer el cambio desde esta página.",
+    "datos": "Revise los datos e intente de nuevo.",
+    "falta": "Escriba la campaña y el anuncio.",
+    "repetido": "Ya existe un link con esa campaña, lugar y anuncio.",
+    "correo": "Escriba un correo válido que no esté en la lista.",
+    "propio": "No puede cambiar su propio acceso.",
+    "servidor": "No se pudo completar. Intente de nuevo."
+  }
 }
