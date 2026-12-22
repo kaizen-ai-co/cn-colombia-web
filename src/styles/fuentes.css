@@ -18,3 +18,10 @@
   font-display: swap;
   src: url("/fonts/lora-latin-wght-italic.woff2") format("woff2");
 }
+/* Solo para el botón de Google del panel: lo piden sus normas de marca */
+@font-face {
+  font-family: "Google Sans";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/google-sans-latin-500-normal.woff2") format("woff2");
+}

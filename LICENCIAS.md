@@ -38,10 +38,12 @@ Solo entran recursos con licencia permisiva. Imágenes y modelos: solo **CC0** o
 
 ## Fuentes
 
-| Fuente                                                     | Origen                                                              | Licencia                  | Fecha      | Atribución |
-| ---------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------- | ---------- | ---------- |
-| montserrat-latin-wght-normal.woff2                         | npm `@fontsource-variable/montserrat` 5.3.1, copiada a public/fonts | SIL Open Font License 1.1 | 21/12/2026 | No         |
-| lora-latin-wght-normal.woff2, lora-latin-wght-italic.woff2 | npm `@fontsource-variable/lora` 5.3.1, copiada a public/fonts       | SIL Open Font License 1.1 | 21/12/2026 | No         |
+| Fuente                                                     | Origen                                                                                                              | Licencia                               | Fecha      | Atribución |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ---------- | ---------- |
+| montserrat-latin-wght-normal.woff2                         | npm `@fontsource-variable/montserrat` 5.3.1, copiada a public/fonts                                                 | SIL Open Font License 1.1              | 21/12/2026 | No         |
+| lora-latin-wght-normal.woff2, lora-latin-wght-italic.woff2 | npm `@fontsource-variable/lora` 5.3.1, copiada a public/fonts                                                       | SIL Open Font License 1.1              | 21/12/2026 | No         |
+| google-sans-latin-500-normal.woff2                         | npm `@fontsource/google-sans` 5.3.5, copiada a public/fonts                                                         | SIL Open Font License 1.1              | 22/12/2026 | No         |
+| google-g.svg                                               | Logo «G» de Google, para el botón de entrada del panel (https://developers.google.com/identity/branding-guidelines) | Marca de Google: solo según sus normas | 22/12/2026 | No         |
 
 ## Código
 

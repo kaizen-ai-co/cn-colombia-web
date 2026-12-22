@@ -52,7 +52,7 @@ const titulo = faltan.length
     <title>{textos.titulo}</title>
     <link rel="icon" href="/favicon.png" type="image/png" />
   </head>
-  <body class="adm">
+  <body class:list={["adm", !datos && "adm--entrada"]}>
     <p class="adm-aviso">
       <span class="estado estado--prototipo">{textos.estado}</span>
       {textos.aviso}
@@ -82,8 +82,9 @@ const titulo = faltan.length
                   {caida ? e.caida : e.fallo}
                 </p>
               )}
-              <a class="boton boton--azul" href="/api/auth/google">
-                {aviso === "sin-acceso" ? e.otra : e.google}
+              <a class="adm-google" href="/api/auth/google">
+                <img src="/logo/google-g.svg" alt="" width="20" height="20" />
+                {e.google}
               </a>
             </>
           )}

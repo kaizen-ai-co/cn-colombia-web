@@ -18,6 +18,8 @@
   --k-cn-blanco: #ffffff;
   --k-cn-texto-oscuro: #dfe8f1; /* texto sobre noche */
   --k-cn-pie-texto: #c9d6e3; /* texto del pie sobre noche */
+  --k-google-borde: #747775; /* botón de Google, tema claro: valores de sus normas de marca */
+  --k-google-texto: #1f1f1f;
 
   /* Puente con los nombres de la plantilla (Tailwind y scripts de control) */
   --k-color-bg: #f4efe6;
@@ -41,6 +43,7 @@
   /* Tipografía del manual: Montserrat (titulares) y Lora (texto) */
   --k-font-body: "Lora", Georgia, serif;
   --k-font-display: "Montserrat", Arial, sans-serif;
+  --k-font-google: "Google Sans", Arial, sans-serif; /* solo el botón de Google */
   --k-text-base: 1.0625rem;
   /* Escala única de titulares */
   --k-text-portada: clamp(2.1rem, 1.5rem + 2.2vw, 3.4rem);

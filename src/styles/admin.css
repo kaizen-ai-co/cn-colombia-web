@@ -39,10 +39,34 @@
   padding: 1rem;
 }
 .adm-entrada .adm-caja {
-  width: min(100%, 25rem);
-  padding: 2rem;
+  width: min(100%, 26rem);
+  padding: 2.5rem 2rem;
+  gap: 1.1rem;
   justify-items: center;
   text-align: center;
+}
+.adm--entrada {
+  min-height: 100svh;
+  background: var(--noche);
+}
+/* Botón de Google, tema claro. Medidas y colores de sus normas de marca: no cambiarlos. */
+.adm-google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: var(--tap);
+  margin-top: 0.5rem;
+  padding: 0 12px;
+  border: 1px solid var(--k-google-borde);
+  border-radius: var(--k-radius-lg);
+  background: var(--blanco);
+  color: var(--k-google-texto);
+  font: 500 14px/20px var(--k-font-google);
+  text-decoration: none;
+}
+.adm-google:hover {
+  box-shadow: 0 1px 4px var(--k-google-borde);
 }
 .adm-cabecera {
   display: flex;

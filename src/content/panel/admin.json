@@ -6,10 +6,9 @@
   "entrada": {
     "titulo": "Panel de pautas y métricas",
     "texto": "Solo entran los correos autorizados.",
-    "google": "Entrar con Google",
-    "otra": "Entrar con otra cuenta",
+    "google": "Continuar con Google",
     "sinAccesoTitulo": "Sin acceso",
-    "sinAcceso": "Su correo no está en la lista. Pida acceso a quien administra el panel.",
+    "sinAcceso": "Su correo no está en la lista. Pida acceso a quien administra el panel o continúe con otra cuenta.",
     "fallo": "No se pudo entrar con Google. Intente de nuevo.",
     "configurarTitulo": "Falta configurar el panel",
     "configurar": "Todavía faltan estos datos en Vercel:",
