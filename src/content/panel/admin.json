@@ -14,7 +14,7 @@
     "configurarTitulo": "Falta configurar el panel",
     "configurar": "Todavía faltan estos datos en Vercel:",
     "base": "La base de datos",
-    "claves": "Las claves de Google",
+    "claves": "El identificador de Google",
     "caida": "No se pudo abrir la base de datos. Intente de nuevo en un momento."
   },
   "salir": "Salir",

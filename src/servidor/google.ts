@@ -1,21 +1,20 @@
-import { createHash } from "node:crypto";
+import { createPublicKey, verify, type webcrypto } from "node:crypto";
 
-/** Entrada con Google (OpenID Connect con código y PKCE). Solo pide el correo. */
-export const hayGoogle = () =>
-  Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+/**
+ * Entrada con Google (OpenID Connect con `id_token`). Solo pide el correo.
+ * No usa el secreto del cliente: Google firma la ficha y aquí se comprueba esa firma,
+ * así que no hay ninguna clave de Google que guardar.
+ */
+export const hayGoogle = () => Boolean(process.env.GOOGLE_CLIENT_ID);
 
-export const vuelta = (origen: string) => `${origen}/api/auth/callback`;
-
-export const urlEntrada = (origen: string, estado: string, nonce: string, verificador: string) =>
+export const urlEntrada = (origen: string, estado: string, nonce: string) =>
   `https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams({
     client_id: process.env.GOOGLE_CLIENT_ID ?? "",
-    redirect_uri: vuelta(origen),
-    response_type: "code",
+    redirect_uri: `${origen}/api/auth/callback`,
+    response_type: "id_token",
     scope: "openid email",
     state: estado,
     nonce,
-    code_challenge: createHash("sha256").update(verificador).digest("base64url"),
-    code_challenge_method: "S256",
     prompt: "select_account",
   })}`;
 
@@ -28,36 +27,31 @@ type Ficha = {
   email_verified?: boolean;
 };
 
-/**
- * Cambia el código por el correo verificado. La ficha llega directo de Google por HTTPS,
- * así que se validan emisor, destinatario, vencimiento y nonce, sin repetir la firma.
- */
-export async function correoDe(
-  codigo: string,
-  origen: string,
-  nonce: string,
-  verificador: string,
-): Promise<string | null> {
-  const r = await fetch("https://oauth2.googleapis.com/token", {
-    method: "POST",
+const leer = <T>(parte: string) => JSON.parse(Buffer.from(parte, "base64url").toString()) as T;
+
+/** Correo verificado de una ficha firmada por Google, o null si algo no cuadra. */
+export async function correoDe(ficha: string, nonce: string): Promise<string | null> {
+  const [cabecera, datos, firma] = ficha.split(".");
+  if (!cabecera || !datos || !firma || !nonce) return null;
+  const { alg, kid } = leer<{ alg?: string; kid?: string }>(cabecera);
+  if (alg !== "RS256") return null;
+
+  const r = await fetch("https://www.googleapis.com/oauth2/v3/certs", {
     signal: AbortSignal.timeout(8000),
-    body: new URLSearchParams({
-      code: codigo,
-      client_id: process.env.GOOGLE_CLIENT_ID ?? "",
-      client_secret: process.env.GOOGLE_CLIENT_SECRET ?? "",
-      redirect_uri: vuelta(origen),
-      grant_type: "authorization_code",
-      code_verifier: verificador,
-    }),
   });
-  if (!r.ok) {
-    console.error("Google rechazó el código:", r.status);
-    return null;
-  }
-  const { id_token } = (await r.json()) as { id_token?: string };
-  const parte = id_token?.split(".")[1];
-  if (!parte) return null;
-  const f = JSON.parse(Buffer.from(parte, "base64url").toString()) as Ficha;
+  if (!r.ok) throw new Error(`Google no entregó sus llaves: ${r.status}`);
+  const { keys } = (await r.json()) as { keys: (webcrypto.JsonWebKey & { kid?: string })[] };
+  const llave = keys.find((k) => k.kid === kid);
+  if (!llave) return null;
+  const firmada = verify(
+    "RSA-SHA256",
+    Buffer.from(`${cabecera}.${datos}`),
+    createPublicKey({ key: llave, format: "jwk" }),
+    Buffer.from(firma, "base64url"),
+  );
+  if (!firmada) return null;
+
+  const f = leer<Ficha>(datos);
   const valida =
     ["https://accounts.google.com", "accounts.google.com"].includes(f.iss ?? "") &&
     f.aud === process.env.GOOGLE_CLIENT_ID &&
