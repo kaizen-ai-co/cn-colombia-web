@@ -22,27 +22,11 @@ const completo = () => raiz.dataset.motion === "full";
 raiz.dataset.motion = modo();
 const token = (nombre: string) => getComputedStyle(raiz).getPropertyValue(nombre).trim();
 
-// 1. Titular palabra por palabra (una sola vez al cargar). El lector de pantalla oye la frase entera.
-for (const h1 of document.querySelectorAll<HTMLElement>(".portada h1")) {
-  const texto = (h1.textContent ?? "").trim();
-  h1.setAttribute("aria-label", texto);
-  h1.replaceChildren(
-    ...texto.split(/\s+/).flatMap((p, k) => {
-      const s = document.createElement("span");
-      s.className = "palabra";
-      s.setAttribute("aria-hidden", "true");
-      s.style.setProperty("--k", String(k));
-      s.textContent = p;
-      return k ? [" ", s] : [s];
-    }),
-  );
-}
-
-// 2. Entradas escalonadas al hacer scroll, solo en grupos con contenido en secuencia.
-document.querySelectorAll(".etapas, .destinos, .servicios").forEach((g) =>
+// 1. Entradas escalonadas al hacer scroll, solo en grupos con contenido en secuencia.
+document.querySelectorAll(".etapas, .destinos__carrusel, .servicios, .clientes").forEach((g) =>
   [...g.children].forEach((el, i) => {
     el.classList.add("aparece");
-    (el as HTMLElement).style.setProperty("--retraso", `${Math.min(i, 6) * 90}ms`);
+    (el as HTMLElement).style.setProperty("--retraso", `${Math.min(i, 4) * 60}ms`);
   }),
 );
 const piezas = [...document.querySelectorAll(".aparece, .etapas")];
@@ -62,7 +46,7 @@ if ("IntersectionObserver" in window) {
   piezas.forEach((el) => vigia.observe(el));
 }
 
-// 3. Progreso de lectura como ruta punteada bajo la cabecera, y parallax suave en fotos (escritorio).
+// 2. Progreso de lectura como ruta punteada bajo la cabecera, y parallax suave en fotos (escritorio).
 const capas = [...document.querySelectorAll<HTMLElement>("[data-parallax]")];
 let cuadro = 0;
 const actualizar = () => {
@@ -87,22 +71,7 @@ addEventListener("scroll", programar, { passive: true });
 addEventListener("resize", programar, { passive: true });
 actualizar();
 
-// 4. Brillo que sigue al puntero en fichas y formulario (solo mouse).
-if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  document.addEventListener(
-    "pointermove",
-    (e) => {
-      const el = e.target instanceof Element ? e.target.closest<HTMLElement>(".foco") : null;
-      if (!el || !completo()) return;
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      el.style.setProperty("--my", `${e.clientY - r.top}px`);
-    },
-    { passive: true },
-  );
-}
-
-// 5. Globo (el globo del sello) con Miami, Madrid y Bogotá en su lugar real y las rutas como arcos de
+// 3. Globo (el globo del sello) con Miami, Madrid y Bogotá en su lugar real y las rutas como arcos de
 //    vuelo sobre la esfera. Proyección ortográfica en canvas 2D. El globo se mece para que las tres
 //    ciudades sigan a la vista; se pausa fuera de pantalla.
 const rad = Math.PI / 180;
@@ -275,7 +244,7 @@ for (const lienzo of document.querySelectorAll<Lienzo>("canvas[data-globo]")) {
   document.fonts?.ready.then(() => dibujar(0));
 }
 
-// 6. Botón «Reducir animaciones» en el pie (textos desde el contenido).
+// 4. Botón «Reducir animaciones» en el pie (textos desde el contenido).
 const sincronizar = () =>
   document.querySelectorAll<HTMLButtonElement>("[data-mov-boton]").forEach((b) => {
     b.disabled = sistemaReduce();

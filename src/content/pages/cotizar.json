@@ -5,8 +5,8 @@
     {
       "type": "portada",
       "id": "cotizar-viaje",
-      "heading": "Cotice su viaje.",
-      "intro": "Cuéntenos a dónde quiere ir, cuándo y con cuántas personas. Le respondemos por WhatsApp con una propuesta clara.",
+      "heading": "Cotice su viaje",
+      "intro": "Indique destino, fecha y viajeros. Le respondemos por WhatsApp.",
       "imagen": {
         "src": "/img/johnny-cay-800.webp",
         "alt": "Johnny Cay rodeado de mar turquesa, frente a San Andrés.",
@@ -67,11 +67,11 @@
         },
         {
           "titulo": "Desde el año 2000",
-          "texto": "Más de dos décadas organizando viajes, y creciendo por la recomendación de nuestros viajeros."
+          "texto": "Más de 2 décadas al servicio de nuestros clientes."
         },
         {
-          "titulo": "Atención donde usted esté",
-          "texto": "En Colombia, Estados Unidos y España, por WhatsApp, correo o videollamada."
+          "titulo": "Atención donde usted se encuentre",
+          "texto": "En Colombia o en cualquier lugar del mundo, vía WhatsApp, correo electrónico o videollamada."
         }
       ]
     }

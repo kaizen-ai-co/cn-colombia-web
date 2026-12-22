@@ -1,13 +1,14 @@
 ---
 import type { z } from "astro/zod";
 import type { serviciosSchema } from "@/content/schemas";
+import Imagen from "@/components/ui/Imagen.astro";
 import Icono from "@/components/ui/Icono.astro";
 
 type Props = z.infer<typeof serviciosSchema>;
 const { id, heading, intro, items } = Astro.props;
 ---
 
-<section class="seccion oscuro servicios-bloque" id={id} aria-labelledby={`${id}-titulo`}>
+<section class="seccion servicios-bloque" id={id} aria-labelledby={`${id}-titulo`}>
   <div class="contenedor">
     <div class="cabeza-seccion">
       <h2 id={`${id}-titulo`}>{heading}</h2>
@@ -16,6 +17,7 @@ const { id, heading, intro, items } = Astro.props;
     <ul class="servicios">
       {items.map((s) => (
         <li class="servicio">
+          <Imagen {...s.imagen} />
           <span class="servicio__icono">
             <Icono nombre={s.icono} />
           </span>

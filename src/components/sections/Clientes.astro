@@ -1,0 +1,43 @@
+---
+import type { z } from "astro/zod";
+import type { clientesSchema } from "@/content/schemas";
+import Imagen from "@/components/ui/Imagen.astro";
+import Icono from "@/components/ui/Icono.astro";
+
+type Props = z.infer<typeof clientesSchema>;
+const { id, heading, intro, items } = Astro.props;
+---
+
+<section class="seccion blanco" id={id} aria-labelledby={`${id}-titulo`}>
+  <div class="contenedor">
+    <div class="cabeza-seccion">
+      <h2 id={`${id}-titulo`}>{heading}</h2>
+      {intro && <p class="entrada">{intro}</p>}
+    </div>
+    <ul class="clientes">
+      {items.map((item) => (
+        <li class={`cliente cliente--${item.tipo}`}>
+          {item.tipo === "video" && item.src && item.subtitulos ? (
+            <video
+              src={item.src}
+              poster={item.poster}
+              controls
+              playsinline
+              preload="none"
+              aria-label={item.etiqueta}
+            >
+              <track kind="captions" src={item.subtitulos} srclang="es" default />
+            </video>
+          ) : item.tipo === "foto" && item.imagen ? (
+            <Imagen {...item.imagen} />
+          ) : (
+            <p class="cliente__espacio">
+              <Icono nombre={item.tipo === "video" ? "play-circle" : "image"} />
+              {item.etiqueta}
+            </p>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

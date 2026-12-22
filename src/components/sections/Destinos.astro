@@ -7,7 +7,9 @@ import Icono from "@/components/ui/Icono.astro";
 
 type Props = z.infer<typeof destinosSchema>;
 const { id, heading, intro, estado, fichas } = Astro.props;
-const [principal, ...resto] = fichas;
+// Una ficha con itinerario día por día va en grande; las demás, en cuadrícula pareja.
+const principal = fichas[0]?.dias.length ? fichas[0] : undefined;
+const resto = principal ? fichas.slice(1) : fichas;
 ---
 
 <section class="seccion blanco" id={id} aria-labelledby={`${id}-titulo`}>
@@ -21,7 +23,7 @@ const [principal, ...resto] = fichas;
       {principal && (
         <article class="ficha ficha--grande">
           <div class="ficha__foto">
-            <Imagen {...principal.imagen} parallax={0.06} />
+            {principal.imagen && <Imagen {...principal.imagen} />}
             <p class="ficha__lugar ficha__lugar--sobre">
               <Icono nombre="map-pin" />
               {principal.lugar}
@@ -30,16 +32,14 @@ const [principal, ...resto] = fichas;
           <div class="ficha__cuerpo pasabordo">
             <h3>{principal.titulo}</h3>
             <p>{principal.texto}</p>
-            {principal.dias.length > 0 && (
-              <ol class="dias">
-                {principal.dias.map((d) => (
-                  <li>
-                    <b>{d.dia}</b>
-                    <span>{d.texto}</span>
-                  </li>
-                ))}
-              </ol>
-            )}
+            <ol class="dias">
+              {principal.dias.map((d) => (
+                <li>
+                  <b>{d.dia}</b>
+                  <span>{d.texto}</span>
+                </li>
+              ))}
+            </ol>
             <div class="valor">
               <span>{principal.valor.label}</span>
               <strong>{principal.valor.monto}</strong>
@@ -55,8 +55,13 @@ const [principal, ...resto] = fichas;
       {resto.length > 0 && (
         <div class="destinos__carrusel" role="region" aria-label={heading}>
           {resto.map((f) => (
-            <article class="ficha ficha--postal">
-              <Imagen {...f.imagen} />
+            <article class:list={["ficha ficha--postal", { "ficha--sin-foto": !f.imagen }]}>
+              {f.imagen ? (
+                <Imagen {...f.imagen} />
+              ) : (
+                <Icono nombre="globe-hemisphere-west" class="ficha__marca" />
+              )}
+              {f.imagen?.aviso && <p class="ficha__aviso">{f.imagen.aviso}</p>}
               <div class="ficha__cuerpo">
                 <p class="ficha__lugar">
                   <Icono nombre="map-pin" />

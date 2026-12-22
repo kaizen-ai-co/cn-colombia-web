@@ -20,7 +20,7 @@ const { id, heading, texto, cta, imagen } = Astro.props;
   )}
   <div class="contenedor cierre__cuerpo">
     <h2 id={`${id}-titulo`}>{heading}</h2>
-    <p class="entrada">{texto}</p>
+    {texto && <p class="entrada">{texto}</p>}
     <a class="boton boton--verde boton--grande" href={cta.href}>
       <Icono nombre="whatsapp-logo" />
       {cta.label}

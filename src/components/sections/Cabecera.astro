@@ -20,9 +20,6 @@ const Titulo = headingLevel === 1 ? "h1" : "h2";
       <Imagen {...imagen} prioridad parallax={0.06} />
     </div>
   )}
-  <svg class="encabezado-pagina__ruta" viewBox="0 0 600 120" aria-hidden="true">
-    <path d="M 0 100 C 150 10, 380 0, 600 60"></path>
-  </svg>
   <div class="contenedor">
     <Titulo id={`${id}-titulo`}>{heading}</Titulo>
     <p class="entrada">{intro}</p>

@@ -19,6 +19,9 @@ const { footer, movimiento } = site;
         {footer.empresa.datos.map((dato) => (
           <li>{dato}</li>
         ))}
+        <li>
+          <a href={`mailto:${footer.empresa.correo}`}>{footer.empresa.correo}</a>
+        </li>
       </ul>
     </div>
     <div>

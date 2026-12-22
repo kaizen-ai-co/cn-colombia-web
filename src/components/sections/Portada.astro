@@ -16,16 +16,6 @@ const wa = site.whatsapp;
   <div class="portada__fondo">
     <Imagen {...imagen} prioridad parallax={0.06} />
   </div>
-  <svg class="ruta-portada ruta" viewBox="0 0 400 220" aria-hidden="true">
-    <defs>
-      <mask id="m-ruta" maskUnits="userSpaceOnUse">
-        <path class="trazo" d="M 16 190 C 90 30, 260 10, 382 120"></path>
-      </mask>
-    </defs>
-    <path class="punteada" mask="url(#m-ruta)" d="M 16 190 C 90 30, 260 10, 382 120"></path>
-    <circle class="inicio" cx="16" cy="190" r="6"></circle>
-    <circle class="fin" cx="382" cy="120" r="6"></circle>
-  </svg>
   <div class="contenedor">
     <div class="portada__texto">
       <Titulo id={`${id}-titulo`}>{heading}</Titulo>

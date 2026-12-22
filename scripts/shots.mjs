@@ -54,13 +54,26 @@ let browser;
 try {
   await waitForServer();
   browser = await chromium.launch({ channel: "chrome" }).catch(() => chromium.launch());
-  for (const w of WIDTHS) {
+  // Un ancho por pestaña, en paralelo.
+  const capturar = async (w) => {
     const page = await browser.newPage({ viewport: { width: w.width, height: w.height } });
     for (const p of paths) {
       await page.goto(BASE + p, { waitUntil: "networkidle" });
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth,
       );
+      // Las secciones aparecen al bajar: se recorre la página antes de la captura.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) {
+          scrollTo({ top: y, behavior: "instant" });
+          await new Promise((r) => setTimeout(r, 60));
+        }
+        scrollTo({ top: 0, behavior: "instant" });
+        // Las imágenes diferidas que siguen fuera de vista no cargan: no se esperan.
+        const listas = [...document.images].filter((i) => i.complete);
+        await Promise.all(listas.map((i) => i.decode().catch(() => {})));
+      });
+      await page.waitForTimeout(700);
       const file = join(
         out,
         `${(p.replace(/\//g, "_") || "_").replace(/^_|_$/g, "") || "inicio"}-${w.name}.png`,
@@ -69,7 +82,8 @@ try {
       console.log(`${overflow ? "⚠ scroll horizontal" : "✔"} ${w.name}px ${p} → ${file}`);
     }
     await page.close();
-  }
+  };
+  await Promise.all(WIDTHS.map(capturar));
 } catch (e) {
   console.error("✖", e.message);
   process.exitCode = 1;
