@@ -132,7 +132,7 @@ for (const lienzo of document.querySelectorAll<Lienzo>("canvas[data-globo]")) {
       v: vec(4.7, -74.1),
       nombre: d.bogota ?? "",
       sub: d.bogotaSub,
-      lado: "center" as const,
+      lado: "left" as const, // a la derecha: la ruta del Pacífico sale hacia la izquierda
       base: true,
     },
   ];
@@ -158,7 +158,7 @@ for (const lienzo of document.querySelectorAll<Lienzo>("canvas[data-globo]")) {
   // Las etiquetas nunca se salen del lienzo.
   const dentro = (texto: string, x: number) => {
     const m = ctx.measureText(texto).width;
-    const ini = ctx.textAlign === "center" ? x - m / 2 : ctx.textAlign === "right" ? x - m : x;
+    const ini = ctx.textAlign === "right" ? x - m : x;
     return x + Math.max(0, 4 - ini) - Math.max(0, ini + m - (w - 4));
   };
 
@@ -221,7 +221,7 @@ for (const lienzo of document.querySelectorAll<Lienzo>("canvas[data-globo]")) {
       ctx.fillStyle = color.blanco;
       ctx.font = `700 ${fs}px ${color.titular}`;
       ctx.textAlign = c.lado;
-      const dx = c.lado === "left" ? 12 : c.lado === "right" ? -12 : 0;
+      const dx = c.base ? -8 : c.lado === "left" ? 12 : -12;
       const dy = c.base ? 28 : -10;
       ctx.lineWidth = 6; // borde de fondo: una ruta que pase detrás no tapa el texto
       ctx.lineJoin = "round";
@@ -230,8 +230,8 @@ for (const lienzo of document.querySelectorAll<Lienzo>("canvas[data-globo]")) {
       if (c.sub) {
         ctx.font = `400 ${fs - 2}px ${color.texto}`;
         ctx.fillStyle = color.cielo;
-        ctx.strokeText(c.sub, dentro(c.sub, px), py + dy + fs + 2);
-        ctx.fillText(c.sub, dentro(c.sub, px), py + dy + fs + 2);
+        ctx.strokeText(c.sub, dentro(c.sub, px + dx), py + dy + fs + 2);
+        ctx.fillText(c.sub, dentro(c.sub, px + dx), py + dy + fs + 2);
       }
     }
     ctx.globalAlpha = 1;

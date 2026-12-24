@@ -47,6 +47,16 @@ export const siteConfigSchema = z.object({
     listo: z.string().min(1),
     abrir: z.string().min(1),
   }),
+  /** Datos de contacto de la caja de cotización. Solo se muestran con el registro encendido. */
+  registro: z.object({
+    nombre: z.object({ label: z.string().min(1), falta: z.string().min(1) }),
+    celular: z.object({
+      label: z.string().min(1),
+      ayuda: z.string().min(1),
+      falta: z.string().min(1),
+    }),
+    politica: linkSchema,
+  }),
   movimiento: z.object({
     reducir: z.string().min(1),
     activar: z.string().min(1),
