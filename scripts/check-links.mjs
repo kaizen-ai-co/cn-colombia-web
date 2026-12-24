@@ -46,7 +46,8 @@ for (const f of htmlFiles) {
       if (href.startsWith("http")) external.add(href);
       continue;
     }
-    const [pathPart, hash] = href.split("#");
+    const [ruta, hash] = href.split("#");
+    const pathPart = ruta.split("?")[0]; // ?destino=… no cambia la página
     const path = pathPart === "" ? from : posix.resolve(posix.dirname(from + "x"), pathPart);
     const target = resolveTarget(path);
     if (!target) broken.push(`${from} → ${href} (no existe la página)`);

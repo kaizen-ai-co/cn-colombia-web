@@ -209,16 +209,8 @@ export const cintaSchema = z.object({
   type: z.literal("cinta"),
   ...base,
   ariaLabel: z.string().min(1),
+  lema: z.string().min(1),
   items: z.array(z.string().min(1)).min(3),
-});
-
-export const asesorSchema = z.object({
-  type: z.literal("asesor"),
-  ...base,
-  heading: z.string().min(1),
-  retrato: z.object({ ariaLabel: z.string().min(1), estado: estadoSchema }),
-  cita: z.string().min(1),
-  firma: z.string().min(1),
 });
 
 export const exteriorSchema = z.object({
@@ -273,7 +265,6 @@ export const sectionSchema = z.discriminatedUnion("type", [
   etapasSchema,
   destinosSchema,
   serviciosSchema,
-  asesorSchema,
   clientesSchema,
   exteriorSchema,
   cierreSchema,

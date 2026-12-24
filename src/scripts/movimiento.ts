@@ -46,6 +46,14 @@ if ("IntersectionObserver" in window) {
   piezas.forEach((el) => vigia.observe(el));
 }
 
+// En celular las tarjetas se deslizan: al llegar con teclado, la tarjeta enfocada queda completa.
+document.querySelectorAll(".destinos__carrusel").forEach((c) =>
+  c.addEventListener("focusin", (e) => {
+    if (e.target instanceof Element)
+      e.target.closest(".ficha")?.scrollIntoView({ inline: "start", block: "nearest" });
+  }),
+);
+
 // 2. Progreso de lectura como ruta punteada bajo la cabecera, y parallax suave en fotos (escritorio).
 const capas = [...document.querySelectorAll<HTMLElement>("[data-parallax]")];
 let cuadro = 0;
@@ -128,7 +136,9 @@ for (const lienzo of document.querySelectorAll<Lienzo>("canvas[data-globo]")) {
       base: true,
     },
   ];
-  const rutas = [arco(ciudades[0].v, ciudades[2].v), arco(ciudades[1].v, ciudades[2].v)];
+  // Brisbane queda en la cara oculta: su ruta entra por el borde del Pacífico, sin etiqueta.
+  const brisbane = vec(-27.5, 153);
+  const rutas = [ciudades[0].v, ciudades[1].v, brisbane].map((v) => arco(v, ciudades[2].v));
 
   let w = 0;
   let h = 0;
@@ -187,11 +197,13 @@ for (const lienzo of document.querySelectorAll<Lienzo>("canvas[data-globo]")) {
       ctx.fillStyle = color.blanco;
       for (const p of ruta) {
         const [px, py, z] = proyectar(p);
-        ctx.globalAlpha = z > 0 ? 0.95 : 0.2;
+        if (z < 0) continue;
+        ctx.globalAlpha = 0.95;
         punto(px, py, 1.6);
       }
       const f = completo() ? (t * 0.00016) % 1 : 0.6;
-      const [ax, ay] = proyectar(ruta[Math.round(f * (ruta.length - 1))]);
+      const [ax, ay, az] = proyectar(ruta[Math.round(f * (ruta.length - 1))]);
+      if (az < 0) continue;
       ctx.globalAlpha = 1;
       ctx.fillStyle = color.verde;
       punto(ax, ay, 4);
@@ -211,10 +223,14 @@ for (const lienzo of document.querySelectorAll<Lienzo>("canvas[data-globo]")) {
       ctx.textAlign = c.lado;
       const dx = c.lado === "left" ? 12 : c.lado === "right" ? -12 : 0;
       const dy = c.base ? 28 : -10;
+      ctx.lineWidth = 6; // borde de fondo: una ruta que pase detrás no tapa el texto
+      ctx.lineJoin = "round";
+      ctx.strokeText(c.nombre, dentro(c.nombre, px + dx), py + dy);
       ctx.fillText(c.nombre, dentro(c.nombre, px + dx), py + dy);
       if (c.sub) {
         ctx.font = `400 ${fs - 2}px ${color.texto}`;
         ctx.fillStyle = color.cielo;
+        ctx.strokeText(c.sub, dentro(c.sub, px), py + dy + fs + 2);
         ctx.fillText(c.sub, dentro(c.sub, px), py + dy + fs + 2);
       }
     }

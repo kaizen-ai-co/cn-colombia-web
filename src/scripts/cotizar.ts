@@ -51,6 +51,19 @@ for (const form of document.querySelectorAll<HTMLFormElement>("form[data-cotizar
   });
 }
 
+// Destino elegido en una tarjeta: llena el campo sin mover el foco (en celular abriría el teclado).
+const elegir = (destino: string | null | undefined) => {
+  const campo = document.querySelector<HTMLInputElement>(
+    "form[data-cotizar] input[name='destino']",
+  );
+  if (campo && destino) campo.value = destino;
+};
+elegir(new URLSearchParams(location.search).get("destino")?.slice(0, 80));
+document.addEventListener("click", (e) => {
+  if (e.target instanceof Element)
+    elegir(e.target.closest<HTMLElement>("[data-destino]")?.dataset.destino);
+});
+
 // Barra fija de WhatsApp en móvil: aparece cuando el formulario de la portada sale de la vista.
 const barra = document.querySelector<HTMLElement>(".barra-movil");
 const ancla = document.querySelector("#cotizar");

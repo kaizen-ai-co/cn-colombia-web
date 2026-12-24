@@ -31,6 +31,12 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem; /* la cabecera fija no tapa el destino del enlace */
+}
+@media (max-width: 899px) {
+  html {
+    scroll-padding-bottom: 5.5rem; /* ni la barra fija de celular */
+  }
 }
 body {
   margin: 0;
@@ -99,13 +105,6 @@ p {
   font-size: clamp(1rem, 0.96rem + 0.2vw, 1.12rem);
   line-height: 1.6;
 }
-.cita {
-  font-style: italic;
-  color: var(--oceano-texto);
-  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem);
-  line-height: 1.45;
-}
-
 .contenedor {
   width: min(100% - 2 * var(--paso), var(--ancho));
   margin-inline: auto;
@@ -458,30 +457,6 @@ p {
   color: var(--noche);
 }
 
-/* Quién lo acompaña */
-.asesor {
-  display: grid;
-  gap: 3rem;
-  align-items: center;
-}
-@media (min-width: 900px) {
-  .asesor {
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 5rem;
-  }
-}
-.retrato-pendiente {
-  aspect-ratio: 4 / 5;
-  border-radius: 999px 999px var(--radio-m) var(--radio-m);
-  background:
-    radial-gradient(circle at 50% 38%, var(--arena-2) 0 18%, transparent 18.5%),
-    radial-gradient(ellipse at 50% 92%, var(--arena-2) 0 38%, transparent 38.5%), var(--arena);
-  display: grid;
-  align-items: end;
-  justify-items: center;
-  padding: 1.2rem;
-}
-
 /* Desde el exterior */
 .exterior {
   position: relative;
@@ -790,10 +765,6 @@ html:not([data-motion="full"]) img[data-parallax] {
 .expres__cabeza h2 {
   font-size: 1.1rem;
 }
-.asesor__texto {
-  display: grid;
-  gap: 1.5rem;
-}
 .exterior__texto {
   display: grid;
   gap: 1.4rem;
@@ -827,4 +798,21 @@ html:not([data-motion="full"]) img[data-parallax] {
   text-decoration-color: var(--verde);
   text-decoration-thickness: 3px;
   text-underline-offset: 0.45em;
+}
+
+/* Objetivos táctiles de 44 px en menú y pie */
+.menu a,
+.pie li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+.pie ul {
+  gap: 0;
+}
+.pie li {
+  padding-block: 0.3rem;
+}
+.pie li:has(a) {
+  padding-block: 0;
 }

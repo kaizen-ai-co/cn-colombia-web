@@ -11,7 +11,6 @@ import Confianza from "./Confianza.astro";
 import Etapas from "./Etapas.astro";
 import Destinos from "./Destinos.astro";
 import Servicios from "./Servicios.astro";
-import Asesor from "./Asesor.astro";
 import Clientes from "./Clientes.astro";
 import Exterior from "./Exterior.astro";
 import Cierre from "./Cierre.astro";
@@ -40,8 +39,6 @@ const { sections } = Astro.props;
       return <Destinos {...section} />;
     case "servicios":
       return <Servicios {...section} />;
-    case "asesor":
-      return <Asesor {...section} />;
     case "clientes":
       return <Clientes {...section} />;
     case "exterior":

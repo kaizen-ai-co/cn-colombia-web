@@ -42,10 +42,18 @@ const esActual = (href: string) => (href === actual ? "page" : undefined);
 </header>
 
 <script>
-  // Cierra el menú móvil al elegir una sección de la misma página.
+  // Cierra el menú móvil al elegir una sección, al tocar fuera o con Escape.
   for (const menu of document.querySelectorAll<HTMLDetailsElement>(".menu-movil")) {
     menu.addEventListener("click", (e) => {
       if (e.target instanceof Element && e.target.closest("a")) menu.open = false;
+    });
+    document.addEventListener("click", (e) => {
+      if (e.target instanceof Node && !menu.contains(e.target)) menu.open = false;
+    });
+    menu.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !menu.open) return;
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
     });
   }
 </script>

@@ -35,11 +35,11 @@
   ],
   "headerCta": {
     "label": "Hablar con un asesor",
-    "href": "/cotizar"
+    "href": "/cotizar#cotizar"
   },
   "barraMovil": {
     "label": "Hablar con un asesor",
-    "href": "/cotizar"
+    "href": "/cotizar#cotizar"
   },
   "whatsapp": {
     "numero": "573000000001",
