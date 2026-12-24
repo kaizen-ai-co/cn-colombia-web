@@ -5,8 +5,17 @@
 const rellenar = (plantilla: string, datos: Record<string, string>) =>
   plantilla.replace(/\{(\w+)\}/g, (_, k: string) => datos[k] ?? "");
 
+/** Celular a formato internacional. Diez dígitos que empiezan por 3 son de Colombia. */
+const internacional = (valor: string) => {
+  let n = valor.replace(/[^\d+]/g, "").replace(/^00/, "+");
+  if (/^3\d{9}$/.test(n)) n = `+57${n}`;
+  else if (/^573\d{9}$/.test(n)) n = `+${n}`;
+  return /^\+[1-9]\d{7,14}$/.test(n) ? n : "";
+};
+
 for (const form of document.querySelectorAll<HTMLFormElement>("form[data-cotizar]")) {
   const d = form.dataset;
+  let registrada = "";
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const datos = new FormData(form);
@@ -14,24 +23,33 @@ for (const form of document.querySelectorAll<HTMLFormElement>("form[data-cotizar
     const destino = String(datos.get("destino") ?? "").trim();
     const faltan: string[] = [];
     if (!destino) faltan.push(d.faltaDestino ?? "");
+    // Con el registro encendido (data-politica) la caja también pide nombre y celular.
+    const nombre = String(datos.get("nombre") ?? "").trim();
+    const telefono = internacional(String(datos.get("celular") ?? ""));
+    if (d.politica && !nombre) faltan.push(d.faltaNombre ?? "");
+    if (d.politica && !telefono) faltan.push(d.faltaCelular ?? "");
     if (!datos.get("acepto")) faltan.push(d.faltaConsentimiento ?? "");
     if (faltan.length && error) {
       error.textContent = rellenar(d.errorFaltan ?? "", {
-        faltan: faltan.join(d.conector ?? " y "),
+        faltan: [faltan.slice(0, -1).join(", "), faltan.at(-1)]
+          .filter(Boolean)
+          .join(d.conector ?? " y "),
       });
       error.hidden = false;
-      const foco = destino
-        ? form.querySelector<HTMLInputElement>("[name=acepto]")
-        : form.querySelector<HTMLInputElement>("[name=destino]");
-      foco?.focus();
+      const campo = !destino
+        ? "destino"
+        : d.politica && !nombre
+          ? "nombre"
+          : d.politica && !telefono
+            ? "celular"
+            : "acepto";
+      form.querySelector<HTMLInputElement>(`[name=${campo}]`)?.focus();
       return;
     }
     if (error) error.hidden = true;
-    const texto = rellenar(d.plantilla ?? "", {
-      destino,
-      mes: String(datos.get("mes") ?? ""),
-      viajeros: String(datos.get("viajeros") ?? ""),
-    });
+    const mes = String(datos.get("mes") ?? "");
+    const viajeros = String(datos.get("viajeros") ?? "");
+    const texto = rellenar(d.plantilla ?? "", { destino, mes, viajeros });
     const url = `https://wa.me/${d.numero}?text=${encodeURIComponent(texto)}`;
 
     // Enlace de respaldo por si el navegador bloquea la ventana nueva.
@@ -48,6 +66,28 @@ for (const form of document.querySelectorAll<HTMLFormElement>("form[data-cotizar
     enlace.textContent = d.abrir ?? "";
     aviso.replaceChildren(`${d.listo ?? ""} `, enlace);
     window.open(url, "_blank", "noopener");
+
+    // Después de abrir WhatsApp y sin esperar respuesta: si el registro falla, el visitante sigue igual.
+    if (!d.politica) return;
+    const cuerpo = JSON.stringify({
+      nombre,
+      telefono_e164: telefono,
+      destino: destino.slice(0, 120),
+      mes,
+      viajeros,
+      acepto: true,
+      policy_version: d.politica,
+      trampa: String(datos.get("trampa") ?? ""),
+    });
+    if (cuerpo === registrada) return; // doble clic
+    registrada = cuerpo;
+    const olvidar = () => (registrada = "");
+    fetch("/api/cotizacion", {
+      method: "POST",
+      keepalive: true, // termina aunque el celular salte a WhatsApp
+      headers: { "content-type": "application/json" },
+      body: cuerpo,
+    }).then((r) => r.ok || olvidar(), olvidar);
   });
 }
 
