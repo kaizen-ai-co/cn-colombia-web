@@ -1,21 +1,21 @@
 {
   "title": "CN Colombia Viajes y Turismo · Agencia de viajes en Bogotá",
-  "description": "Desde el año 2000 diseñamos planes, tiquetes, alojamiento y visados, y lo acompañamos hasta que regresa a casa. Cotice su viaje por WhatsApp.",
+  "description": "Agencia de viajes en Bogotá desde el año 2000. Lo asesoramos en planes, tiquetes, alojamiento, asistencia médica y visados.",
   "sections": [
     {
       "type": "portada",
       "id": "inicio",
-      "heading": "Su viaje, en manos expertas.",
-      "intro": "Desde el año 2000 diseñamos planes, gestionamos tiquetes, alojamiento y visados, y lo acompañamos hasta que regresa a casa. Cuéntenos su próximo viaje.",
+      "heading": "Su viaje, en manos expertas",
+      "intro": "Lo asesoramos en el diseño y organización de sus planes de viaje.",
       "imagen": {
-        "src": "/img/cocora-800.webp",
-        "alt": "Palmas de cera en el Valle de Cocora, Quindío, bajo un cielo con nubes.",
+        "src": "/img/johnny-cay-800.webp",
+        "alt": "Johnny Cay rodeado de mar turquesa, frente a San Andrés.",
         "width": 800,
-        "height": 533,
-        "srcset": "/img/cocora-800.webp 800w, /img/cocora-1600.webp 1600w",
+        "height": 532,
+        "srcset": "/img/johnny-cay-800.webp 800w, /img/johnny-cay-1600.webp 1600w",
         "sizes": "100vw"
       },
-      "pie": "Valle de Cocora, Quindío.",
+      "pie": "Johnny Cay, San Andrés.",
       "cotizar": {
         "heading": "Cotice en un minuto",
         "estado": {
@@ -50,14 +50,15 @@
       "type": "cinta",
       "id": "rutas",
       "ariaLabel": "Algunos de los destinos que organizamos",
+      "lema": "Desde aquí hasta cualquier parte del mundo",
       "items": [
-        "San Andrés y Providencia",
-        "Cartagena de Indias",
-        "Guatapé y El Peñol",
-        "Valle de Cocora",
+        "San Andrés",
+        "Cartagena",
         "Madrid",
-        "Miami",
-        "Cusco"
+        "Cancún",
+        "Punta Cana",
+        "Panamá",
+        "Eje Cafetero"
       ]
     },
     {
@@ -81,100 +82,35 @@
         },
         {
           "titulo": "Desde el año 2000",
-          "texto": "Más de dos décadas organizando viajes, y creciendo por la recomendación de nuestros viajeros."
+          "texto": "Más de 2 décadas al servicio de nuestros clientes."
         },
         {
-          "titulo": "Atención donde usted esté",
-          "texto": "En Colombia, Estados Unidos y España, por WhatsApp, correo o videollamada."
+          "titulo": "Atención donde usted se encuentre",
+          "texto": "En Colombia o en cualquier lugar del mundo, vía WhatsApp, correo electrónico o videollamada."
         }
       ]
-    },
-    {
-      "type": "etapas",
-      "id": "acompanamiento",
-      "heading": "Lo acompañamos antes, durante y después.",
-      "intro": "No terminamos cuando se emite la reserva. Esta es la ruta que recorremos con cada viajero.",
-      "pasos": [
-        {
-          "titulo": "Primera conversación",
-          "texto": "Nos cuenta qué sueña conocer, con quién viaja y cuánto quiere invertir."
-        },
-        {
-          "titulo": "Propuesta a su medida",
-          "texto": "Le enviamos un itinerario día por día, con lo que incluye y lo que no."
-        },
-        {
-          "titulo": "Durante el viaje",
-          "texto": "Un asesor responde a tiempo ante dudas o cambios en el itinerario."
-        },
-        {
-          "titulo": "Al regresar",
-          "texto": "Escuchamos cómo le fue para que el próximo viaje sea todavía mejor."
-        }
-      ],
-      "cta": {
-        "label": "Empezar la conversación",
-        "href": "#cotizar"
-      }
     },
     {
       "type": "destinos",
       "id": "destinos",
       "heading": "Destinos y estilos de viaje",
-      "intro": "Cada plan se ajusta a sus fechas, sus tiempos y su presupuesto. Estos itinerarios son un punto de partida.",
+      "intro": "Planes en Colombia y en el exterior, a su medida.",
       "estado": {
         "status": "prototipo",
-        "label": "Itinerarios de ejemplo, por confirmar con el catálogo del cliente"
+        "label": "Itinerarios de ejemplo, por confirmar"
       },
       "fichas": [
         {
           "lugar": "Caribe colombiano",
           "titulo": "San Andrés y Providencia",
-          "texto": "El mar de siete colores, a dos horas de Bogotá. Ideal para descansar en familia o en pareja.",
+          "texto": "El mar de siete colores, a dos horas de Bogotá.",
           "imagen": {
             "src": "/img/johnny-cay-800.webp",
             "alt": "Johnny Cay rodeado de mar turquesa, frente a San Andrés.",
             "width": 800,
             "height": 532,
             "srcset": "/img/johnny-cay-800.webp 800w, /img/johnny-cay-1600.webp 1600w",
-            "sizes": "(min-width: 900px) 640px, 100vw"
-          },
-          "dias": [
-            {
-              "dia": "Día 1",
-              "texto": "Vuelo desde Bogotá y traslado al hotel."
-            },
-            {
-              "dia": "Día 2",
-              "texto": "Vuelta a la isla y tarde en Johnny Cay."
-            },
-            {
-              "dia": "Día 3",
-              "texto": "Acuario y Haynes Cay."
-            },
-            {
-              "dia": "Día 4",
-              "texto": "Día libre y regreso."
-            }
-          ],
-          "valor": {
-            "label": "Valor por persona",
-            "monto": "Por definir"
-          },
-          "cta": {
-            "label": "Cotice este plan",
-            "href": "#cotizar"
-          }
-        },
-        {
-          "lugar": "Antioquia",
-          "titulo": "Guatapé y El Peñol",
-          "texto": "Zócalos de colores, embalse y 740 escalones hasta la vista más famosa de Antioquia.",
-          "imagen": {
-            "src": "/img/penol-800.webp",
-            "alt": "La Piedra del Peñol junto al embalse de Guatapé, vista desde el aire.",
-            "width": 800,
-            "height": 449
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw"
           },
           "valor": {
             "label": "Valor por persona",
@@ -187,13 +123,145 @@
         },
         {
           "lugar": "Bolívar",
-          "titulo": "Cartagena de Indias",
-          "texto": "Ciudad amurallada, islas del Rosario y atardeceres desde la muralla.",
+          "titulo": "Cartagena",
+          "texto": "Ciudad amurallada e islas del Rosario.",
           "imagen": {
-            "src": "/img/cartagena-garita-800.webp",
-            "alt": "Garita de la muralla de Cartagena al atardecer, frente al mar.",
+            "src": "/img/cartagena-calle-800.webp",
+            "alt": "Calle colonial de Cartagena con balcones de madera y fachadas azules y amarillas.",
             "width": 800,
-            "height": 531
+            "height": 534,
+            "srcset": "/img/cartagena-calle-800.webp 800w, /img/cartagena-calle-1600.webp 1600w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw"
+          },
+          "valor": {
+            "label": "Valor por persona",
+            "monto": "Por definir"
+          },
+          "cta": {
+            "label": "Cotice este plan",
+            "href": "#cotizar"
+          }
+        },
+        {
+          "lugar": "Magdalena",
+          "titulo": "Santa Marta",
+          "texto": "Playas, selva y el Parque Tayrona.",
+          "imagen": {
+            "src": "/img/tayrona-atardecer-800.webp",
+            "alt": "Atardecer dorado en una playa del Parque Tayrona.",
+            "width": 800,
+            "height": 533,
+            "srcset": "/img/tayrona-atardecer-800.webp 800w, /img/tayrona-atardecer-1600.webp 1600w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw"
+          },
+          "valor": {
+            "label": "Valor por persona",
+            "monto": "Por definir"
+          },
+          "cta": {
+            "label": "Cotice este plan",
+            "href": "#cotizar"
+          }
+        },
+        {
+          "lugar": "México",
+          "titulo": "Cancún",
+          "texto": "Mar Caribe y cultura maya.",
+          "imagen": {
+            "src": "/img/ia-cancun-600.webp",
+            "alt": "Playa de arena clara y mar turquesa con palmeras; al fondo, edificios en la costa. Imagen creada con IA.",
+            "width": 600,
+            "height": 800,
+            "srcset": "/img/ia-cancun-600.webp 600w, /img/ia-cancun-1000.webp 1000w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw",
+            "aviso": "Imagen de IA"
+          },
+          "valor": {
+            "label": "Valor por persona",
+            "monto": "Por definir"
+          },
+          "cta": {
+            "label": "Cotice este plan",
+            "href": "#cotizar"
+          }
+        },
+        {
+          "lugar": "República Dominicana",
+          "titulo": "Punta Cana",
+          "texto": "Playas de arena blanca y descanso.",
+          "imagen": {
+            "src": "/img/ia-punta-cana-600.webp",
+            "alt": "Playa con palmeras altas y una sombrilla de paja frente al mar. Imagen creada con IA.",
+            "width": 600,
+            "height": 800,
+            "srcset": "/img/ia-punta-cana-600.webp 600w, /img/ia-punta-cana-1000.webp 1000w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw",
+            "aviso": "Imagen de IA"
+          },
+          "valor": {
+            "label": "Valor por persona",
+            "monto": "Por definir"
+          },
+          "cta": {
+            "label": "Cotice este plan",
+            "href": "#cotizar"
+          }
+        },
+        {
+          "lugar": "Centroamérica",
+          "titulo": "Panamá",
+          "texto": "Ciudad moderna, canal y playas.",
+          "imagen": {
+            "src": "/img/ia-panama-600.webp",
+            "alt": "Rascacielos frente a una bahía en calma al atardecer. Imagen creada con IA.",
+            "width": 600,
+            "height": 800,
+            "srcset": "/img/ia-panama-600.webp 600w, /img/ia-panama-1000.webp 1000w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw",
+            "aviso": "Imagen de IA"
+          },
+          "valor": {
+            "label": "Valor por persona",
+            "monto": "Por definir"
+          },
+          "cta": {
+            "label": "Cotice este plan",
+            "href": "#cotizar"
+          }
+        },
+        {
+          "lugar": "Suramérica",
+          "titulo": "Brasil",
+          "texto": "Playas, música y naturaleza.",
+          "imagen": {
+            "src": "/img/ia-brasil-600.webp",
+            "alt": "Cerro junto a una bahía, visto desde una ladera verde al amanecer. Imagen creada con IA.",
+            "width": 600,
+            "height": 800,
+            "srcset": "/img/ia-brasil-600.webp 600w, /img/ia-brasil-1000.webp 1000w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw",
+            "aviso": "Imagen de IA"
+          },
+          "valor": {
+            "label": "Valor por persona",
+            "monto": "Por definir"
+          },
+          "cta": {
+            "label": "Cotice este plan",
+            "href": "#cotizar"
+          }
+        },
+        {
+          "lugar": "Europa",
+          "titulo": "Madrid",
+          "texto": "Arte, historia y buena mesa.",
+          "imagen": {
+            "src": "/img/madrid-800.webp",
+            "alt": "La Gran Vía de Madrid vista desde lo alto, con edificios históricos.",
+            "width": 800,
+            "height": 532,
+            "srcset": "/img/madrid-800.webp 800w, /img/madrid-1600.webp 1600w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw"
           },
           "valor": {
             "label": "Valor por persona",
@@ -209,66 +277,96 @@
     {
       "type": "servicios",
       "id": "servicios",
-      "heading": "Todo su viaje, con un solo asesor",
+      "heading": "Nuestros servicios",
       "items": [
         {
           "titulo": "Planes turísticos",
-          "texto": "Nacionales e internacionales, armados a su medida o a partir de nuestros itinerarios.",
-          "icono": "map-trifold"
+          "texto": "A su medida, en Colombia y en el exterior.",
+          "icono": "map-trifold",
+          "imagen": {
+            "src": "/img/cocora-800.webp",
+            "alt": "Palmas de cera en el Valle de Cocora, Quindío, bajo un cielo con nubes.",
+            "width": 800,
+            "height": 533,
+            "srcset": "/img/cocora-800.webp 800w, /img/cocora-1600.webp 1600w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw"
+          }
         },
         {
           "titulo": "Tiquetes aéreos",
-          "texto": "Comparamos rutas y horarios, y le explicamos las condiciones de cada tarifa antes de comprar.",
-          "icono": "airplane-takeoff"
+          "texto": "Comparamos rutas, horarios y condiciones.",
+          "icono": "airplane-takeoff",
+          "imagen": {
+            "src": "/img/johnny-cay-800.webp",
+            "alt": "Johnny Cay rodeado de mar turquesa, frente a San Andrés.",
+            "width": 800,
+            "height": 532,
+            "srcset": "/img/johnny-cay-800.webp 800w, /img/johnny-cay-1600.webp 1600w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw"
+          }
         },
         {
           "titulo": "Alojamiento",
-          "texto": "Hoteles y casas que conocemos, según el plan y el estilo de su viaje.",
-          "icono": "bed"
+          "texto": "Hoteles y casas según su estilo de viaje.",
+          "icono": "bed",
+          "imagen": {
+            "src": "/img/cartagena-calle-800.webp",
+            "alt": "Calle colonial de Cartagena con balcones de madera y fachadas azules y amarillas.",
+            "width": 800,
+            "height": 534,
+            "srcset": "/img/cartagena-calle-800.webp 800w, /img/cartagena-calle-1600.webp 1600w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw"
+          }
         },
         {
           "titulo": "Asistencia médica",
-          "texto": "Tarjetas de asistencia en viaje con la cobertura que exige cada destino.",
-          "icono": "first-aid"
+          "texto": "La cobertura que exige cada destino.",
+          "icono": "first-aid",
+          "imagen": {
+            "src": "/img/tayrona-sendero-800.webp",
+            "alt": "Sendero de arena entre vegetación en el Parque Tayrona.",
+            "width": 800,
+            "height": 322,
+            "srcset": "/img/tayrona-sendero-800.webp 800w, /img/tayrona-sendero-1600.webp 1600w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw"
+          }
         },
         {
           "titulo": "Visados",
-          "texto": "Le orientamos en los requisitos y el trámite, para que viaje tranquilo.",
-          "icono": "identification-card"
+          "texto": "Orientación en requisitos y trámite.",
+          "icono": "identification-card",
+          "imagen": {
+            "src": "/img/madrid-800.webp",
+            "alt": "La Gran Vía de Madrid vista desde lo alto, con edificios históricos.",
+            "width": 800,
+            "height": 532,
+            "srcset": "/img/madrid-800.webp 800w, /img/madrid-1600.webp 1600w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw"
+          }
         }
       ]
     },
     {
-      "type": "asesor",
-      "id": "asesor",
-      "heading": "Quién lo acompaña",
-      "retrato": {
-        "ariaLabel": "Espacio para la foto del asesor",
-        "estado": {
-          "status": "pendiente",
-          "label": "Foto real del asesor, pendiente"
-        }
-      },
-      "cita": "«Cada viajero tiene un asesor que conoce su itinerario de principio a fin. Si algo cambia, usted no empieza de cero.»",
-      "firma": "Nombre y cargo del asesor por confirmar con el cliente."
-    },
-    {
       "type": "exterior",
       "id": "exterior",
-      "heading": "¿Vive en Estados Unidos o en España?",
-      "intro": "Planeamos su regreso a Colombia o su próximo viaje desde donde usted esté, con asesoría remota y en su horario.",
+      "heading": "¿Planea regresar a casa?",
+      "intro": "Planeamos su regreso o vacaciones en Colombia desde cualquier parte del mundo.",
       "horarios": [
         {
           "lugar": "Miami",
-          "detalle": "Misma hora de Bogotá (una hora más de marzo a noviembre)"
+          "detalle": "Misma hora de Bogotá; una más de marzo a noviembre"
         },
         {
           "lugar": "Madrid",
-          "detalle": "Seis horas más que Bogotá (siete en verano europeo)"
+          "detalle": "Seis horas más que Bogotá; siete en verano europeo"
+        },
+        {
+          "lugar": "Brisbane, Australia",
+          "detalle": "Quince horas más que Bogotá"
         },
         {
           "lugar": "Horario de atención",
-          "detalle": "Por confirmar con el cliente"
+          "detalle": "Por confirmar"
         }
       ],
       "cta": {
@@ -276,7 +374,7 @@
         "href": "#cotizar"
       },
       "globo": {
-        "ariaLabel": "Globo terráqueo con las rutas de vuelo de Miami y de Madrid hacia Bogotá, nuestra base desde el 2000.",
+        "ariaLabel": "Globo terráqueo con rutas de vuelo desde Miami, Madrid y Australia hacia Bogotá, nuestra base desde el 2000.",
         "miami": "Miami",
         "madrid": "Madrid",
         "bogota": "Bogotá",
@@ -284,20 +382,42 @@
       }
     },
     {
+      "type": "clientes",
+      "id": "clientes",
+      "heading": "Clientes satisfechos",
+      "items": [
+        {
+          "tipo": "video",
+          "etiqueta": "Video de cliente, pendiente"
+        },
+        {
+          "tipo": "foto",
+          "etiqueta": "Foto de cliente, pendiente"
+        },
+        {
+          "tipo": "video",
+          "etiqueta": "Video de cliente, pendiente"
+        },
+        {
+          "tipo": "foto",
+          "etiqueta": "Foto de cliente, pendiente"
+        }
+      ]
+    },
+    {
       "type": "cierre",
       "id": "contacto",
-      "heading": "Cuéntenos su próximo viaje.",
-      "texto": "Le respondemos con una propuesta clara: fechas, lo que incluye y las condiciones de cada tarifa.",
+      "heading": "Contáctenos para asesorarlo en su próximo viaje.",
       "cta": {
         "label": "Cotizar por WhatsApp",
         "href": "#cotizar"
       },
       "imagen": {
-        "src": "/img/tayrona-atardecer-800.webp",
-        "alt": "Atardecer sobre una playa del Parque Tayrona, con el mar dorado y palmeras en silueta.",
+        "src": "/img/tayrona-800.webp",
+        "alt": "Sendero de arena entre vegetación, con montañas al fondo, en el Parque Tayrona.",
         "width": 800,
-        "height": 534,
-        "srcset": "/img/tayrona-atardecer-800.webp 800w, /img/tayrona-atardecer-1600.webp 1600w",
+        "height": 532,
+        "srcset": "/img/tayrona-800.webp 800w, /img/tayrona-1600.webp 1600w",
         "sizes": "100vw"
       }
     }

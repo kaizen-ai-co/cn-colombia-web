@@ -1,6 +1,6 @@
 {
   "title": "Destinos y planes de viaje · CN Colombia Viajes y Turismo",
-  "description": "Planes nacionales e internacionales a su medida: San Andrés y Providencia, Guatapé, Cartagena y más. Cotice por WhatsApp.",
+  "description": "San Andrés, Cartagena, Santa Marta, Cancún, Punta Cana, Panamá, Brasil y Europa. Planes a su medida: cotice por WhatsApp.",
   "sections": [
     {
       "type": "cabecera",
@@ -21,16 +21,16 @@
       "type": "destinos",
       "id": "destinos",
       "heading": "Itinerarios para empezar",
-      "intro": "Estos itinerarios son un punto de partida: los ajustamos a sus fechas, sus tiempos y su presupuesto.",
+      "intro": "Un punto de partida: lo ajustamos a sus fechas y su presupuesto.",
       "estado": {
         "status": "prototipo",
-        "label": "Itinerarios de ejemplo, por confirmar con el catálogo del cliente"
+        "label": "Itinerarios de ejemplo, por confirmar"
       },
       "fichas": [
         {
           "lugar": "Caribe colombiano",
           "titulo": "San Andrés y Providencia",
-          "texto": "El mar de siete colores, a dos horas de Bogotá. Ideal para descansar en familia o en pareja.",
+          "texto": "El mar de siete colores, a dos horas de Bogotá.",
           "imagen": {
             "src": "/img/johnny-cay-800.webp",
             "alt": "Johnny Cay rodeado de mar turquesa, frente a San Andrés.",
@@ -38,6 +38,14 @@
             "height": 532,
             "srcset": "/img/johnny-cay-800.webp 800w, /img/johnny-cay-1600.webp 1600w",
             "sizes": "(min-width: 900px) 640px, 100vw"
+          },
+          "valor": {
+            "label": "Valor por persona",
+            "monto": "Por definir"
+          },
+          "cta": {
+            "label": "Cotice este plan",
+            "href": "/cotizar#cotizar"
           },
           "dias": [
             {
@@ -56,44 +64,19 @@
               "dia": "Día 4",
               "texto": "Día libre y regreso."
             }
-          ],
-          "valor": {
-            "label": "Valor por persona",
-            "monto": "Por definir"
-          },
-          "cta": {
-            "label": "Cotice este plan",
-            "href": "/cotizar"
-          }
-        },
-        {
-          "lugar": "Antioquia",
-          "titulo": "Guatapé y El Peñol",
-          "texto": "Zócalos de colores, embalse y 740 escalones hasta la vista más famosa de Antioquia.",
-          "imagen": {
-            "src": "/img/penol-800.webp",
-            "alt": "La Piedra del Peñol junto al embalse de Guatapé, vista desde el aire.",
-            "width": 800,
-            "height": 449
-          },
-          "valor": {
-            "label": "Valor por persona",
-            "monto": "Por definir"
-          },
-          "cta": {
-            "label": "Cotice este plan",
-            "href": "/cotizar"
-          }
+          ]
         },
         {
           "lugar": "Bolívar",
-          "titulo": "Cartagena de Indias",
-          "texto": "Ciudad amurallada, islas del Rosario y atardeceres desde la muralla.",
+          "titulo": "Cartagena",
+          "texto": "Ciudad amurallada e islas del Rosario.",
           "imagen": {
-            "src": "/img/cartagena-garita-800.webp",
-            "alt": "Garita de la muralla de Cartagena al atardecer, frente al mar.",
+            "src": "/img/cartagena-calle-800.webp",
+            "alt": "Calle colonial de Cartagena con balcones de madera y fachadas azules y amarillas.",
             "width": 800,
-            "height": 531
+            "height": 534,
+            "srcset": "/img/cartagena-calle-800.webp 800w, /img/cartagena-calle-1600.webp 1600w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw"
           },
           "valor": {
             "label": "Valor por persona",
@@ -101,7 +84,137 @@
           },
           "cta": {
             "label": "Cotice este plan",
-            "href": "/cotizar"
+            "href": "/cotizar#cotizar"
+          }
+        },
+        {
+          "lugar": "Magdalena",
+          "titulo": "Santa Marta",
+          "texto": "Playas, selva y el Parque Tayrona.",
+          "imagen": {
+            "src": "/img/tayrona-atardecer-800.webp",
+            "alt": "Atardecer dorado en una playa del Parque Tayrona.",
+            "width": 800,
+            "height": 533,
+            "srcset": "/img/tayrona-atardecer-800.webp 800w, /img/tayrona-atardecer-1600.webp 1600w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw"
+          },
+          "valor": {
+            "label": "Valor por persona",
+            "monto": "Por definir"
+          },
+          "cta": {
+            "label": "Cotice este plan",
+            "href": "/cotizar#cotizar"
+          }
+        },
+        {
+          "lugar": "México",
+          "titulo": "Cancún",
+          "texto": "Mar Caribe y cultura maya.",
+          "imagen": {
+            "src": "/img/ia-cancun-600.webp",
+            "alt": "Playa de arena clara y mar turquesa con palmeras; al fondo, edificios en la costa. Imagen creada con IA.",
+            "width": 600,
+            "height": 800,
+            "srcset": "/img/ia-cancun-600.webp 600w, /img/ia-cancun-1000.webp 1000w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw",
+            "aviso": "Imagen de IA"
+          },
+          "valor": {
+            "label": "Valor por persona",
+            "monto": "Por definir"
+          },
+          "cta": {
+            "label": "Cotice este plan",
+            "href": "/cotizar#cotizar"
+          }
+        },
+        {
+          "lugar": "República Dominicana",
+          "titulo": "Punta Cana",
+          "texto": "Playas de arena blanca y descanso.",
+          "imagen": {
+            "src": "/img/ia-punta-cana-600.webp",
+            "alt": "Playa con palmeras altas y una sombrilla de paja frente al mar. Imagen creada con IA.",
+            "width": 600,
+            "height": 800,
+            "srcset": "/img/ia-punta-cana-600.webp 600w, /img/ia-punta-cana-1000.webp 1000w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw",
+            "aviso": "Imagen de IA"
+          },
+          "valor": {
+            "label": "Valor por persona",
+            "monto": "Por definir"
+          },
+          "cta": {
+            "label": "Cotice este plan",
+            "href": "/cotizar#cotizar"
+          }
+        },
+        {
+          "lugar": "Centroamérica",
+          "titulo": "Panamá",
+          "texto": "Ciudad moderna, canal y playas.",
+          "imagen": {
+            "src": "/img/ia-panama-600.webp",
+            "alt": "Rascacielos frente a una bahía en calma al atardecer. Imagen creada con IA.",
+            "width": 600,
+            "height": 800,
+            "srcset": "/img/ia-panama-600.webp 600w, /img/ia-panama-1000.webp 1000w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw",
+            "aviso": "Imagen de IA"
+          },
+          "valor": {
+            "label": "Valor por persona",
+            "monto": "Por definir"
+          },
+          "cta": {
+            "label": "Cotice este plan",
+            "href": "/cotizar#cotizar"
+          }
+        },
+        {
+          "lugar": "Suramérica",
+          "titulo": "Brasil",
+          "texto": "Playas, música y naturaleza.",
+          "imagen": {
+            "src": "/img/ia-brasil-600.webp",
+            "alt": "Cerro junto a una bahía, visto desde una ladera verde al amanecer. Imagen creada con IA.",
+            "width": 600,
+            "height": 800,
+            "srcset": "/img/ia-brasil-600.webp 600w, /img/ia-brasil-1000.webp 1000w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw",
+            "aviso": "Imagen de IA"
+          },
+          "valor": {
+            "label": "Valor por persona",
+            "monto": "Por definir"
+          },
+          "cta": {
+            "label": "Cotice este plan",
+            "href": "/cotizar#cotizar"
+          }
+        },
+        {
+          "lugar": "Europa",
+          "titulo": "Madrid",
+          "texto": "Arte, historia y buena mesa.",
+          "imagen": {
+            "src": "/img/madrid-800.webp",
+            "alt": "La Gran Vía de Madrid vista desde lo alto, con edificios históricos.",
+            "width": 800,
+            "height": 532,
+            "srcset": "/img/madrid-800.webp 800w, /img/madrid-1600.webp 1600w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw"
+          },
+          "valor": {
+            "label": "Valor por persona",
+            "monto": "Por definir"
+          },
+          "cta": {
+            "label": "Cotice este plan",
+            "href": "/cotizar#cotizar"
           }
         }
       ]
@@ -109,18 +222,17 @@
     {
       "type": "cierre",
       "id": "contacto",
-      "heading": "Cuéntenos su próximo viaje.",
-      "texto": "Le respondemos con una propuesta clara: fechas, lo que incluye y las condiciones de cada tarifa.",
+      "heading": "Contáctenos para asesorarlo en su próximo viaje.",
       "cta": {
         "label": "Cotizar por WhatsApp",
-        "href": "/cotizar"
+        "href": "/cotizar#cotizar"
       },
       "imagen": {
-        "src": "/img/tayrona-atardecer-800.webp",
-        "alt": "Atardecer sobre una playa del Parque Tayrona, con el mar dorado y palmeras en silueta.",
+        "src": "/img/tayrona-800.webp",
+        "alt": "Sendero de arena entre vegetación, con montañas al fondo, en el Parque Tayrona.",
         "width": 800,
-        "height": 534,
-        "srcset": "/img/tayrona-atardecer-800.webp 800w, /img/tayrona-atardecer-1600.webp 1600w",
+        "height": 532,
+        "srcset": "/img/tayrona-800.webp 800w, /img/tayrona-1600.webp 1600w",
         "sizes": "100vw"
       }
     }

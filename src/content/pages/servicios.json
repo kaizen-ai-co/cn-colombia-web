@@ -1,12 +1,12 @@
 {
   "title": "Servicios · CN Colombia Viajes y Turismo",
-  "description": "Planes turísticos, tiquetes aéreos, alojamiento, asistencia médica y visados, con un solo asesor de principio a fin.",
+  "description": "Planes turísticos, tiquetes aéreos, alojamiento, asistencia médica y visados, con asesoría de principio a fin.",
   "sections": [
     {
       "type": "cabecera",
       "id": "encabezado",
-      "heading": "Todo su viaje, con un solo asesor",
-      "intro": "Desde el tiquete hasta el visado, el mismo asesor organiza cada parte de su viaje y le responde cuando lo necesita.",
+      "heading": "Nuestros servicios",
+      "intro": "Organizamos cada parte de su viaje, del tiquete al visado.",
       "imagen": {
         "src": "/img/tayrona-800.webp",
         "alt": "Sendero de arena entre vegetación, con montañas al fondo, en el Parque Tayrona.",
@@ -24,74 +24,85 @@
       "items": [
         {
           "titulo": "Planes turísticos",
-          "texto": "Nacionales e internacionales, armados a su medida o a partir de nuestros itinerarios.",
-          "icono": "map-trifold"
+          "texto": "A su medida, en Colombia y en el exterior.",
+          "icono": "map-trifold",
+          "imagen": {
+            "src": "/img/cocora-800.webp",
+            "alt": "Palmas de cera en el Valle de Cocora, Quindío, bajo un cielo con nubes.",
+            "width": 800,
+            "height": 533,
+            "srcset": "/img/cocora-800.webp 800w, /img/cocora-1600.webp 1600w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw"
+          }
         },
         {
           "titulo": "Tiquetes aéreos",
-          "texto": "Comparamos rutas y horarios, y le explicamos las condiciones de cada tarifa antes de comprar.",
-          "icono": "airplane-takeoff"
+          "texto": "Comparamos rutas, horarios y condiciones.",
+          "icono": "airplane-takeoff",
+          "imagen": {
+            "src": "/img/johnny-cay-800.webp",
+            "alt": "Johnny Cay rodeado de mar turquesa, frente a San Andrés.",
+            "width": 800,
+            "height": 532,
+            "srcset": "/img/johnny-cay-800.webp 800w, /img/johnny-cay-1600.webp 1600w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw"
+          }
         },
         {
           "titulo": "Alojamiento",
-          "texto": "Hoteles y casas que conocemos, según el plan y el estilo de su viaje.",
-          "icono": "bed"
+          "texto": "Hoteles y casas según su estilo de viaje.",
+          "icono": "bed",
+          "imagen": {
+            "src": "/img/cartagena-calle-800.webp",
+            "alt": "Calle colonial de Cartagena con balcones de madera y fachadas azules y amarillas.",
+            "width": 800,
+            "height": 534,
+            "srcset": "/img/cartagena-calle-800.webp 800w, /img/cartagena-calle-1600.webp 1600w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw"
+          }
         },
         {
           "titulo": "Asistencia médica",
-          "texto": "Tarjetas de asistencia en viaje con la cobertura que exige cada destino.",
-          "icono": "first-aid"
+          "texto": "La cobertura que exige cada destino.",
+          "icono": "first-aid",
+          "imagen": {
+            "src": "/img/tayrona-sendero-800.webp",
+            "alt": "Sendero de arena entre vegetación en el Parque Tayrona.",
+            "width": 800,
+            "height": 322,
+            "srcset": "/img/tayrona-sendero-800.webp 800w, /img/tayrona-sendero-1600.webp 1600w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw"
+          }
         },
         {
           "titulo": "Visados",
-          "texto": "Le orientamos en los requisitos y el trámite, para que viaje tranquilo.",
-          "icono": "identification-card"
+          "texto": "Orientación en requisitos y trámite.",
+          "icono": "identification-card",
+          "imagen": {
+            "src": "/img/madrid-800.webp",
+            "alt": "La Gran Vía de Madrid vista desde lo alto, con edificios históricos.",
+            "width": 800,
+            "height": 532,
+            "srcset": "/img/madrid-800.webp 800w, /img/madrid-1600.webp 1600w",
+            "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw"
+          }
         }
       ]
     },
     {
-      "type": "etapas",
-      "id": "acompanamiento",
-      "heading": "Lo acompañamos antes, durante y después.",
-      "intro": "No terminamos cuando se emite la reserva. Esta es la ruta que recorremos con cada viajero.",
-      "pasos": [
-        {
-          "titulo": "Primera conversación",
-          "texto": "Nos cuenta qué sueña conocer, con quién viaja y cuánto quiere invertir."
-        },
-        {
-          "titulo": "Propuesta a su medida",
-          "texto": "Le enviamos un itinerario día por día, con lo que incluye y lo que no."
-        },
-        {
-          "titulo": "Durante el viaje",
-          "texto": "Un asesor responde a tiempo ante dudas o cambios en el itinerario."
-        },
-        {
-          "titulo": "Al regresar",
-          "texto": "Escuchamos cómo le fue para que el próximo viaje sea todavía mejor."
-        }
-      ],
-      "cta": {
-        "label": "Empezar la conversación",
-        "href": "/cotizar"
-      }
-    },
-    {
       "type": "cierre",
       "id": "contacto",
-      "heading": "Cuéntenos su próximo viaje.",
-      "texto": "Le respondemos con una propuesta clara: fechas, lo que incluye y las condiciones de cada tarifa.",
+      "heading": "Contáctenos para asesorarlo en su próximo viaje.",
       "cta": {
         "label": "Cotizar por WhatsApp",
-        "href": "/cotizar"
+        "href": "/cotizar#cotizar"
       },
       "imagen": {
-        "src": "/img/tayrona-atardecer-800.webp",
-        "alt": "Atardecer sobre una playa del Parque Tayrona, con el mar dorado y palmeras en silueta.",
+        "src": "/img/tayrona-800.webp",
+        "alt": "Sendero de arena entre vegetación, con montañas al fondo, en el Parque Tayrona.",
         "width": 800,
-        "height": 534,
-        "srcset": "/img/tayrona-atardecer-800.webp 800w, /img/tayrona-atardecer-1600.webp 1600w",
+        "height": 532,
+        "srcset": "/img/tayrona-800.webp 800w, /img/tayrona-1600.webp 1600w",
         "sizes": "100vw"
       }
     }

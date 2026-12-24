@@ -1,25 +1,25 @@
 {
   "title": "Nosotros · CN Colombia Viajes y Turismo",
-  "description": "Agencia de viajes y turismo en Bogotá desde el año 2000, con Registro Nacional de Turismo 94657 y atención en Colombia, Estados Unidos y España.",
+  "description": "Agencia de viajes y turismo en Bogotá desde el año 2000, con Registro Nacional de Turismo 94657 y atención en cualquier lugar del mundo.",
   "sections": [
     {
       "type": "cabecera",
       "id": "encabezado",
       "heading": "Agencia de viajes en Bogotá desde el año 2000",
-      "intro": "Somos CN Colombia Viajes y Turismo S.A.S. Hemos crecido por la recomendación de nuestros viajeros.",
+      "intro": "Más de 2 décadas al servicio de nuestros clientes.",
       "estado": {
         "status": "pendiente",
-        "label": "Historia y equipo por confirmar con el cliente"
+        "label": "Historia y equipo por confirmar"
       },
       "imagen": {
-        "src": "/img/madrid-800.webp",
-        "alt": "La Gran Vía de Madrid vista desde lo alto, con edificios históricos y tráfico.",
+        "src": "/img/cartagena-calle-800.webp",
+        "alt": "Calle colonial de Cartagena con balcones de madera y fachadas azules y amarillas.",
         "width": 800,
-        "height": 532,
-        "srcset": "/img/madrid-800.webp 800w, /img/madrid-1600.webp 1600w",
+        "height": 534,
+        "srcset": "/img/cartagena-calle-800.webp 800w, /img/cartagena-calle-1600.webp 1600w",
         "sizes": "100vw"
       },
-      "pie": "Gran Vía, Madrid."
+      "pie": "Centro histórico de Cartagena."
     },
     {
       "type": "confianza",
@@ -42,53 +42,75 @@
         },
         {
           "titulo": "Desde el año 2000",
-          "texto": "Más de dos décadas organizando viajes, y creciendo por la recomendación de nuestros viajeros."
+          "texto": "Más de 2 décadas al servicio de nuestros clientes."
         },
         {
-          "titulo": "Atención donde usted esté",
-          "texto": "En Colombia, Estados Unidos y España, por WhatsApp, correo o videollamada."
+          "titulo": "Atención donde usted se encuentre",
+          "texto": "En Colombia o en cualquier lugar del mundo, vía WhatsApp, correo electrónico o videollamada."
         }
       ]
     },
     {
-      "type": "asesor",
-      "id": "asesor",
-      "heading": "Quién lo acompaña",
-      "retrato": {
-        "ariaLabel": "Espacio para la foto del asesor",
-        "estado": {
-          "status": "pendiente",
-          "label": "Foto real del asesor, pendiente"
+      "type": "etapas",
+      "id": "metodologia",
+      "heading": "Metodología CN Colombia Viajes y Turismo",
+      "intro": "Así trabajamos con cada viajero.",
+      "pasos": [
+        {
+          "icono": "chat-circle-dots",
+          "titulo": "Primera conversación",
+          "texto": "Nos cuenta a dónde quiere ir, con quién y con qué presupuesto."
+        },
+        {
+          "icono": "map-trifold",
+          "titulo": "Propuesta a su medida",
+          "texto": "Recibe un itinerario día por día, con lo que incluye y lo que no."
+        },
+        {
+          "icono": "airplane-tilt",
+          "titulo": "Durante el viaje",
+          "texto": "Un asesor responde ante dudas o cambios."
+        },
+        {
+          "icono": "airplane-landing",
+          "titulo": "Al regresar",
+          "texto": "Escuchamos cómo le fue para mejorar el próximo."
         }
-      },
-      "cita": "«Cada viajero tiene un asesor que conoce su itinerario de principio a fin. Si algo cambia, usted no empieza de cero.»",
-      "firma": "Nombre y cargo del asesor por confirmar con el cliente."
+      ],
+      "cta": {
+        "label": "Empezar la conversación",
+        "href": "/cotizar#cotizar"
+      }
     },
     {
       "type": "exterior",
       "id": "exterior",
-      "heading": "¿Vive en Estados Unidos o en España?",
-      "intro": "Planeamos su regreso a Colombia o su próximo viaje desde donde usted esté, con asesoría remota y en su horario.",
+      "heading": "¿Planea regresar a casa?",
+      "intro": "Planeamos su regreso o vacaciones en Colombia desde cualquier parte del mundo.",
       "horarios": [
         {
           "lugar": "Miami",
-          "detalle": "Misma hora de Bogotá (una hora más de marzo a noviembre)"
+          "detalle": "Misma hora de Bogotá; una más de marzo a noviembre"
         },
         {
           "lugar": "Madrid",
-          "detalle": "Seis horas más que Bogotá (siete en verano europeo)"
+          "detalle": "Seis horas más que Bogotá; siete en verano europeo"
+        },
+        {
+          "lugar": "Brisbane, Australia",
+          "detalle": "Quince horas más que Bogotá"
         },
         {
           "lugar": "Horario de atención",
-          "detalle": "Por confirmar con el cliente"
+          "detalle": "Por confirmar"
         }
       ],
       "cta": {
         "label": "Hablar con un asesor",
-        "href": "/cotizar"
+        "href": "/cotizar#cotizar"
       },
       "globo": {
-        "ariaLabel": "Globo terráqueo con las rutas de vuelo de Miami y de Madrid hacia Bogotá, nuestra base desde el 2000.",
+        "ariaLabel": "Globo terráqueo con rutas de vuelo desde Miami, Madrid y Australia hacia Bogotá, nuestra base desde el 2000.",
         "miami": "Miami",
         "madrid": "Madrid",
         "bogota": "Bogotá",
@@ -98,18 +120,17 @@
     {
       "type": "cierre",
       "id": "contacto",
-      "heading": "Cuéntenos su próximo viaje.",
-      "texto": "Le respondemos con una propuesta clara: fechas, lo que incluye y las condiciones de cada tarifa.",
+      "heading": "Contáctenos para asesorarlo en su próximo viaje.",
       "cta": {
         "label": "Cotizar por WhatsApp",
-        "href": "/cotizar"
+        "href": "/cotizar#cotizar"
       },
       "imagen": {
-        "src": "/img/tayrona-atardecer-800.webp",
-        "alt": "Atardecer sobre una playa del Parque Tayrona, con el mar dorado y palmeras en silueta.",
+        "src": "/img/tayrona-800.webp",
+        "alt": "Sendero de arena entre vegetación, con montañas al fondo, en el Parque Tayrona.",
         "width": 800,
-        "height": 534,
-        "srcset": "/img/tayrona-atardecer-800.webp 800w, /img/tayrona-atardecer-1600.webp 1600w",
+        "height": 532,
+        "srcset": "/img/tayrona-800.webp 800w, /img/tayrona-1600.webp 1600w",
         "sizes": "100vw"
       }
     }

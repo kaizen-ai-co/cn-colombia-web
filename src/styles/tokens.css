@@ -9,8 +9,8 @@
   --k-cn-oceano: #4c82aa; /* solo superficies, texto grande y acentos (4,13:1 sobre blanco) */
   --k-cn-oceano-texto: #3a6a8e; /* océano oscurecido para texto: 5,05:1 sobre arena */
   --k-cn-cielo: #9ccbe8;
-  --k-cn-verde: #8cc65e; /* acento; texto encima siempre en noche (7,45:1) */
-  --k-cn-verde-claro: #9dd170; /* hover del botón verde */
+  --k-cn-verde: #32cd32; /* pedido del cliente (16/12); texto encima siempre en noche (7,1:1), nunca blanco */
+  --k-cn-verde-claro: #5bdb5b; /* hover del botón verde */
   --k-cn-pizarra: #2d3e46;
   --k-cn-arena: #f4efe6;
   --k-cn-arena-2: #ebe4d6;
@@ -27,7 +27,7 @@
   --k-color-border: #ebe4d6;
   --k-color-primary: #1c2541;
   --k-color-primary-fg: #ffffff;
-  --k-color-accent: #8cc65e;
+  --k-color-accent: #32cd32;
   --k-color-accent-fg: #1c2541;
   --k-color-focus: #3a6a8e;
   --k-color-danger: #9b2c1f;
@@ -42,6 +42,11 @@
   --k-font-body: "Lora", Georgia, serif;
   --k-font-display: "Montserrat", Arial, sans-serif;
   --k-text-base: 1.0625rem;
+  /* Escala única de titulares */
+  --k-text-portada: clamp(2.1rem, 1.5rem + 2.2vw, 3.4rem);
+  --k-text-pagina: clamp(1.9rem, 1.4rem + 1.8vw, 2.9rem);
+  --k-text-seccion: clamp(1.5rem, 1.2rem + 1.1vw, 2.15rem);
+  --k-text-ficha: 1.2rem;
   --k-leading-body: 1.65;
 
   /* Radios */

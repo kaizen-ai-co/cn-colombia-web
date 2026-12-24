@@ -15,10 +15,12 @@ const ultimo = pasos.length - 1;
       <p class="entrada">{intro}</p>
     </div>
     <div class="etapas-marco">
-      <Icono nombre="airplane-tilt" class="etapas__avion" />
       <ol class="etapas">
         {pasos.map((paso, i) => (
           <li>
+            <span class="etapas__icono">
+              <Icono nombre={paso.icono} />
+            </span>
             <h3>{paso.titulo}</h3>
             <p>{paso.texto}</p>
             {i === ultimo && (

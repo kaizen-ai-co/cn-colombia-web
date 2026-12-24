@@ -14,6 +14,8 @@ export const imageSchema = z.object({
   alt: z.string(), // "" solo si la imagen es decorativa
   width: z.number().int().positive(),
   height: z.number().int().positive(),
+  /** Aviso visible sobre la imagen. Obligatorio si la imagen se creó con IA. */
+  aviso: z.string().min(1).optional(),
 });
 
 /** Estado honesto de cada función: Disponible / Prototipo / Pendiente. */
@@ -52,7 +54,11 @@ export const siteConfigSchema = z.object({
   }),
   footer: z.object({
     logo: imageSchema,
-    empresa: z.object({ heading: z.string().min(1), datos: z.array(z.string().min(1)).min(1) }),
+    empresa: z.object({
+      heading: z.string().min(1),
+      datos: z.array(z.string().min(1)).min(1),
+      correo: z.email(),
+    }),
     legal: z.object({ heading: z.string().min(1), links: z.array(linkSchema).min(1) }),
     avisos: z.array(z.string().min(1)),
     nota: z.string().min(1),
@@ -82,6 +88,8 @@ export const iconoSchema = z.enum([
   "ticket",
   "map-pin",
   "globe-hemisphere-west",
+  "play-circle",
+  "image",
 ]);
 export type Icono = z.infer<typeof iconoSchema>;
 
@@ -128,7 +136,9 @@ export const etapasSchema = z.object({
   ...base,
   heading: z.string().min(1),
   intro: z.string().min(1),
-  pasos: z.array(z.object({ titulo: z.string().min(1), texto: z.string().min(1) })).min(2),
+  pasos: z
+    .array(z.object({ icono: iconoSchema, titulo: z.string().min(1), texto: z.string().min(1) }))
+    .min(2),
   cta: linkSchema,
 });
 
@@ -136,7 +146,7 @@ const fichaSchema = z.object({
   lugar: z.string().min(1),
   titulo: z.string().min(1),
   texto: z.string().min(1),
-  imagen: imageSchema,
+  imagen: imageSchema.optional(), // sin foto con licencia: fondo de marca
   dias: z.array(z.object({ dia: z.string().min(1), texto: z.string().min(1) })).default([]),
   valor: z.object({ label: z.string().min(1), monto: z.string().min(1) }), // «Por definir» hasta aprobación
   cta: linkSchema.optional(),
@@ -157,7 +167,40 @@ export const serviciosSchema = z.object({
   heading: z.string().min(1),
   intro: z.string().min(1).optional(),
   items: z
-    .array(z.object({ icono: iconoSchema, titulo: z.string().min(1), texto: z.string().min(1) }))
+    .array(
+      z.object({
+        icono: iconoSchema,
+        titulo: z.string().min(1),
+        texto: z.string().min(1),
+        imagen: imageSchema,
+      }),
+    )
+    .min(1),
+});
+
+/** Clientes: videos y fotos. Sin `src` se muestra el espacio reservado con su etiqueta. */
+export const clientesSchema = z.object({
+  type: z.literal("clientes"),
+  ...base,
+  heading: z.string().min(1),
+  intro: z.string().min(1).optional(),
+  items: z
+    .array(
+      z.discriminatedUnion("tipo", [
+        z.object({
+          tipo: z.literal("video"),
+          etiqueta: z.string().min(1),
+          src: z.string().min(1).optional(),
+          subtitulos: z.string().min(1).optional(), // .vtt; un video sin subtítulos no se muestra
+          poster: z.string().min(1).optional(),
+        }),
+        z.object({
+          tipo: z.literal("foto"),
+          etiqueta: z.string().min(1),
+          imagen: imageSchema.optional(),
+        }),
+      ]),
+    )
     .min(1),
 });
 
@@ -166,16 +209,8 @@ export const cintaSchema = z.object({
   type: z.literal("cinta"),
   ...base,
   ariaLabel: z.string().min(1),
+  lema: z.string().min(1),
   items: z.array(z.string().min(1)).min(3),
-});
-
-export const asesorSchema = z.object({
-  type: z.literal("asesor"),
-  ...base,
-  heading: z.string().min(1),
-  retrato: z.object({ ariaLabel: z.string().min(1), estado: estadoSchema }),
-  cita: z.string().min(1),
-  firma: z.string().min(1),
 });
 
 export const exteriorSchema = z.object({
@@ -198,7 +233,7 @@ export const cierreSchema = z.object({
   type: z.literal("cierre"),
   ...base,
   heading: z.string().min(1),
-  texto: z.string().min(1),
+  texto: z.string().min(1).optional(),
   cta: linkSchema,
   imagen: imageSchema.optional(),
 });
@@ -230,7 +265,7 @@ export const sectionSchema = z.discriminatedUnion("type", [
   etapasSchema,
   destinosSchema,
   serviciosSchema,
-  asesorSchema,
+  clientesSchema,
   exteriorSchema,
   cierreSchema,
   cintaSchema,
