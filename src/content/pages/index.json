@@ -50,6 +50,7 @@
       "type": "cinta",
       "id": "rutas",
       "ariaLabel": "Algunos de los destinos que organizamos",
+      "lema": "Desde aquí hasta cualquier parte del mundo",
       "items": [
         "San Andrés",
         "Cartagena",
@@ -93,10 +94,10 @@
       "type": "destinos",
       "id": "destinos",
       "heading": "Destinos y estilos de viaje",
-      "intro": "Desde aquí hasta cualquier parte del mundo.",
+      "intro": "Planes en Colombia y en el exterior, a su medida.",
       "estado": {
         "status": "prototipo",
-        "label": "Itinerarios de ejemplo, por confirmar con el catálogo del cliente"
+        "label": "Itinerarios de ejemplo, por confirmar"
       },
       "fichas": [
         {
@@ -322,11 +323,11 @@
           "texto": "La cobertura que exige cada destino.",
           "icono": "first-aid",
           "imagen": {
-            "src": "/img/tayrona-800.webp",
-            "alt": "Sendero de arena entre vegetación, con montañas al fondo, en el Parque Tayrona.",
+            "src": "/img/tayrona-sendero-800.webp",
+            "alt": "Sendero de arena entre vegetación en el Parque Tayrona.",
             "width": 800,
-            "height": 532,
-            "srcset": "/img/tayrona-800.webp 800w, /img/tayrona-1600.webp 1600w",
+            "height": 322,
+            "srcset": "/img/tayrona-sendero-800.webp 800w, /img/tayrona-sendero-1600.webp 1600w",
             "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw"
           }
         },
@@ -365,7 +366,7 @@
         },
         {
           "lugar": "Horario de atención",
-          "detalle": "Por confirmar con el cliente"
+          "detalle": "Por confirmar"
         }
       ],
       "cta": {
@@ -373,7 +374,7 @@
         "href": "#cotizar"
       },
       "globo": {
-        "ariaLabel": "Globo terráqueo con las rutas de vuelo de Miami y de Madrid hacia Bogotá, nuestra base desde el 2000.",
+        "ariaLabel": "Globo terráqueo con rutas de vuelo desde Miami, Madrid y Australia hacia Bogotá, nuestra base desde el 2000.",
         "miami": "Miami",
         "madrid": "Madrid",
         "bogota": "Bogotá",

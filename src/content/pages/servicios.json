@@ -66,11 +66,11 @@
           "texto": "La cobertura que exige cada destino.",
           "icono": "first-aid",
           "imagen": {
-            "src": "/img/tayrona-800.webp",
-            "alt": "Sendero de arena entre vegetación, con montañas al fondo, en el Parque Tayrona.",
+            "src": "/img/tayrona-sendero-800.webp",
+            "alt": "Sendero de arena entre vegetación en el Parque Tayrona.",
             "width": 800,
-            "height": 532,
-            "srcset": "/img/tayrona-800.webp 800w, /img/tayrona-1600.webp 1600w",
+            "height": 322,
+            "srcset": "/img/tayrona-sendero-800.webp 800w, /img/tayrona-sendero-1600.webp 1600w",
             "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 45vw, 80vw"
           }
         },
@@ -95,7 +95,7 @@
       "heading": "Contáctenos para asesorarlo en su próximo viaje.",
       "cta": {
         "label": "Cotizar por WhatsApp",
-        "href": "/cotizar"
+        "href": "/cotizar#cotizar"
       },
       "imagen": {
         "src": "/img/tayrona-800.webp",

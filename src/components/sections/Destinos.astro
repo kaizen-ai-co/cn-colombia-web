@@ -10,6 +10,12 @@ const { id, heading, intro, estado, fichas } = Astro.props;
 // Una ficha con itinerario día por día va en grande; las demás, en cuadrícula pareja.
 const principal = fichas[0]?.dias.length ? fichas[0] : undefined;
 const resto = principal ? fichas.slice(1) : fichas;
+// El destino elegido viaja al formulario: por atributo en la misma página o por parámetro en otra.
+const conDestino = (href: string, destino: string) => {
+  const [ruta, ancla] = href.split("#");
+  if (!ruta) return href;
+  return `${ruta}?destino=${encodeURIComponent(destino)}${ancla ? `#${ancla}` : ""}`;
+};
 ---
 
 <section class="seccion blanco" id={id} aria-labelledby={`${id}-titulo`}>
@@ -45,7 +51,11 @@ const resto = principal ? fichas.slice(1) : fichas;
               <strong>{principal.valor.monto}</strong>
             </div>
             {principal.cta && (
-              <a class="boton boton--verde" href={principal.cta.href}>
+              <a
+                class="boton boton--verde"
+                href={conDestino(principal.cta.href, principal.titulo)}
+                data-destino={principal.titulo}
+              >
                 {principal.cta.label}
               </a>
             )}
@@ -73,7 +83,11 @@ const resto = principal ? fichas.slice(1) : fichas;
                   {f.valor.label}: <strong>{f.valor.monto}</strong>
                 </p>
                 {f.cta && (
-                  <a class="ficha__enlace" href={f.cta.href}>
+                  <a
+                    class="ficha__enlace"
+                    href={conDestino(f.cta.href, f.titulo)}
+                    data-destino={f.titulo}
+                  >
                     {f.cta.label}
                   </a>
                 )}

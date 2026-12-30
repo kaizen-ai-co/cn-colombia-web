@@ -38,7 +38,7 @@ export const siteConfigSchema = z.object({
   headerCta: linkSchema,
   barraMovil: linkSchema,
   whatsapp: z.object({
-    numero: z.string().regex(/^\d{10,15}$/), // ficticio hasta que el cliente entregue el real
+    numero: z.string().regex(/^\d{10,15}$/), // con indicativo, sin +
     plantilla: z.string().min(1), // admite {destino}, {mes} y {viajeros}
     referencia: z.string().min(1), // admite {ref}: de qué anuncio llegó la persona
     errorFaltan: z.string().min(1), // admite {faltan}
@@ -210,16 +210,8 @@ export const cintaSchema = z.object({
   type: z.literal("cinta"),
   ...base,
   ariaLabel: z.string().min(1),
+  lema: z.string().min(1),
   items: z.array(z.string().min(1)).min(3),
-});
-
-export const asesorSchema = z.object({
-  type: z.literal("asesor"),
-  ...base,
-  heading: z.string().min(1),
-  retrato: z.object({ ariaLabel: z.string().min(1), estado: estadoSchema }),
-  cita: z.string().min(1),
-  firma: z.string().min(1),
 });
 
 export const exteriorSchema = z.object({
@@ -274,7 +266,6 @@ export const sectionSchema = z.discriminatedUnion("type", [
   etapasSchema,
   destinosSchema,
   serviciosSchema,
-  asesorSchema,
   clientesSchema,
   exteriorSchema,
   cierreSchema,

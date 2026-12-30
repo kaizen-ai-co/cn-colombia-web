@@ -9,17 +9,17 @@
       "intro": "Más de 2 décadas al servicio de nuestros clientes.",
       "estado": {
         "status": "pendiente",
-        "label": "Historia y equipo por confirmar con el cliente"
+        "label": "Historia y equipo por confirmar"
       },
       "imagen": {
-        "src": "/img/madrid-800.webp",
-        "alt": "La Gran Vía de Madrid vista desde lo alto, con edificios históricos y tráfico.",
+        "src": "/img/cartagena-calle-800.webp",
+        "alt": "Calle colonial de Cartagena con balcones de madera y fachadas azules y amarillas.",
         "width": 800,
-        "height": 532,
-        "srcset": "/img/madrid-800.webp 800w, /img/madrid-1600.webp 1600w",
+        "height": 534,
+        "srcset": "/img/cartagena-calle-800.webp 800w, /img/cartagena-calle-1600.webp 1600w",
         "sizes": "100vw"
       },
-      "pie": "Gran Vía, Madrid."
+      "pie": "Centro histórico de Cartagena."
     },
     {
       "type": "confianza",
@@ -79,7 +79,7 @@
       ],
       "cta": {
         "label": "Empezar la conversación",
-        "href": "/cotizar"
+        "href": "/cotizar#cotizar"
       }
     },
     {
@@ -102,15 +102,15 @@
         },
         {
           "lugar": "Horario de atención",
-          "detalle": "Por confirmar con el cliente"
+          "detalle": "Por confirmar"
         }
       ],
       "cta": {
         "label": "Hablar con un asesor",
-        "href": "/cotizar"
+        "href": "/cotizar#cotizar"
       },
       "globo": {
-        "ariaLabel": "Globo terráqueo con las rutas de vuelo de Miami y de Madrid hacia Bogotá, nuestra base desde el 2000.",
+        "ariaLabel": "Globo terráqueo con rutas de vuelo desde Miami, Madrid y Australia hacia Bogotá, nuestra base desde el 2000.",
         "miami": "Miami",
         "madrid": "Madrid",
         "bogota": "Bogotá",
@@ -123,7 +123,7 @@
       "heading": "Contáctenos para asesorarlo en su próximo viaje.",
       "cta": {
         "label": "Cotizar por WhatsApp",
-        "href": "/cotizar"
+        "href": "/cotizar#cotizar"
       },
       "imagen": {
         "src": "/img/tayrona-800.webp",
