@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Accesos from "./Accesos";
+import Clientes from "./Clientes";
 import { textos, type Acceso, type LinkPauta } from "./datos";
 import Links from "./Links";
 import Metricas from "./Metricas";
@@ -59,6 +60,7 @@ export default function PanelAdmin({ logo, base, usuario, ...inicial }: Props) {
             alCambiar={setLinks}
           />
         )}
+        {seccion === "clientes" && <Clientes nivel={usuario.nivel} />}
         {seccion === "accesos" && (
           <Accesos accesos={accesos} yo={usuario.correo} alCambiar={setAccesos} />
         )}

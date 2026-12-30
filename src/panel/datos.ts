@@ -22,6 +22,23 @@ export type Resumen = {
   dispositivos: { nombre: string; valor: number }[];
 };
 
+/** Cliente del CRM. Nombre y teléfono llegan ocultos; el contacto completo se pide aparte. */
+export type Cliente = {
+  id: string;
+  nombre: string;
+  telefono: string;
+  canal: string;
+  destino: string;
+  estado: string;
+  fecha: string;
+  siguiente: string;
+  version: number;
+  notas: { id: string; texto: string; fecha: string }[];
+};
+export type PaginaClientes = { clientes: Cliente[]; hayMas: boolean };
+export type Contacto = { nombre: string; telefono: string; contactable: boolean };
+export const ESTADOS_CRM = Object.keys(textos.clientes.estados);
+
 export const SIN_LINK = "sin-link";
 export const PERIODOS = [7, 30, 90];
 

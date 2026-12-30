@@ -37,6 +37,13 @@ create table if not exists eventos (
 create index if not exists eventos_creado on eventos (creado);
 create index if not exists eventos_visitante on eventos (visitante, creado);
 create unique index if not exists eventos_una_vez on eventos (visita, tipo) where tipo <> 'pagina';
+create table if not exists crm_cambios (
+  id bigint generated always as identity primary key,
+  creado timestamptz not null default now(),
+  correo text not null,
+  cliente text not null,
+  accion text not null
+);
 create table if not exists sales (dia date primary key, sal text not null);
 `;
 

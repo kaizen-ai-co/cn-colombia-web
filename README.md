@@ -49,3 +49,9 @@ el entorno. Las tablas se crean solas en el primer uso. `ADMIN_INICIAL` es el co
 primer administrador; las demás cuentas se manejan desde el panel. Ningún valor va en el repo.
 
 En Google, la dirección de retorno autorizada es `<dominio>/api/auth/callback`.
+
+La sección «Clientes» lee y cambia los contactos del CRM de Kaizen. El navegador solo le habla a este
+sitio (`/api/admin/crm/`); el servidor llama al CRM con la credencial del nivel de la persona. Se
+enciende al cargar `CRM_URL` y las tres `CRM_TOKEN_*` en Vercel, solo en producción y nunca con el
+prefijo `PUBLIC_`. Quién hizo cada cambio queda en la tabla `crm_cambios`. `npm run test:crm` la prueba
+contra un CRM ficticio.
