@@ -42,7 +42,7 @@
     "href": "/cotizar#cotizar"
   },
   "whatsapp": {
-    "numero": "573000000001",
+    "numero": "573138358017",
     "plantilla": "Hola, quisiera cotizar un viaje.\nDestino: {destino}\nMes: {mes}\nViajeros: {viajeros}",
     "errorFaltan": "Para continuar, indique {faltan}.",
     "faltaDestino": "el destino",
@@ -69,7 +69,8 @@
         "NIT 830081691-7",
         "Registro Nacional de Turismo 94657",
         "Bogotá, Colombia. Atención 100 % remota.",
-        "WhatsApp y redes: por confirmar"
+        "WhatsApp: 313 835 8017",
+        "Redes: por confirmar"
       ],
       "correo": "jcnviajes@hotmail.com"
     },
@@ -97,7 +98,7 @@
     "avisos": [
       "CN Colombia Viajes y Turismo S.A.S. rechaza la explotación, la pornografía, el turismo sexual y toda forma de abuso sexual con menores de edad, en cumplimiento de la Ley 679 de 2001 y la Ley 1336 de 2009. (Texto por validar con el asesor legal del cliente.)"
     ],
-    "nota": "Vista previa en construcción. Itinerarios, horarios y número de WhatsApp son de ejemplo; el número es ficticio.",
+    "nota": "Vista previa en construcción. Itinerarios y horarios son de ejemplo.",
     "creditos": "Fotos provisionales de Wikimedia Commons: «Paisaje Valle del Cocora», Estebanhphoto, CC BY 4.0; «Johny Cay», Mario Carvajal, CC BY 3.0; «Cartagena, Colombia», Pedro Szekely, CC BY 2.0; «Gran Vía (Madrid) 1», Felipe Gabaldón, CC BY 2.0; «Tayrona Beach», Giulian Frisoni, CC BY 2.0; «Sunset Tayrona», Carlos Andrés Reyes, CC BY 2.0. Las imágenes de Cancún, Punta Cana, Panamá y Brasil se crearon con inteligencia artificial y son ilustrativas. Se reemplazan por fotos del cliente."
   }
 }

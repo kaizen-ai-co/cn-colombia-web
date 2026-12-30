@@ -38,7 +38,7 @@ export const siteConfigSchema = z.object({
   headerCta: linkSchema,
   barraMovil: linkSchema,
   whatsapp: z.object({
-    numero: z.string().regex(/^\d{10,15}$/), // ficticio hasta que el cliente entregue el real
+    numero: z.string().regex(/^\d{10,15}$/), // con indicativo, sin +
     plantilla: z.string().min(1), // admite {destino}, {mes} y {viajeros}
     errorFaltan: z.string().min(1), // admite {faltan}
     faltaDestino: z.string().min(1),
