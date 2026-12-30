@@ -100,6 +100,16 @@
   color: var(--noche);
   border-color: var(--verde);
 }
+/* Con cinco secciones, en pantallas medianas el menú baja a su propio renglón. */
+@media (min-width: 700px) and (max-width: 1239px) {
+  .adm-cabecera nav {
+    order: 3;
+    width: 100%;
+  }
+  .adm-cuenta {
+    margin-left: auto;
+  }
+}
 @media (max-width: 699px) {
   .adm-cabecera nav {
     order: 3;
