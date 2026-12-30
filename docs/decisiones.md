@@ -16,6 +16,7 @@
 | 22/12/2026            | Medición propia                   | Sin cookies y sin guardar la IP; la huella del visitante cambia cada día                                                                                                                                                                               | `src/scripts/medir.ts`, `src/pages/api/evento.ts`  |
 | 30/12/2026 (Lucas)    | Contenido editable desde `/admin` | Borrador, publicación e historial en Postgres. Las páginas públicas se arman en el servidor con caché de segundos y, sin base, usan el contenido del repo. Los campos nuevos del esquema deben llevar valor por defecto para poder leer lo ya guardado | `src/contenido/`, `src/servidor/contenido.ts`      |
 | 30/12/2026 (Lucas)    | Cuatro niveles de acceso          | Lector ve métricas; asesor crea links; editor publica catálogo y páginas; administrador maneja contacto, textos legales y accesos                                                                                                                      | `src/servidor/sesion.ts`                           |
+| 30/12/2026            | Clientes en el panel              | El servidor llama al CRM de Kaizen con una credencial por nivel (el asesor usa la del editor); el navegador nunca la recibe. La consola sigue para aprobar mensajes, viajes y abonos                                                                   | `src/servidor/crm.ts`, `src/panel/Clientes.tsx`    |
 
 ## Pendientes
 

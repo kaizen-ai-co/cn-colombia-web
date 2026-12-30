@@ -68,6 +68,13 @@ do $$ begin
       check (nivel in ('administrador', 'editor', 'asesor', 'lector'));
   end if;
 end $$;
+create table if not exists crm_cambios (
+  id bigint generated always as identity primary key,
+  creado timestamptz not null default now(),
+  correo text not null,
+  cliente text not null,
+  accion text not null
+);
 create table if not exists sales (dia date primary key, sal text not null);
 `;
 

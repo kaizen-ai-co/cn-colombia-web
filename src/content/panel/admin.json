@@ -22,6 +22,7 @@
     "catalogo": "Catálogo",
     "paginas": "Páginas",
     "links": "Links de pauta",
+    "clientes": "Clientes",
     "accesos": "Accesos"
   },
   "filtros": {
@@ -95,7 +96,7 @@
       {
         "id": "administrador",
         "nombre": "Administrador",
-        "detalle": "Hace todo: también cambia el contacto y los textos legales, y maneja las cuentas."
+        "detalle": "Hace todo: también cambia el contacto y los textos legales, ve los teléfonos de los clientes y maneja las cuentas."
       },
       {
         "id": "editor",
@@ -105,12 +106,12 @@
       {
         "id": "asesor",
         "nombre": "Asesor",
-        "detalle": "Crea y archiva links de pauta, y ve las métricas. No cambia la web."
+        "detalle": "Crea y archiva links de pauta, ve las métricas, y cambia el estado y las notas de los clientes. No cambia la web."
       },
       {
         "id": "lector",
         "nombre": "Lector",
-        "detalle": "Ve las métricas y copia links, sin cambiar nada."
+        "detalle": "Ve las métricas, los links y los clientes con sus datos ocultos, sin cambiar nada."
       }
     ]
   },
@@ -390,6 +391,44 @@
     "repetido": "Ya existe un link con esa campaña, lugar y anuncio.",
     "correo": "Escriba un correo válido que no esté en la lista.",
     "propio": "No puede cambiar su propio acceso.",
-    "servidor": "No se pudo completar. Intente de nuevo."
+    "servidor": "No se pudo completar. Intente de nuevo.",
+    "crm-apagado": "Esta sección se activa cuando se conecte el CRM de Kaizen. Las demás secciones ya funcionan.",
+    "crm": "El CRM no respondió bien. Intente de nuevo en un momento.",
+    "crm-duda": "Se cortó la conexión y no sabemos si el cambio quedó. Actualice antes de repetirlo.",
+    "cliente": "Ese cliente ya no está en el CRM.",
+    "cambio": "Otra persona cambió este cliente. Actualice y vuelva a intentarlo.",
+    "ritmo": "Hay muchas consultas seguidas. Espere un minuto."
+  },
+  "clientes": {
+    "estado": "Estado",
+    "todos": "Todos los estados",
+    "actualizar": "Actualizar",
+    "cargando": "Cargando…",
+    "ninguno": "No hay clientes con ese estado.",
+    "telefono": "Teléfono",
+    "ver": "Ver completo",
+    "noContactar": "Esta persona no ha autorizado que le escriban o pidió que no lo hicieran.",
+    "siguiente": "Siguiente paso",
+    "guardar": "Guardar",
+    "notas": "Notas",
+    "nota": "Nueva nota",
+    "agregar": "Agregar",
+    "mas": "Ver más clientes",
+    "estados": {
+      "nuevo": "Nuevo",
+      "contactado": "Contactado",
+      "cotizado": "Cotizado",
+      "ganado": "Ganado",
+      "perdido": "Perdido"
+    },
+    "canales": {
+      "web": "Página web",
+      "instagram": "Instagram",
+      "whatsapp": "WhatsApp"
+    },
+    "consola": {
+      "texto": "Viajes, abonos y mensajes por aprobar",
+      "url": "https://consola.getkaisen.com/"
+    }
   }
 }
