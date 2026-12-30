@@ -5,7 +5,7 @@ Sitio de CN Colombia Viajes y Turismo S.A.S., construido desde `kaizen-web-start
 - Contenido: `src/content/site.config.json` y `src/content/pages/*.json`.
 - Marca: `src/styles/tokens.css` (manual ed. 2) y `src/styles/cn.css`.
 - Movimiento: `src/scripts/movimiento.ts` (respeta movimiento reducido y tiene botón en el pie).
-- Cotización: `src/scripts/cotizar.ts` → WhatsApp (número **ficticio** hasta que el cliente entregue el real).
+- Cotización: `src/scripts/cotizar.ts` → WhatsApp al número de `whatsapp.numero` en `site.config.json`.
 
 Pendiente del cliente: fotos propias, foto del asesor, catálogo con precios, WhatsApp real, horario, textos legales y kit oficial del logo.
 
