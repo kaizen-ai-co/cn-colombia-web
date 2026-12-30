@@ -23,7 +23,7 @@ const conDestino = (href: string, destino: string) => {
     <div class="cabeza-seccion">
       <h2 id={`${id}-titulo`}>{heading}</h2>
       <p class="entrada">{intro}</p>
-      <Estado {...estado} />
+      {estado && <Estado {...estado} />}
     </div>
     <div class="destinos">
       {principal && (
@@ -50,6 +50,12 @@ const conDestino = (href: string, destino: string) => {
               <span>{principal.valor.label}</span>
               <strong>{principal.valor.monto}</strong>
             </div>
+            {principal.detalle && (
+              <a class="plan__volver" href={principal.detalle.href}>
+                {principal.detalle.label}
+                <span class="sr-only">{principal.titulo}</span>
+              </a>
+            )}
             {principal.cta && (
               <a
                 class="boton boton--verde"
@@ -82,6 +88,12 @@ const conDestino = (href: string, destino: string) => {
                 <p class="ficha__valor">
                   {f.valor.label}: <strong>{f.valor.monto}</strong>
                 </p>
+                {f.detalle && (
+                  <a class="ficha__enlace" href={f.detalle.href}>
+                    {f.detalle.label}
+                    <span class="sr-only">{f.titulo}</span>
+                  </a>
+                )}
                 {f.cta && (
                   <a
                     class="ficha__enlace"

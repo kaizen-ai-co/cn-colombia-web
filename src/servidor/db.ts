@@ -4,7 +4,7 @@ import pg from "pg";
 const ESQUEMA = `
 create table if not exists accesos (
   correo text primary key check (correo = lower(correo)),
-  nivel text not null check (nivel in ('administrador', 'editor', 'lector')),
+  nivel text not null check (nivel in ('administrador', 'editor', 'asesor', 'lector')),
   creado timestamptz not null default now()
 );
 create table if not exists sesiones (
@@ -37,6 +37,37 @@ create table if not exists eventos (
 create index if not exists eventos_creado on eventos (creado);
 create index if not exists eventos_visitante on eventos (visitante, creado);
 create unique index if not exists eventos_una_vez on eventos (visita, tipo) where tipo <> 'pagina';
+create table if not exists borrador (
+  id int primary key check (id = 1),
+  datos json not null,
+  version int not null,
+  por text not null,
+  actualizado timestamptz not null default now()
+);
+create table if not exists publicaciones (
+  id bigint generated always as identity primary key,
+  datos json not null,
+  por text not null,
+  creado timestamptz not null default now()
+);
+create table if not exists fotos (
+  id text not null,
+  ancho int not null,
+  tipo text not null,
+  datos bytea not null,
+  por text not null,
+  creado timestamptz not null default now(),
+  primary key (id, ancho)
+);
+do $$ begin
+  -- Las bases creadas antes del nivel «asesor» todavía lo rechazan.
+  if not exists (select 1 from pg_constraint where conrelid = 'accesos'::regclass
+                 and conname = 'accesos_nivel_check' and pg_get_constraintdef(oid) like '%asesor%') then
+    alter table accesos drop constraint if exists accesos_nivel_check;
+    alter table accesos add constraint accesos_nivel_check
+      check (nivel in ('administrador', 'editor', 'asesor', 'lector'));
+  end if;
+end $$;
 create table if not exists sales (dia date primary key, sal text not null);
 `;
 
@@ -52,6 +83,7 @@ const abrir = () => {
       max: 3,
       idleTimeoutMillis: 5000,
       connectionTimeoutMillis: 8000,
+      query_timeout: 15_000,
     });
     // Una conexión inactiva que el proveedor cierra no debe tumbar el servidor.
     pool.on("error", (e) => console.error("Conexión de base cerrada:", e.message));
@@ -78,6 +110,23 @@ export async function consultar<T extends pg.QueryResultRow>(
 ): Promise<T[]> {
   await preparar();
   return (await abrir().query<T>(sql, valores)).rows;
+}
+
+/** Lectura de la web pública: no crea tablas ni espera más de `tope` ms. Sin tabla, no hay filas. */
+export async function leerRapido<T extends pg.QueryResultRow>(sql: string, tope: number) {
+  let reloj: NodeJS.Timeout | undefined;
+  const demora = new Promise<never>((_, mal) => {
+    reloj = setTimeout(() => mal(new Error("La base tardó demasiado")), tope);
+  });
+  const lectura = abrir()
+    .query<T>(sql)
+    .then((r) => r.rows)
+    .catch((e: { code?: string }) => {
+      if (e.code === "42P01") return [] as T[]; // la tabla todavía no existe
+      throw e;
+    });
+  lectura.catch(() => {}); // si falla después del tope, ya se respondió
+  return Promise.race([lectura, demora]).finally(() => clearTimeout(reloj));
 }
 
 /** Varias consultas en una transacción: se guardan todas o ninguna. */

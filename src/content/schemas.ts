@@ -59,6 +59,7 @@ export const siteConfigSchema = z.object({
       heading: z.string().min(1),
       datos: z.array(z.string().min(1)).min(1),
       correo: z.email(),
+      redes: z.array(linkSchema).default([]),
     }),
     legal: z.object({ heading: z.string().min(1), links: z.array(linkSchema).min(1) }),
     avisos: z.array(z.string().min(1)),
@@ -151,6 +152,33 @@ const fichaSchema = z.object({
   dias: z.array(z.object({ dia: z.string().min(1), texto: z.string().min(1) })).default([]),
   valor: z.object({ label: z.string().min(1), monto: z.string().min(1) }), // «Por definir» hasta aprobación
   cta: linkSchema.optional(),
+  detalle: linkSchema.optional(), // página propia del plan
+});
+
+/** Página de un plan del catálogo. Sus datos salen del panel. */
+export const planSchema = z.object({
+  type: z.literal("plan"),
+  ...base,
+  heading: z.string().min(1),
+  lugar: z.string().min(1),
+  intro: z.string().min(1),
+  duracion: z.string().min(1).optional(),
+  imagen: imageSchema.optional(),
+  estado: estadoSchema.optional(),
+  dias: z.array(z.object({ dia: z.string().min(1), texto: z.string().min(1) })),
+  incluye: z.array(z.string().min(1)),
+  noIncluye: z.array(z.string().min(1)),
+  condiciones: z.array(z.string().min(1)),
+  valor: z.object({ label: z.string().min(1), monto: z.string().min(1) }),
+  cta: linkSchema,
+  volver: linkSchema,
+  titulos: z.object({
+    duracion: z.string().min(1),
+    itinerario: z.string().min(1),
+    incluye: z.string().min(1),
+    noIncluye: z.string().min(1),
+    condiciones: z.string().min(1),
+  }),
 });
 
 export const destinosSchema = z.object({
@@ -158,7 +186,7 @@ export const destinosSchema = z.object({
   ...base,
   heading: z.string().min(1),
   intro: z.string().min(1),
-  estado: estadoSchema,
+  estado: estadoSchema.optional(),
   fichas: z.array(fichaSchema).min(1),
 });
 
@@ -272,6 +300,7 @@ export const sectionSchema = z.discriminatedUnion("type", [
   cintaSchema,
   cabeceraSchema,
   textoSchema,
+  planSchema,
 ]);
 
 export const pageSchema = z.object({
@@ -282,6 +311,7 @@ export const pageSchema = z.object({
   sections: z.array(sectionSchema).min(1),
 });
 
+export type Page = z.infer<typeof pageSchema>;
 export type SiteConfig = z.infer<typeof siteConfigSchema>;
 export type Section = z.infer<typeof sectionSchema>;
 export type FeatureStatus = z.infer<typeof featureStatus>;

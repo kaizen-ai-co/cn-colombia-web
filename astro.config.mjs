@@ -2,7 +2,6 @@
 import { readFileSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
-import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
 import tailwindcss from "@tailwindcss/vite";
 
@@ -14,13 +13,10 @@ const site = JSON.parse(
 export default defineConfig({
   site: site.url,
   trailingSlash: "ignore",
-  // Las páginas siguen estáticas. Solo /admin, /api y /r corren en el servidor.
+  // Las páginas se arman en el servidor con lo último publicado en el panel y Vercel las guarda
+  // unos segundos. Sin base de datos usan el contenido del repo.
   adapter: vercel(),
-  // Las demos y el panel llevan noindex: no van al sitemap
-  integrations: [
-    react(),
-    sitemap({ filter: (page) => !/^\/(demo|admin)\b/.test(new URL(page).pathname) }),
-  ],
+  integrations: [react()],
   vite: {
     plugins: [tailwindcss()],
   },

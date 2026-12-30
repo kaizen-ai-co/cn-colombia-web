@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import type { APIRoute } from "astro";
 import { textos } from "@/panel/datos";
+import { contenidoPublicado } from "@/servidor/contenido";
 import { consultar, hayBase } from "@/servidor/db";
 import { json, mismoSitio, usuarioActual } from "@/servidor/sesion";
 
@@ -39,7 +40,11 @@ export const POST: APIRoute = async (ctx) => {
     const visita = String(d.visita ?? "");
     const tipo = String(d.tipo ?? "");
     if (!["pagina", "inicia", "abre"].includes(tipo) || !UUID.test(visita)) return nada();
-    if (!PAGINAS.has(pagina)) return nada();
+    const plan = pagina.startsWith("/destinos/") && pagina.slice(10);
+    if (plan) {
+      const { contenido } = await contenidoPublicado();
+      if (!contenido.planes.some((p) => p.visible && p.id === plan)) return nada();
+    } else if (!PAGINAS.has(pagina)) return nada();
     // En la web publicada no se cuenta al equipo; en la vista previa sí, para poder probar.
     if (process.env.VERCEL_ENV === "production" && (await usuarioActual(ctx.cookies))) {
       return nada();

@@ -1,6 +1,6 @@
 ---
 import "@/styles/global.css";
-import { site } from "@/content/site";
+import textos from "@/content/catalogo.json";
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
 
@@ -11,6 +11,7 @@ interface Props {
   noindex?: boolean;
 }
 
+const { sitio: site, borrador } = Astro.locals;
 const { title, description, ogImage = site.ogImage, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 const ogImageUrl = new URL(ogImage.src, Astro.site ?? site.url).href;
@@ -25,10 +26,10 @@ const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {(noindex || !site.indexar) && <meta name="robots" content="noindex, nofollow" />}
+    {(noindex || borrador || !site.indexar) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <link
       rel="preload"
       href="/fonts/montserrat-latin-wght-normal.woff2"
@@ -53,6 +54,11 @@ const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
     <a class="salto" href="#contenido">
       {site.skipLinkLabel}
     </a>
+    {borrador && (
+      <p class="aviso-borrador">
+        {textos.borrador} <a href="/admin">{textos.volverPanel}</a>
+      </p>
+    )}
     <Header />
     <main id="contenido" tabindex="-1">
       <slot />

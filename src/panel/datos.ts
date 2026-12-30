@@ -1,3 +1,4 @@
+import type { Contenido } from "@/contenido/esquema";
 import textos from "@/content/panel/admin.json";
 
 /** Tipos y cálculos que comparten el servidor y el panel. */
@@ -101,7 +102,27 @@ export async function pedir<T>(ruta: string, metodo = "GET", datos?: unknown): P
     body: datos ? JSON.stringify(datos) : undefined,
   }).catch(() => null);
   const c = await r?.json().catch(() => null);
-  if (!r?.ok || !c) throw new Error(errores[c?.error] ?? errores.servidor);
+  if (!r?.ok || !c) {
+    throw Object.assign(new Error(errores[c?.error] ?? errores.servidor), {
+      codigo: String(c?.error ?? "servidor"),
+      detalle: String(c?.detalle ?? ""),
+    });
+  }
   return c as T;
 }
+export const fechaHora = (iso: string) =>
+  new Date(iso).toLocaleString("es-CO", { dateStyle: "medium", timeStyle: "short" });
+/** Llena los {huecos} de un texto. */
+export const llenar = (texto: string, datos: Record<string, string | number>) =>
+  texto.replace(/\{(\w+)\}/g, (_, k: string) => String(datos[k] ?? ""));
 export { textos };
+
+/** Borrador de la web, como lo entrega /api/admin/contenido. */
+export type EstadoContenido = {
+  borrador: Contenido;
+  version: number;
+  cambiado: string | null;
+  por: string | null;
+  pendiente: boolean;
+  publicaciones: { id: number; por: string; creado: string }[];
+};

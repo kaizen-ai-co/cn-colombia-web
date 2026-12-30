@@ -7,7 +7,7 @@ export const prerender = false;
 
 export const GET = protegida("lector", listarLinks);
 
-export const POST = protegida("editor", async (ctx, u) => {
+export const POST = protegida("asesor", async (ctx, u) => {
   const d = await cuerpo(ctx);
   await transaccion(async (c) => {
     // Un link a la vez: así dos personas no reciben la misma referencia.
@@ -33,7 +33,7 @@ export const POST = protegida("editor", async (ctx, u) => {
   return listarLinks();
 });
 
-export const PATCH = protegida("editor", async (ctx) => {
+export const PATCH = protegida("asesor", async (ctx) => {
   const d = await cuerpo(ctx);
   if (typeof d.archivado !== "boolean") throw new Rechazo("datos");
   await consultar("update links set archivado = $2 where codigo = $1", [

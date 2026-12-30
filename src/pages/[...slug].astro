@@ -1,24 +1,61 @@
 ---
-import { getCollection } from "astro:content";
+/** Todas las páginas públicas: el molde sale del repo y los datos, de lo último publicado en el panel. */
 import BaseLayout from "@/components/layout/BaseLayout.astro";
 import SectionRenderer from "@/components/sections/SectionRenderer.astro";
+import { aplicarPagina, aplicarSitio, paginaPlan } from "@/contenido/aplicar";
+import { contenidoBase, paginas } from "@/contenido/base";
+import { site } from "@/content/site";
+import { contenidoBorrador, contenidoPublicado } from "@/servidor/contenido";
+import { hayBase } from "@/servidor/db";
+import { NIVELES, usuarioActual } from "@/servidor/sesion";
 
-export async function getStaticPaths() {
-  const pages = await getCollection("pages", ({ id }) => id !== "404");
-  return pages.map((page) => ({
-    params: { slug: page.id === "index" ? undefined : page.id },
-    props: { page: page.data },
-  }));
-}
+export const prerender = false;
 
-const { page } = Astro.props;
+const slug = Astro.params.slug?.replace(/\/$/, "") || "index";
+const pideBorrador = Astro.url.searchParams.has("borrador");
+
+/** El borrador solo lo ve quien puede editar; a los demás se les muestra lo publicado. */
+const verBorrador = async () => {
+  if (!pideBorrador || !hayBase()) return null;
+  const u = await usuarioActual(Astro.cookies);
+  return u && NIVELES.indexOf(u.nivel) >= NIVELES.indexOf("editor") ? contenidoBorrador() : null;
+};
+const borrador = await verBorrador().catch((e) => {
+  console.error(e);
+  return null;
+});
+const { contenido, firme } = borrador
+  ? { contenido: borrador, firme: false }
+  : await contenidoPublicado();
+
+Astro.locals.borrador = Boolean(borrador);
+Astro.locals.sitio = aplicarSitio(site, contenido);
+
+const idPlan = /^destinos\/([a-z0-9-]+)$/.exec(slug)?.[1];
+const cola = borrador ? "?borrador=1" : "";
+const plan = contenido.planes.find((p) => p.id === idPlan && (p.visible || borrador));
+const conocida = Object.hasOwn(paginas, slug) && slug !== "404";
+const pagina = plan
+  ? paginaPlan(plan, paginas.destinos, cola)
+  : conocida
+    ? aplicarPagina(slug, paginas[slug], contenido, cola)
+    : aplicarPagina("404", paginas["404"], contenidoBase);
+if (!plan && !conocida) Astro.response.status = 404;
+
+Astro.response.headers.set(
+  "Cache-Control",
+  pideBorrador || !firme ? "private, no-store" : "public, max-age=0, must-revalidate",
+);
+// Vercel guarda la página unos segundos: publicar se nota en menos de un minuto.
+if (firme && !pideBorrador)
+  Astro.response.headers.set("Vercel-CDN-Cache-Control", "s-maxage=20, stale-while-revalidate=30");
 ---
 
 <BaseLayout
-  title={page.title}
-  description={page.description}
-  ogImage={page.ogImage}
-  noindex={page.noindex}
+  title={pagina.title}
+  description={pagina.description}
+  ogImage={pagina.ogImage}
+  noindex={pagina.noindex}
 >
-  <SectionRenderer sections={page.sections} />
+  <SectionRenderer sections={pagina.sections} />
 </BaseLayout>

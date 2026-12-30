@@ -2,6 +2,7 @@
 /** Panel de CN. Se arma en el servidor en cada visita: sin sesión válida no sale ningún dato. */
 import "@/styles/global.css";
 import "@/styles/admin.css";
+import { fotosBase } from "@/contenido/base";
 import { site } from "@/content/site";
 import PanelAdmin from "@/panel/PanelAdmin";
 import { textos } from "@/panel/datos";
@@ -58,7 +59,13 @@ const titulo = faltan.length
       {textos.aviso}
     </p>
     {datos ? (
-      <PanelAdmin client:load logo={site.logo.src} base={Astro.url.origin} {...datos} />
+      <PanelAdmin
+        client:load
+        logo={site.logo.src}
+        base={Astro.url.origin}
+        fotosBase={fotosBase}
+        {...datos}
+      />
     ) : (
       <main class="adm-entrada">
         <div class="adm-caja">

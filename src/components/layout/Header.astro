@@ -1,5 +1,5 @@
 ---
-import { site } from "@/content/site";
+const site = Astro.locals.sitio;
 
 const actual = Astro.url.pathname.replace(/\/$/, "") || "/";
 const esActual = (href: string) => (href === actual ? "page" : undefined);

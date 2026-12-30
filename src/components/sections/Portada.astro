@@ -1,7 +1,6 @@
 ---
 import type { z } from "astro/zod";
 import type { portadaSchema } from "@/content/schemas";
-import { site } from "@/content/site";
 import Estado from "@/components/ui/Estado.astro";
 import Imagen from "@/components/ui/Imagen.astro";
 import Icono from "@/components/ui/Icono.astro";
@@ -9,7 +8,7 @@ import Icono from "@/components/ui/Icono.astro";
 type Props = z.infer<typeof portadaSchema> & { headingLevel?: 1 | 2 };
 const { id, heading, intro, imagen, pie, cotizar, headingLevel = 1 } = Astro.props;
 const Titulo = headingLevel === 1 ? "h1" : "h2";
-const wa = site.whatsapp;
+const wa = Astro.locals.sitio.whatsapp;
 ---
 
 <section class="portada portada--plena" id={id} aria-labelledby={`${id}-titulo`}>
@@ -84,5 +83,6 @@ const wa = site.whatsapp;
   <p class="portada__pie">
     <Icono nombre="map-pin" />
     {pie}
+    {imagen.aviso && ` ${imagen.aviso}.`}
   </p>
 </section>

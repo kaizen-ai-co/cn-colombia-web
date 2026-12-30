@@ -1,0 +1,29 @@
+{
+  "sinPrecio": "Próximamente",
+  "desde": "Desde",
+  "valor": "Valor por persona",
+  "valorEjemplo": "Valor de ejemplo por persona",
+  "verPlan": "Ver el plan",
+  "cotizar": "Cotice este plan",
+  "ejemplo": "Itinerario de ejemplo, por confirmar",
+  "duracion": "Duración",
+  "itinerario": "Itinerario",
+  "incluye": "Incluye",
+  "noIncluye": "No incluye",
+  "condiciones": "Condiciones",
+  "volver": "Ver todos los destinos",
+  "avisoIa": "Imagen de IA",
+  "fotoEjemplo": "Foto de referencia",
+  "whatsapp": "WhatsApp",
+  "redesPendientes": "Redes: próximamente",
+  "horarioPendiente": "Próximamente",
+  "horario": "Horario de atención",
+  "redes": {
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "tiktok": "TikTok",
+    "youtube": "YouTube"
+  },
+  "borrador": "Está viendo el borrador. La web publicada no ha cambiado.",
+  "volverPanel": "Volver al panel"
+}

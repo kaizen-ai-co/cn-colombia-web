@@ -29,7 +29,10 @@ const { id, heading, intro, items } = Astro.props;
               <track kind="captions" src={item.subtitulos} srclang="es" default />
             </video>
           ) : item.tipo === "foto" && item.imagen ? (
-            <Imagen {...item.imagen} />
+            <>
+              <Imagen {...item.imagen} />
+              {item.imagen.aviso && <p class="ficha__aviso">{item.imagen.aviso}</p>}
+            </>
           ) : (
             <p class="cliente__espacio">
               <Icono nombre={item.tipo === "video" ? "play-circle" : "image"} />

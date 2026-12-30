@@ -2,7 +2,7 @@
 
 Sitio de CN Colombia Viajes y Turismo S.A.S., construido desde `kaizen-web-starter` (Astro 7 + Tailwind 4 + contenido JSON validado con Zod) sobre la variante A «Bitácora» de la dirección de arte (`../direccion-arte/`).
 
-- Contenido: `src/content/site.config.json` y `src/content/pages/*.json`.
+- Contenido de fábrica: `src/content/site.config.json` y `src/content/pages/*.json`. Lo que se publica en el panel (planes, precios, fotos, servicios, contacto y textos legales) lo reemplaza: `src/contenido/`.
 - Marca: `src/styles/tokens.css` (manual ed. 2) y `src/styles/cn.css`.
 - Movimiento: `src/scripts/movimiento.ts` (respeta movimiento reducido y tiene botón en el pie).
 - Cotización: `src/scripts/cotizar.ts` → WhatsApp al número de `whatsapp.numero` en `site.config.json`.

@@ -4,7 +4,7 @@ Plantilla de Kaizen para webs de clientes y demos comerciales. Responde en espa�
 
 ## Stack (versiones fijadas en package.json; no actualices sin aprobación)
 
-- Astro 7 (estático) + islas React 19 solo donde hay interacción
+- Astro 7 (páginas públicas desde el servidor con caché, por el panel) + islas React 19 solo donde hay interacción
 - Tailwind CSS 4 conectado a `src/styles/tokens.css` vía `@theme` en `src/styles/global.css`
 - Contenido en JSON validado con Zod (`astro/zod`) en `src/content/schemas.ts`
 - TypeScript 6 (TS 7 aún no es compatible con `astro check` ni `typescript-eslint`)

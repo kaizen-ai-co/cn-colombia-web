@@ -2,7 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import type { APIContext, AstroCookies } from "astro";
 import { consultar } from "./db";
 
-export const NIVELES = ["lector", "editor", "administrador"] as const;
+export const NIVELES = ["lector", "asesor", "editor", "administrador"] as const;
 export type Nivel = (typeof NIVELES)[number];
 export type Usuario = { correo: string; nivel: Nivel };
 
@@ -76,6 +76,7 @@ export class Rechazo extends Error {
   constructor(
     public codigo: string,
     public status = 400,
+    public detalle?: string,
   ) {
     super(codigo);
   }
@@ -94,7 +95,7 @@ export const protegida =
       if (NIVELES.indexOf(u.nivel) < NIVELES.indexOf(minimo)) throw new Rechazo("permiso", 403);
       return json(await tarea(ctx, u));
     } catch (e) {
-      if (e instanceof Rechazo) return json({ error: e.codigo }, e.status);
+      if (e instanceof Rechazo) return json({ error: e.codigo, detalle: e.detalle }, e.status);
       console.error(e);
       return json({ error: "servidor" }, 500);
     }

@@ -1,11 +1,11 @@
 {
   "titulo": "Panel de CN Colombia",
   "estado": "En pruebas",
-  "aviso": "Versión de prueba. Las cifras salen solo de las visitas a esta vista previa.",
+  "aviso": "Versión de prueba. Las cifras y los cambios son solo de esta vista previa.",
   "logoAlt": "CN Colombia Viajes y Turismo",
   "entrada": {
-    "titulo": "Panel de pautas y métricas",
-    "texto": "Solo entran los correos autorizados.",
+    "titulo": "Panel de la agencia",
+    "texto": "Métricas, links de pauta y contenido de la web. Solo entran los correos autorizados.",
     "google": "Continuar con Google",
     "sinAccesoTitulo": "Sin acceso",
     "sinAcceso": "Su correo no está en la lista. Pida acceso a quien administra el panel o continúe con otra cuenta.",
@@ -19,6 +19,8 @@
   "salir": "Salir",
   "secciones": {
     "metricas": "Métricas",
+    "catalogo": "Catálogo",
+    "paginas": "Páginas",
     "links": "Links de pauta",
     "accesos": "Accesos"
   },
@@ -93,12 +95,17 @@
       {
         "id": "administrador",
         "nombre": "Administrador",
-        "detalle": "Hace todo y maneja las cuentas."
+        "detalle": "Hace todo: también cambia el contacto y los textos legales, y maneja las cuentas."
       },
       {
         "id": "editor",
         "nombre": "Editor",
-        "detalle": "Crea y archiva links, y ve las métricas."
+        "detalle": "Lo del asesor, y además cambia el catálogo, los precios, las fotos y los textos de la web, y los publica."
+      },
+      {
+        "id": "asesor",
+        "nombre": "Asesor",
+        "detalle": "Crea y archiva links de pauta, y ve las métricas. No cambia la web."
       },
       {
         "id": "lector",
@@ -176,12 +183,209 @@
       "sigla": "QR"
     }
   ],
+  "editor": {
+    "cargando": "Cargando el contenido…",
+    "reintentar": "Intentar de nuevo",
+    "barra": {
+      "titulo": "Guardar y publicar",
+      "sinGuardar": "Cambios sin guardar",
+      "pendiente": "Borrador guardado, falta publicar",
+      "publicado": "Todo está publicado",
+      "ultimo": "Último cambio: {fecha}",
+      "por": ", {por}",
+      "guardar": "Guardar",
+      "guardando": "Guardando…",
+      "ver": "Ver borrador",
+      "verAyuda": "Ver borrador, abre otra pestaña con lo último guardado",
+      "publicar": "Publicar",
+      "publicando": "Publicando…",
+      "guardado": "Borrador guardado. La web cambia cuando publique.",
+      "listo": "Publicado. La web muestra los cambios en cerca de un minuto.",
+      "confirmar": "¿Publicar los cambios? Los verán todos los visitantes de la web.",
+      "recargar": "Cargar lo último guardado",
+      "confirmarRecargar": "Se perderán los cambios que no ha guardado. ¿Continuar?"
+    },
+    "foto": {
+      "titulo": "Foto",
+      "sinFoto": "Sin foto",
+      "subir": "Subir foto",
+      "subiendo": "Subiendo…",
+      "escoger": "Escoger una foto de la web",
+      "quitar": "Quitar foto",
+      "alt": "Qué se ve en la foto",
+      "altAyuda": "Obligatorio. Lo leen los buscadores y las personas ciegas.",
+      "tipo": "Tipo de foto",
+      "tipos": {
+        "propia": "Propia de la agencia",
+        "ejemplo": "De ejemplo",
+        "ia": "Creada con IA"
+      },
+      "tipoAyuda": "La web le pone un aviso a las fotos creadas con IA.",
+      "error": "No se pudo usar esa foto. Pruebe con un archivo JPG, PNG o WebP.",
+      "permiso": "Suba solo fotos de la agencia o con permiso de uso."
+    },
+    "catalogo": {
+      "titulo": "Planes",
+      "ayuda": "El orden de esta lista es el de la web.",
+      "agregar": "Agregar plan",
+      "nuevo": "Plan sin nombre",
+      "copia": "copia",
+      "tope": "El catálogo ya tiene el máximo de {max} planes.",
+      "editar": "Editar",
+      "subir": "Subir",
+      "bajar": "Bajar",
+      "duplicar": "Duplicar",
+      "eliminar": "Eliminar",
+      "confirmar": "¿Eliminar «{plan}» del catálogo?",
+      "oculto": "Oculto",
+      "enPortada": "En la portada",
+      "deEjemplo": "De ejemplo",
+      "volver": "Volver al catálogo",
+      "visible": "Mostrar en la web",
+      "destacado": "Mostrar también en la portada",
+      "ejemplo": "Es un ejemplo, falta confirmar los datos",
+      "nombre": "Nombre del plan",
+      "lugar": "Región o país",
+      "texto": "Descripción corta",
+      "duracion": "Duración (opcional)",
+      "duracionEjemplo": "4 días y 3 noches",
+      "monto": "Precio por persona",
+      "montoAyuda": "Sin decimales. Si lo deja vacío, la web dice «Próximamente».",
+      "moneda": "Moneda",
+      "monedas": {
+        "COP": "Pesos colombianos",
+        "USD": "Dólares"
+      },
+      "desde": "Es un precio «desde»",
+      "sinPrecio": "Próximamente",
+      "desdeCorto": "Desde",
+      "itinerario": "Itinerario (opcional)",
+      "dia": "Día o momento",
+      "diaNuevo": "Día {n}",
+      "diaTexto": "Qué se hace",
+      "agregarDia": "Agregar día",
+      "quitarDia": "Quitar",
+      "incluye": "Qué incluye",
+      "noIncluye": "Qué no incluye",
+      "porRenglon": "Uno por renglón, máximo {max}.",
+      "condiciones": "Condiciones (opcional)"
+    },
+    "paginas": {
+      "menu": "Partes de la web",
+      "partes": {
+        "portada": "Portada",
+        "servicios": "Servicios",
+        "fotos": "Fotos de clientes",
+        "contacto": "Contacto",
+        "legales": "Textos legales",
+        "publicaciones": "Publicaciones"
+      },
+      "portada": {
+        "titulo": "Título principal",
+        "texto": "Texto debajo del título",
+        "pie": "Lugar que muestra la foto",
+        "cinta": "Cinta de destinos",
+        "cintaAyuda": "Un destino por renglón, entre 3 y {max}."
+      },
+      "servicios": {
+        "visible": "Mostrar en la web",
+        "nombre": "Nombre del servicio",
+        "texto": "Descripción corta"
+      },
+      "fotos": {
+        "ayuda": "Use solo fotos con autorización de las personas que aparecen. Si no hay ninguna, la web deja los espacios reservados.",
+        "agregar": "Agregar una foto",
+        "foto": "Foto {n}",
+        "tope": "Ya están las {max} fotos que caben."
+      },
+      "contacto": {
+        "whatsapp": "WhatsApp que recibe las cotizaciones",
+        "whatsappAyuda": "Celular de 10 dígitos. Si es de otro país, escríbalo con el indicativo.",
+        "correo": "Correo de contacto",
+        "horario": "Horario de atención",
+        "horarioAyuda": "Si lo deja vacío, la web dice «Próximamente».",
+        "redes": "Redes sociales",
+        "redesAyuda": "Pegue el enlace del perfil. Las que deje vacías no salen.",
+        "red": {
+          "instagram": "Instagram",
+          "facebook": "Facebook",
+          "tiktok": "TikTok",
+          "youtube": "YouTube"
+        }
+      },
+      "legales": {
+        "ayuda": "Pegue el texto revisado por su asesor legal. Deje un renglón en blanco entre párrafos. Mientras esté vacío, la página avisa que el texto está pendiente.",
+        "nombres": {
+          "politica-de-datos": "Política de tratamiento de datos",
+          "terminos-y-condiciones": "Términos y condiciones de viaje",
+          "pagos-y-cancelacion": "Condiciones de pago y cancelación",
+          "pqrs": "Peticiones, quejas y reclamos"
+        }
+      },
+      "publicaciones": {
+        "ayuda": "Al restaurar, esa versión queda como borrador. La web no cambia hasta que publique.",
+        "ninguna": "Todavía no se ha publicado nada desde el panel.",
+        "actual": "En la web",
+        "restaurar": "Restaurar",
+        "confirmar": "¿Traer la versión del {fecha} como borrador? Reemplaza el borrador actual.",
+        "listo": "Versión restaurada como borrador. Revísela y publique."
+      }
+    },
+    "revisar": {
+      "mensaje": "Revise este dato: {campo}.",
+      "vacio": {
+        "planes": "Deje al menos un plan visible en el catálogo.",
+        "servicios": "Deje al menos un servicio visible."
+      },
+      "campos": {
+        "planes": "Catálogo",
+        "portada": "Portada",
+        "cinta": "Cinta de destinos",
+        "servicios": "Servicios",
+        "clientes": "Fotos de clientes",
+        "contacto": "Contacto",
+        "legales": "Textos legales",
+        "titulo": "nombre o título",
+        "texto": "descripción",
+        "lugar": "región o país",
+        "duracion": "duración",
+        "precio": "precio",
+        "monto": "valor",
+        "moneda": "moneda",
+        "foto": "foto",
+        "alt": "qué se ve en la foto",
+        "pie": "lugar que muestra la foto",
+        "dias": "itinerario",
+        "dia": "nombre del día",
+        "incluye": "qué incluye",
+        "noIncluye": "qué no incluye",
+        "condiciones": "condiciones",
+        "whatsapp": "WhatsApp",
+        "correo": "correo",
+        "horario": "horario",
+        "redes": "redes sociales",
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "politica-de-datos": "política de tratamiento de datos",
+        "terminos-y-condiciones": "términos y condiciones",
+        "pagos-y-cancelacion": "pago y cancelación",
+        "pqrs": "peticiones, quejas y reclamos"
+      }
+    }
+  },
   "cuenta": "Cuenta",
   "errores": {
     "sesion": "Su sesión terminó. Entre de nuevo.",
     "permiso": "Su nivel de acceso no permite este cambio.",
     "origen": "No se pudo hacer el cambio desde esta página.",
     "datos": "Revise los datos e intente de nuevo.",
+    "version": "Otra persona guardó cambios antes que usted. Cargue lo último guardado y repita los suyos.",
+    "publicar-admin": "Hay cambios de contacto o de textos legales sin publicar. Los publica un administrador.",
+    "borrador": "El borrador guardado no se puede leer con esta versión del panel. No se cambió nada: avise a Kaizen.",
+    "foto": "Una foto no se pudo usar. Quítela y súbala de nuevo.",
+    "lleno": "No queda espacio para más fotos. Avise a Kaizen.",
     "falta": "Escriba la campaña y el anuncio.",
     "repetido": "Ya existe un link con esa campaña, lugar y anuncio.",
     "correo": "Escriba un correo válido que no esté en la lista.",

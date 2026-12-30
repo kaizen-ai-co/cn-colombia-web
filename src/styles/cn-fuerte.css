@@ -585,4 +585,88 @@ html[data-motion="full"] .servicio:hover img {
     justify-self: end;
     color: var(--pizarra);
   }
+  /* En las páginas internas el pie va sobre la foto. */
+  .encabezado-pagina--foto .portada__pie {
+    margin: 0 var(--paso) 1rem;
+    color: var(--blanco);
+  }
+}
+
+/* ---------- Página de un plan del catálogo ---------- */
+.plan .contenedor {
+  display: grid;
+  gap: clamp(1.75rem, 1rem + 2vw, 3rem);
+}
+.plan__volver {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font: 600 0.92rem var(--titular);
+  color: var(--oceano-texto);
+  text-underline-offset: 0.35em;
+}
+.plan__cabeza {
+  display: grid;
+  gap: 1.75rem;
+}
+.plan__foto {
+  position: relative;
+  border-radius: var(--radio-m);
+  overflow: hidden;
+}
+.plan__foto img {
+  width: 100%;
+  height: 100%;
+  max-height: 32rem;
+  object-fit: cover;
+}
+.plan__foto .ficha__aviso {
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radio-s);
+  background: var(--noche);
+}
+.plan__datos {
+  display: grid;
+  gap: 1rem;
+  align-content: center;
+  justify-items: start;
+}
+.plan__datos .valor {
+  width: 100%;
+  padding-top: 1rem;
+  border-top: 1px solid var(--arena-2);
+}
+.plan__datos .valor strong {
+  font-size: 1.35rem;
+}
+.plan h2 {
+  font-size: 1.25rem;
+}
+.plan__listas {
+  display: grid;
+  gap: 1.75rem;
+}
+.plan__listas ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+.plan__listas li::marker {
+  color: var(--oceano-texto);
+}
+@media (min-width: 800px) {
+  .plan__cabeza:not(.plan__cabeza--sola),
+  .plan__listas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.aviso-borrador {
+  max-width: none;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font: 600 0.9rem/1.5 var(--titular);
+  background: var(--arena-2);
+  color: var(--noche);
 }

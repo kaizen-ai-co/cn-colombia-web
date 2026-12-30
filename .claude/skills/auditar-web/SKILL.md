@@ -32,7 +32,7 @@ Solo lectura: no corrijas nada hasta que el usuario elija qué arreglar.
 
 - `<title>` ≤ 60 y `description` ≤ 160 únicos por página; `canonical`; `lang`.
 - Open Graph: `og:title`, `og:description`, `og:image` (existe el archivo y mide 1200×630), `og:url`.
-- `sitemap-index.xml` incluye las páginas públicas; `robots.txt` apunta al sitemap.
+- `sitemap.xml` incluye las páginas públicas; `robots.txt` apunta al sitemap.
 - Demos y 404 con `noindex`. `site.config.json` no debe seguir con `https://example.com` en producción.
 
 **Enlaces**

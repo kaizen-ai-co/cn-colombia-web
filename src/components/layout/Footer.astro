@@ -1,7 +1,5 @@
 ---
-import { site } from "@/content/site";
-
-const { footer, movimiento } = site;
+const { footer, movimiento } = Astro.locals.sitio;
 ---
 
 <footer class="pie oscuro">
@@ -18,6 +16,13 @@ const { footer, movimiento } = site;
       <ul>
         {footer.empresa.datos.map((dato) => (
           <li>{dato}</li>
+        ))}
+        {footer.empresa.redes.map((red) => (
+          <li>
+            <a href={red.href} rel="noopener">
+              {red.label}
+            </a>
+          </li>
         ))}
         <li>
           <a href={`mailto:${footer.empresa.correo}`}>{footer.empresa.correo}</a>

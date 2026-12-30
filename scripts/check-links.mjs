@@ -1,67 +1,71 @@
-// Revisa enlaces internos y anclas en dist/client/ (correr después de `npm run build`).
+// Revisa enlaces internos y anclas de las páginas públicas (correr después de `npm run build`).
 // Externos no se consultan para no depender de la red; se listan para revisión manual.
-import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
-import { join, relative, posix } from "node:path";
+import { existsSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { levantar, paginas } from "./servidor-local.mjs";
 
-const DIST = "dist/client";
-if (!existsSync(DIST)) {
-  console.error("No existe dist/. Corre primero: npm run build");
-  process.exit(1);
-}
+const PUERTO = 4323;
+const BASE = `http://localhost:${PUERTO}`;
+const servidor = await levantar(PUERTO);
 
-const htmlFiles = [];
-(function walk(dir) {
-  for (const name of readdirSync(dir)) {
-    const p = join(dir, name);
-    if (statSync(p).isDirectory()) walk(p);
-    else if (name.endsWith(".html")) htmlFiles.push(p);
+const leidas = new Map(); // ruta → { html, ids } o null si no existe
+const leer = async (ruta) => {
+  if (!leidas.has(ruta)) {
+    const r = await fetch(BASE + ruta);
+    const html = r.ok ? await r.text() : "";
+    leidas.set(
+      ruta,
+      r.ok && {
+        html,
+        ids: new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])),
+      },
+    );
   }
-})(DIST);
-
-const idsByFile = new Map();
-const routeOf = (file) => {
-  const r = "/" + relative(DIST, file).split("\\").join("/");
-  return r.replace(/index\.html$/, "").replace(/\.html$/, "");
+  return leidas.get(ruta);
 };
-for (const f of htmlFiles) {
-  const html = readFileSync(f, "utf8");
-  idsByFile.set(routeOf(f), new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
-}
-
-const resolveTarget = (path) => {
-  const clean = path.replace(/\/$/, "") || "/";
-  const candidates = [clean, clean + "/", clean === "/" ? "/" : clean + "/"];
-  for (const c of candidates) if (idsByFile.has(c)) return c;
-  const asset = join(DIST, decodeURIComponent(clean));
-  return existsSync(asset) && statSync(asset).isFile() ? "asset" : null;
+const esArchivo = (ruta) => {
+  const f = join(".vercel/output/static", decodeURIComponent(ruta));
+  return existsSync(f) && statSync(f).isFile();
 };
 
-const broken = [];
-const external = new Set();
-for (const f of htmlFiles) {
-  const from = routeOf(f);
-  const html = readFileSync(f, "utf8");
-  for (const [, href] of html.matchAll(/<a\s[^>]*href="([^"]+)"/g)) {
+const rotos = [];
+const externos = new Set();
+const porVer = [...paginas];
+const vistas = new Set(porVer);
+for (const desde of porVer) {
+  const pagina = await leer(desde);
+  if (!pagina) {
+    rotos.push(`${desde} (no abre)`);
+    continue;
+  }
+  for (const [, crudo] of pagina.html.matchAll(/<a\s[^>]*href="([^"]+)"/g)) {
+    const href = crudo.replaceAll("&amp;", "&").replaceAll("&#38;", "&");
     if (/^(mailto:|tel:|https?:)/.test(href)) {
-      if (href.startsWith("http")) external.add(href);
+      if (href.startsWith("http")) externos.add(href);
       continue;
     }
-    const [ruta, hash] = href.split("#");
-    const pathPart = ruta.split("?")[0]; // ?destino=… no cambia la página
-    const path = pathPart === "" ? from : posix.resolve(posix.dirname(from + "x"), pathPart);
-    const target = resolveTarget(path);
-    if (!target) broken.push(`${from} → ${href} (no existe la página)`);
-    else if (hash && target !== "asset" && !idsByFile.get(target)?.has(hash))
-      broken.push(`${from} → ${href} (no existe el ancla #${hash})`);
+    const url = new URL(href, BASE + desde);
+    if (esArchivo(url.pathname)) continue;
+    const destino = await leer(url.pathname);
+    const ancla = url.hash.slice(1);
+    if (!destino) rotos.push(`${desde} → ${href} (no existe la página)`);
+    else if (ancla && !destino.ids.has(ancla))
+      rotos.push(`${desde} → ${href} (no existe el ancla #${ancla})`);
+    else if (!vistas.has(url.pathname) && !url.pathname.startsWith("/admin")) {
+      vistas.add(url.pathname); // las páginas de planes se descubren por sus enlaces
+      porVer.push(url.pathname);
+    }
   }
 }
+servidor.close();
 
-if (external.size)
+if (externos.size)
   console.log(
-    `Enlaces externos para revisar a mano (${external.size}):\n  ${[...external].join("\n  ")}`,
+    `Enlaces externos para revisar a mano (${externos.size}):\n  ${[...externos].join("\n  ")}`,
   );
-if (broken.length) {
-  console.error(`\n✖ ${broken.length} enlace(s) roto(s):\n  ${broken.join("\n  ")}`);
+if (rotos.length) {
+  console.error(`\n✖ ${rotos.length} enlace(s) roto(s):\n  ${rotos.join("\n  ")}`);
   process.exit(1);
 }
-console.log(`✔ Enlaces internos OK en ${htmlFiles.length} página(s).`);
+console.log(`✔ Enlaces internos OK en ${porVer.length} página(s).`);
+process.exit(0);

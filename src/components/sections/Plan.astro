@@ -1,0 +1,90 @@
+---
+import type { z } from "astro/zod";
+import type { planSchema } from "@/content/schemas";
+import Estado from "@/components/ui/Estado.astro";
+import Icono from "@/components/ui/Icono.astro";
+import Imagen from "@/components/ui/Imagen.astro";
+
+type Props = z.infer<typeof planSchema> & { headingLevel?: 1 | 2 };
+const p = Astro.props;
+const Titulo = (p.headingLevel ?? 1) === 1 ? "h1" : "h2";
+const listas = [
+  { id: "incluye", titulo: p.titulos.incluye, items: p.incluye },
+  { id: "no-incluye", titulo: p.titulos.noIncluye, items: p.noIncluye },
+].filter((l) => l.items.length);
+---
+
+<section class="seccion blanco plan" id={p.id} aria-labelledby={`${p.id}-titulo`}>
+  <div class="contenedor">
+    <a class="plan__volver" href={p.volver.href}>
+      {p.volver.label}
+    </a>
+    <div class:list={["plan__cabeza", { "plan__cabeza--sola": !p.imagen }]}>
+      {p.imagen && (
+        <div class="plan__foto">
+          <Imagen {...p.imagen} prioridad />
+          {p.imagen.aviso && <p class="ficha__aviso">{p.imagen.aviso}</p>}
+        </div>
+      )}
+      <div class="plan__datos">
+        <p class="ficha__lugar">
+          <Icono nombre="map-pin" />
+          {p.lugar}
+        </p>
+        <Titulo id={`${p.id}-titulo`}>{p.heading}</Titulo>
+        <p class="entrada">{p.intro}</p>
+        {p.estado && <Estado {...p.estado} />}
+        {p.duracion && (
+          <p>
+            <strong>{p.titulos.duracion}:</strong> {p.duracion}
+          </p>
+        )}
+        <div class="valor">
+          <span>{p.valor.label}</span>
+          <strong>{p.valor.monto}</strong>
+        </div>
+        <a
+          class="boton boton--verde"
+          href={p.cta.href.replace("#", `?destino=${encodeURIComponent(p.heading)}#`)}
+        >
+          {p.cta.label}
+        </a>
+      </div>
+    </div>
+    {p.dias.length > 0 && (
+      <div>
+        <h2>{p.titulos.itinerario}</h2>
+        <ol class="dias">
+          {p.dias.map((d) => (
+            <li>
+              <b>{d.dia}</b>
+              <span>{d.texto}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    )}
+    {listas.length > 0 && (
+      <div class="plan__listas">
+        {listas.map((l) => (
+          <div>
+            <h2 id={l.id}>{l.titulo}</h2>
+            <ul>
+              {l.items.map((i) => (
+                <li>{i}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    )}
+    {p.condiciones.length > 0 && (
+      <div>
+        <h2>{p.titulos.condiciones}</h2>
+        {p.condiciones.map((t) => (
+          <p>{t}</p>
+        ))}
+      </div>
+    )}
+  </div>
+</section>

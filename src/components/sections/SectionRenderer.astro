@@ -16,6 +16,7 @@ import Exterior from "./Exterior.astro";
 import Cierre from "./Cierre.astro";
 import Cabecera from "./Cabecera.astro";
 import Cinta from "./Cinta.astro";
+import Plan from "./Plan.astro";
 import Texto from "./Texto.astro";
 
 interface Props {
@@ -49,6 +50,8 @@ const { sections } = Astro.props;
       return <Cinta {...section} />;
     case "cabecera":
       return <Cabecera {...section} headingLevel={headingLevel} />;
+    case "plan":
+      return <Plan {...section} headingLevel={headingLevel} />;
     case "texto":
       return <Texto {...section} headingLevel={headingLevel} />;
   }

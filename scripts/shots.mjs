@@ -1,14 +1,12 @@
-// Capturas de evidencia en 390px (móvil) y 1440px (escritorio) de todas las páginas estáticas de dist/client/.
+// Capturas de evidencia en 390px (móvil) y 1440px (escritorio) de todas las páginas públicas.
 // El panel /admin necesita servidor y sesión: no sale aquí.
 // Uso: npm run build && npm run shots   → archivos en screenshots/<fecha>/
 // Usa Chrome instalado; si no existe, Chromium de Playwright (npx playwright install chromium).
-import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
-import { mkdirSync, readdirSync, statSync, existsSync } from "node:fs";
-import { extname, join, normalize, relative } from "node:path";
+import { mkdirSync } from "node:fs";
+import { join } from "node:path";
 import { chromium } from "@playwright/test";
+import { levantar, paginas } from "./servidor-local.mjs";
 
-const DIST = "dist/client";
 const PORT = 4322;
 const BASE = `http://localhost:${PORT}`;
 const WIDTHS = [
@@ -16,42 +14,12 @@ const WIDTHS = [
   { name: "1440", width: 1440, height: 900 },
 ];
 
-if (!existsSync(DIST)) {
-  console.error("No existe dist/. Corre primero: npm run build");
-  process.exit(1);
-}
-
-const routes = [];
-(function walk(dir) {
-  for (const n of readdirSync(dir)) {
-    const p = join(dir, n);
-    if (statSync(p).isDirectory()) walk(p);
-    else if (n === "index.html") routes.push("/" + relative(DIST, dir).split("\\").join("/"));
-  }
-})(DIST);
-const paths = routes.map((r) => (r === "/" ? "/" : r.replace(/^\/+/, "/") + "/"));
-
-// Servidor estático mínimo: el adaptador de Vercel no trae `astro preview`.
-const TIPOS = {
-  ".html": "text/html; charset=utf-8",
-  ".css": "text/css",
-  ".js": "text/javascript",
-  ".webp": "image/webp",
-  ".png": "image/png",
-  ".svg": "image/svg+xml",
-  ".woff2": "font/woff2",
-};
-const server = createServer(async (req, res) => {
-  const ruta = normalize(decodeURIComponent(new URL(req.url, BASE).pathname));
-  const archivo = join(DIST, extname(ruta) ? ruta : join(ruta, "index.html"));
-  try {
-    const datos = await readFile(archivo);
-    res.writeHead(200, { "content-type": TIPOS[extname(archivo)] ?? "application/octet-stream" });
-    res.end(datos);
-  } catch {
-    res.writeHead(404).end();
-  }
-}).listen(PORT);
+const server = await levantar(PORT);
+// La página de un plan se arma con el panel: se captura la primera que enlace el catálogo.
+const plan = /href="(\/destinos\/[a-z0-9-]+)"/.exec(
+  await (await fetch(`${BASE}/destinos`)).text(),
+)?.[1];
+const paths = [...paginas, "/no-existe", ...(plan ? [plan] : [])];
 
 const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
 const out = join("screenshots", stamp);
@@ -97,3 +65,4 @@ try {
   await browser?.close();
   server.close();
 }
+process.exit();

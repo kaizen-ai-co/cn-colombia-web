@@ -18,6 +18,7 @@ const { id, heading, intro, items } = Astro.props;
       {items.map((s) => (
         <li class="servicio">
           <Imagen {...s.imagen} />
+          {s.imagen.aviso && <p class="ficha__aviso">{s.imagen.aviso}</p>}
           <span class="servicio__icono">
             <Icono nombre={s.icono} />
           </span>

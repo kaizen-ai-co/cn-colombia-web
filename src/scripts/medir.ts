@@ -30,6 +30,7 @@ if (q.has("utm_source")) {
 const utm = JSON.parse(leer("cn-utm") ?? "{}");
 
 export const medir = async (tipo: "pagina" | "inicia" | "abre") => {
+  if (q.has("borrador")) return; // revisar el borrador no es una visita
   try {
     const r = await fetch("/api/evento", {
       method: "POST",
