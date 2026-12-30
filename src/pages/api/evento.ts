@@ -45,7 +45,9 @@ export const POST: APIRoute = async (ctx) => {
       const { contenido } = await contenidoPublicado();
       if (!contenido.planes.some((p) => p.visible && p.id === plan)) return nada();
     } else if (!PAGINAS.has(pagina)) return nada();
-    // En la web publicada no se cuenta al equipo; en la vista previa sí, para poder probar.
+    // La vista previa comparte la base con la web oficial: no suma visitas.
+    if (process.env.VERCEL_ENV === "preview") return nada();
+    // En la web oficial no se cuenta al equipo.
     if (process.env.VERCEL_ENV === "production" && (await usuarioActual(ctx.cookies))) {
       return nada();
     }

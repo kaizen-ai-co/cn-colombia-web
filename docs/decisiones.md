@@ -22,5 +22,5 @@
 - [ ] Marca oficial de Kaizen: colores hex, tipografías, radios y logo SVG → `src/styles/tokens.css`.
 - [ ] Umbrales definitivos de rendimiento y accesibilidad (Lucas) → `docs/calidad.md`.
 - [ ] Mover el repo a la organización de GitHub de Kaizen cuando haya acceso.
-- [ ] Santiago: aprobar alcance, precio y fecha del panel antes de llevarlo a la web publicada.
+- [x] 30/12/2026: Santiago pidió el panel en la web de CN y Lucas pidió publicarlo. La vista previa y la web oficial comparten la misma base.
 - [ ] Asesoría legal del cliente: incluir la medición de visitas y el registro de cuentas en la política de datos.

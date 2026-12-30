@@ -54,10 +54,12 @@ const titulo = faltan.length
     <link rel="icon" href="/favicon.png" type="image/png" />
   </head>
   <body class:list={["adm", !datos && "adm--entrada"]}>
-    <p class="adm-aviso">
-      <span class="estado estado--prototipo">{textos.estado}</span>
-      {textos.aviso}
-    </p>
+    {process.env.VERCEL_ENV !== "production" && (
+      <p class="adm-aviso">
+        <span class="estado estado--prototipo">{textos.estado}</span>
+        {textos.aviso}
+      </p>
+    )}
     {datos ? (
       <PanelAdmin
         client:load

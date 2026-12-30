@@ -1,7 +1,7 @@
 {
   "titulo": "Panel de CN Colombia",
-  "estado": "En pruebas",
-  "aviso": "Versión de prueba. Las cifras y los cambios son solo de esta vista previa.",
+  "estado": "Vista previa",
+  "aviso": "Usa los mismos datos de la web oficial: lo que publique aquí también sale allá.",
   "logoAlt": "CN Colombia Viajes y Turismo",
   "entrada": {
     "titulo": "Panel de la agencia",
