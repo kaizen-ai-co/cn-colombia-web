@@ -25,12 +25,16 @@ type Ficha = {
   nonce?: string;
   email?: string;
   email_verified?: boolean;
+  /** Dominio de la empresa. Google solo lo manda en cuentas de Workspace. */
+  hd?: string;
 };
 
 const leer = <T>(parte: string) => JSON.parse(Buffer.from(parte, "base64url").toString()) as T;
 
-/** Correo verificado de una ficha firmada por Google, o null si algo no cuadra. */
-export async function correoDe(ficha: string, nonce: string): Promise<string | null> {
+export type Cuenta = { correo: string; empresa: string | null };
+
+/** Cuenta verificada de una ficha firmada por Google, o null si algo no cuadra. */
+export async function cuentaDe(ficha: string, nonce: string): Promise<Cuenta | null> {
   const [cabecera, datos, firma] = ficha.split(".");
   if (!cabecera || !datos || !firma || !nonce) return null;
   const { alg, kid } = leer<{ alg?: string; kid?: string }>(cabecera);
@@ -58,5 +62,7 @@ export async function correoDe(ficha: string, nonce: string): Promise<string | n
     (f.exp ?? 0) * 1000 > Date.now() &&
     f.nonce === nonce &&
     f.email_verified === true;
-  return valida && f.email ? f.email.toLowerCase() : null;
+  return valida && f.email
+    ? { correo: f.email.toLowerCase(), empresa: f.hd?.toLowerCase() ?? null }
+    : null;
 }

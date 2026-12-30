@@ -17,6 +17,7 @@
 | 30/12/2026 (Lucas)    | Contenido editable desde `/admin` | Borrador, publicación e historial en Postgres. Las páginas públicas se arman en el servidor con caché de segundos y, sin base, usan el contenido del repo. Los campos nuevos del esquema deben llevar valor por defecto para poder leer lo ya guardado | `src/contenido/`, `src/servidor/contenido.ts`      |
 | 30/12/2026 (Lucas)    | Cuatro niveles de acceso          | Lector ve métricas; asesor crea links; editor publica catálogo y páginas; administrador maneja contacto, textos legales y accesos                                                                                                                      | `src/servidor/sesion.ts`                           |
 | 30/12/2026            | Clientes en el panel              | El servidor llama al CRM de Kaizen con una credencial por nivel (el asesor usa la del editor); el navegador nunca la recibe. La consola sigue para aprobar mensajes, viajes y abonos                                                                   | `src/servidor/crm.ts`, `src/panel/Clientes.tsx`    |
+| 30/12/2026 (Lucas)    | Acceso por empresa                | Una fila «@dominio» en Accesos deja entrar a todas las cuentas de esa empresa. Se comprueba con el dato `hd` que firma Google, nunca como administrador; la fila de una persona manda sobre la de su empresa                                           | `src/servidor/sesion.ts`                           |
 
 ## Pendientes
 

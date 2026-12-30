@@ -85,13 +85,14 @@
   },
   "accesos": {
     "titulo": "Cuentas con acceso",
-    "texto": "Quien no esté aquí no entra, aunque tenga cuenta de Google. Los cambios se aplican de inmediato.",
-    "correo": "Correo de Google",
+    "texto": "Quien no esté aquí no entra, aunque tenga cuenta de Google. Los cambios se aplican de inmediato. Para abrirle a toda una empresa, escriba solo su dominio, como @empresa.com. Si además agrega el correo de una persona, vale el nivel de esa persona.",
+    "correo": "Correo de Google o dominio de la empresa",
     "nivel": "Nivel de acceso",
     "agregar": "Agregar",
     "quitar": "Quitar",
     "confirmar": "¿Quitar el acceso a {correo}?",
     "propio": "Es su cuenta",
+    "empresa": "todas las cuentas",
     "niveles": [
       {
         "id": "administrador",
@@ -391,6 +392,7 @@
     "repetido": "Ya existe un link con esa campaña, lugar y anuncio.",
     "correo": "Escriba un correo válido que no esté en la lista.",
     "propio": "No puede cambiar su propio acceso.",
+    "empresa": "Una empresa completa no puede ser administradora. Dé ese nivel persona por persona.",
     "servidor": "No se pudo completar. Intente de nuevo.",
     "crm-apagado": "Esta sección se activa cuando se conecte el CRM de Kaizen. Las demás secciones ya funcionan.",
     "crm": "El CRM no respondió bien. Intente de nuevo en un momento.",

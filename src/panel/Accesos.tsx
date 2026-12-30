@@ -2,6 +2,7 @@ import { useState } from "react";
 import { pedir, textos, type Acceso } from "./datos";
 
 const t = textos.accesos;
+const esEmpresa = (correo: string) => correo.trim().startsWith("@");
 
 interface Props {
   accesos: Acceso[];
@@ -28,11 +29,15 @@ export default function Accesos({ accesos, yo, alCambiar }: Props) {
       setOcupado(false);
     }
   };
-  const opciones = t.niveles.map((n) => (
-    <option key={n.id} value={n.id}>
-      {n.nombre}
-    </option>
-  ));
+  /** Una empresa completa no puede quedar como administradora. */
+  const opciones = (de: string) =>
+    t.niveles
+      .filter((n) => n.id !== "administrador" || !esEmpresa(de))
+      .map((n) => (
+        <option key={n.id} value={n.id}>
+          {n.nombre}
+        </option>
+      ));
 
   return (
     <section className="adm-caja">
@@ -52,13 +57,16 @@ export default function Accesos({ accesos, yo, alCambiar }: Props) {
             type="email"
             autoComplete="off"
             value={correo}
-            onChange={(e) => setCorreo(e.target.value)}
+            onChange={(e) => {
+              setCorreo(e.target.value);
+              if (esEmpresa(e.target.value) && nivel === "administrador") setNivel("lector");
+            }}
           />
         </label>
         <label>
           {t.nivel}
           <select value={nivel} onChange={(e) => setNivel(e.target.value)}>
-            {opciones}
+            {opciones(correo)}
           </select>
         </label>
         <p className="error" role="alert">
@@ -79,7 +87,10 @@ export default function Accesos({ accesos, yo, alCambiar }: Props) {
       <ul className="adm-links">
         {accesos.map((a) => (
           <li key={a.correo} className="adm-acceso">
-            <strong>{a.correo}</strong>
+            <strong>
+              {a.correo}
+              {esEmpresa(a.correo) && <span className="adm-ayuda"> · {t.empresa}</span>}
+            </strong>
             {a.correo === yo ? (
               <span className="adm-ayuda">
                 {t.niveles.find((n) => n.id === a.nivel)?.nombre} · {t.propio}
@@ -94,7 +105,7 @@ export default function Accesos({ accesos, yo, alCambiar }: Props) {
                     void guardar("PATCH", { correo: a.correo, nivel: e.target.value })
                   }
                 >
-                  {opciones}
+                  {opciones(a.correo)}
                 </select>
                 <button
                   type="button"

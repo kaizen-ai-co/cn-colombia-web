@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
-import { correoDe } from "@/servidor/google";
-import { abrirSesion, json, mismoSitio, nivelDe } from "@/servidor/sesion";
+import { cuentaDe } from "@/servidor/google";
+import { abrirSesion, json, mismoSitio, accesoDe } from "@/servidor/sesion";
 
 export const prerender = false;
 
@@ -37,10 +37,11 @@ export const POST: APIRoute = async (ctx) => {
     if (!mismoSitio(ctx) || !estado || d.state !== estado || typeof d.id_token !== "string") {
       return ir("fallo");
     }
-    const correo = await correoDe(d.id_token, nonce);
-    if (!correo) return ir("fallo");
-    if (!(await nivelDe(correo))) return ir("sin-acceso");
-    await abrirSesion(ctx.cookies, correo);
+    const cuenta = await cuentaDe(d.id_token, nonce);
+    if (!cuenta) return ir("fallo");
+    const acceso = await accesoDe(cuenta);
+    if (!acceso) return ir("sin-acceso");
+    await abrirSesion(ctx.cookies, cuenta.correo, acceso);
     return ir();
   } catch (e) {
     console.error(e);

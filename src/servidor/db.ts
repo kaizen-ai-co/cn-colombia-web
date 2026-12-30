@@ -60,6 +60,11 @@ create table if not exists fotos (
   primary key (id, ancho)
 );
 do $$ begin
+  -- Quien entra por el dominio de su empresa no tiene fila propia: aquí queda su correo.
+  if not exists (select 1 from pg_attribute where attrelid = 'sesiones'::regclass
+                 and attname = 'persona' and not attisdropped) then
+    alter table sesiones add column persona text;
+  end if;
   -- Las bases creadas antes del nivel «asesor» todavía lo rechazan.
   if not exists (select 1 from pg_constraint where conrelid = 'accesos'::regclass
                  and conname = 'accesos_nivel_check' and pg_get_constraintdef(oid) like '%asesor%') then

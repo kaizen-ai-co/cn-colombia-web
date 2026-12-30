@@ -15,7 +15,7 @@ const cambiar = (tarea: (c: PoolClient, correo: string, nivel: string) => Promis
     const correo = String(d.correo ?? "")
       .trim()
       .toLowerCase();
-    if (correo.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
+    if (correo.length > 254 || !/^[^\s@]*@[^\s@]+\.[^\s@]+$/.test(correo)) {
       throw new Rechazo("correo");
     }
     if (correo === u.correo) throw new Rechazo("propio");
@@ -31,12 +31,14 @@ const cambiar = (tarea: (c: PoolClient, correo: string, nivel: string) => Promis
     return listarAccesos();
   });
 
-const validar = (nivel: string) => {
+/** «@empresa.com» abre a toda la empresa, pero nunca como administrador: eso se da por persona. */
+const validar = (correo: string, nivel: string) => {
   if (!(NIVELES as readonly string[]).includes(nivel)) throw new Rechazo("datos");
+  if (correo.startsWith("@") && nivel === "administrador") throw new Rechazo("empresa");
 };
 
 export const POST = cambiar(async (c, correo, nivel) => {
-  validar(nivel);
+  validar(correo, nivel);
   const r = await c.query(
     "insert into accesos (correo, nivel) values ($1, $2) on conflict do nothing",
     [correo, nivel],
@@ -45,7 +47,7 @@ export const POST = cambiar(async (c, correo, nivel) => {
 });
 
 export const PATCH = cambiar(async (c, correo, nivel) => {
-  validar(nivel);
+  validar(correo, nivel);
   await c.query("update accesos set nivel = $2 where correo = $1", [correo, nivel]);
 });
 
