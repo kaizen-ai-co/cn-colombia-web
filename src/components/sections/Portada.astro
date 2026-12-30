@@ -1,7 +1,7 @@
 ---
 import type { z } from "astro/zod";
 import type { portadaSchema } from "@/content/schemas";
-import { site } from "@/content/site";
+import { registroPolitica, site } from "@/content/site";
 import Estado from "@/components/ui/Estado.astro";
 import Imagen from "@/components/ui/Imagen.astro";
 import Icono from "@/components/ui/Icono.astro";
@@ -10,6 +10,7 @@ type Props = z.infer<typeof portadaSchema> & { headingLevel?: 1 | 2 };
 const { id, heading, intro, imagen, pie, cotizar, headingLevel = 1 } = Astro.props;
 const Titulo = headingLevel === 1 ? "h1" : "h2";
 const wa = site.whatsapp;
+const { registro } = site;
 ---
 
 <section class="portada portada--plena" id={id} aria-labelledby={`${id}-titulo`}>
@@ -33,6 +34,9 @@ const wa = site.whatsapp;
       data-conector={wa.conector}
       data-listo={wa.listo}
       data-abrir={wa.abrir}
+      data-politica={registroPolitica}
+      data-falta-nombre={registroPolitica && registro.nombre.falta}
+      data-falta-celular={registroPolitica && registro.celular.falta}
       novalidate
       aria-labelledby="cotizar-titulo"
     >
@@ -68,11 +72,37 @@ const wa = site.whatsapp;
           </select>
         </div>
       </div>
+      {registroPolitica && (
+        <div class="expres__campos expres__campos--contacto">
+          <div class="campo">
+            <label for="cotizar-nombre">{registro.nombre.label}</label>
+            <input id="cotizar-nombre" name="nombre" autocomplete="name" maxlength="160" />
+          </div>
+          <div class="campo">
+            <label for="cotizar-celular">{registro.celular.label}</label>
+            <input
+              id="cotizar-celular"
+              name="celular"
+              type="tel"
+              autocomplete="tel"
+              maxlength="30"
+              aria-describedby="cotizar-celular-ayuda"
+            />
+            <small id="cotizar-celular-ayuda">{registro.celular.ayuda}</small>
+          </div>
+          <input type="text" name="trampa" tabindex="-1" autocomplete="off" hidden />
+        </div>
+      )}
       <div class="expres__pie">
         <label class="consentimiento">
           <input type="checkbox" name="acepto" />
           <span>{cotizar.consentimiento}</span>
         </label>
+        {registroPolitica && (
+          <a class="enlace-politica" href={registro.politica.href} target="_blank">
+            {registro.politica.label}
+          </a>
+        )}
         <button class="boton boton--verde" type="submit">
           {cotizar.enviar}
         </button>

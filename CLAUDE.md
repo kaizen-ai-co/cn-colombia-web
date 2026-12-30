@@ -12,14 +12,16 @@ Plantilla de Kaizen para webs de clientes y demos comerciales. Responde en espa�
 
 ## Comandos
 
-| Comando            | Qué hace                                                                        |
-| ------------------ | ------------------------------------------------------------------------------- |
-| `npm run dev`      | Servidor en http://localhost:4321 (launch: `kaizen-dev`)                        |
-| `npm run check`    | typecheck + lint + contraste + licencias + build + enlaces internos             |
-| `npm run shots`    | Capturas 390px y 1440px de todas las páginas en `screenshots/` (requiere build) |
-| `npm run contrast` | Contraste WCAG AA de los pares de `tokens.css`                                  |
-| `npm run og`       | Regenera `public/og-default.png` con nombre y tokens de marca                   |
-| `npm run format`   | Prettier en todo el repo                                                        |
+| Comando                  | Qué hace                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------- |
+| `npm run dev`            | Servidor en http://localhost:4321 (launch: `kaizen-dev`)                        |
+| `npm run check`          | typecheck + lint + pruebas + contraste + licencias + build + enlaces internos   |
+| `npm run shots`          | Capturas 390px y 1440px de todas las páginas en `screenshots/` (requiere build) |
+| `npm test`               | Pruebas de la función `/api/cotizacion` (sin internet)                          |
+| `npm run test:navegador` | Globo y caja de cotización en Chromium                                          |
+| `npm run contrast`       | Contraste WCAG AA de los pares de `tokens.css`                                  |
+| `npm run og`             | Regenera `public/og-default.png` con nombre y tokens de marca                   |
+| `npm run format`         | Prettier en todo el repo                                                        |
 
 Hooks (`.claude/settings.json`): Prettier sobre cada archivo editado; al editar `src/content/`
 se valida el esquema y, si falla, corrígelo en el mismo turno; al terminar un turno con cambios,

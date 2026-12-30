@@ -51,6 +51,21 @@
     "listo": "Mensaje listo.",
     "abrir": "Abrir WhatsApp con su solicitud"
   },
+  "registro": {
+    "nombre": {
+      "label": "Su nombre",
+      "falta": "su nombre"
+    },
+    "celular": {
+      "label": "Su celular",
+      "ayuda": "Si es de otro país, escríbalo con + y el indicativo.",
+      "falta": "un celular válido"
+    },
+    "politica": {
+      "label": "Leer la política de datos",
+      "href": "/politica-de-datos"
+    }
+  },
   "movimiento": {
     "reducir": "Reducir animaciones",
     "activar": "Activar animaciones",
