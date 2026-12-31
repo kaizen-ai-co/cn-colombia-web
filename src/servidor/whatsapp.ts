@@ -4,7 +4,7 @@ import { Rechazo, type Usuario } from "./sesion";
 
 /**
  * Conexión del WhatsApp de CN. La hace la web de Kaizen, que tiene la app aprobada por Meta; aquí
- * solo se consulta el número de CN y se piden enlaces. La clave vive en Vercel, abre solo lo de CN
+ * solo se consulta el número de CN y se piden enlaces. La clave vive en el servidor, abre solo lo de CN
  * y nunca llega al navegador.
  */
 const direccion = () => {
@@ -29,7 +29,7 @@ async function llamar(metodo: "GET" | "POST"): Promise<{ base: string; datos: Ob
   if (!base || !clave) throw new Rechazo("whatsapp-apagado", 503);
   const r = await fetch(`${base}/api/whatsapp/cliente`, {
     method: metodo,
-    redirect: "error",
+    redirect: "manual", // Cloudflare no admite "error"; un 3xx cae como fallo abajo
     signal: AbortSignal.timeout(10000),
     headers: { authorization: `Bearer ${clave}`, accept: "application/json" },
   }).catch(() => null);

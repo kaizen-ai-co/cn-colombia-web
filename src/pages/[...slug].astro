@@ -46,9 +46,9 @@ Astro.response.headers.set(
   "Cache-Control",
   pideBorrador || !firme ? "private, no-store" : "public, max-age=0, must-revalidate",
 );
-// Vercel guarda la página unos segundos: publicar se nota en menos de un minuto.
+// El servidor guarda la página unos segundos: publicar se nota en menos de un minuto.
 if (firme && !pideBorrador)
-  Astro.response.headers.set("Vercel-CDN-Cache-Control", "s-maxage=20, stale-while-revalidate=30");
+  Astro.response.headers.set("CDN-Cache-Control", "s-maxage=20, stale-while-revalidate=30");
 ---
 
 <BaseLayout

@@ -11,7 +11,7 @@
     "sinAcceso": "Su correo no está en la lista. Pida acceso a quien administra el panel o continúe con otra cuenta.",
     "fallo": "No se pudo entrar con Google. Intente de nuevo.",
     "configurarTitulo": "Falta configurar el panel",
-    "configurar": "Todavía faltan estos datos en Vercel:",
+    "configurar": "Todavía faltan estos datos en Cloudflare:",
     "base": "La base de datos",
     "claves": "El identificador de Google",
     "caida": "No se pudo abrir la base de datos. Intente de nuevo en un momento."

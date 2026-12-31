@@ -5,7 +5,15 @@ import jsxA11y from "eslint-plugin-jsx-a11y-x";
 
 export default [
   {
-    ignores: [".vercel/", "dist/", ".astro/", "node_modules/", "screenshots/", ".playwright-mcp/"],
+    ignores: [
+      ".wrangler/",
+      ".vercel/",
+      "dist/",
+      ".astro/",
+      "node_modules/",
+      "screenshots/",
+      ".playwright-mcp/",
+    ],
   },
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,
