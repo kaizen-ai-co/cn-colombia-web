@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import pg from "pg";
 
 /** Base de datos del panel. Las tablas se crean solas la primera vez que se usa. */
@@ -83,14 +84,35 @@ create table if not exists crm_cambios (
 create table if not exists sales (dia date primary key, sal text not null);
 `;
 
-let pool: pg.Pool | undefined;
-let lista: Promise<unknown> | undefined;
+/**
+ * En Cloudflare una conexión solo sirve para la visita que la abrió: cada una usa la suya. En los
+ * demás servidores se comparte entre visitas.
+ */
+type Conexion = { pool?: pg.Pool; lista?: Promise<unknown> };
+const comun: Conexion = {};
+const propia = new AsyncLocalStorage<Conexion>();
+const conexion = () => propia.getStore() ?? comun;
+let tablasListas = false;
+
+/** Atiende una visita con su propia conexión y la cierra después de responder. */
+export async function conConexionPropia<T>(
+  tarea: () => Promise<T>,
+  esperar: (p: Promise<unknown>) => void,
+): Promise<T> {
+  const mia: Conexion = {};
+  try {
+    return await propia.run(mia, tarea);
+  } finally {
+    if (mia.pool) esperar(mia.pool.end().catch(() => {}));
+  }
+}
 
 export const hayBase = () => Boolean(process.env.DATABASE_URL);
 
 const abrir = () => {
-  if (!pool) {
-    pool = new pg.Pool({
+  const actual = conexion();
+  if (!actual.pool) {
+    actual.pool = new pg.Pool({
       connectionString: process.env.DATABASE_URL,
       max: 3,
       idleTimeoutMillis: 5000,
@@ -98,9 +120,9 @@ const abrir = () => {
       query_timeout: 15_000,
     });
     // Una conexión inactiva que el proveedor cierra no debe tumbar el servidor.
-    pool.on("error", (e) => console.error("Conexión de base cerrada:", e.message));
+    actual.pool.on("error", (e) => console.error("Conexión de base cerrada:", e.message));
   }
-  return pool;
+  return actual.pool;
 };
 
 /** El candado evita que dos servidores que arrancan a la vez creen las tablas al tiempo. */
@@ -110,11 +132,15 @@ const crearTablas = () =>
     await c.query(ESQUEMA);
   });
 
-const preparar = () =>
-  (lista ??= crearTablas().catch((e) => {
-    lista = undefined; // el próximo intento vuelve a probar
+const preparar = async () => {
+  if (tablasListas) return;
+  const actual = conexion();
+  await (actual.lista ??= crearTablas().catch((e) => {
+    actual.lista = undefined; // el próximo intento vuelve a probar
     throw e;
   }));
+  tablasListas = true;
+};
 
 export async function consultar<T extends pg.QueryResultRow>(
   sql: string,

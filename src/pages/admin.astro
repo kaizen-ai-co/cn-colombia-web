@@ -3,7 +3,7 @@
 import "@/styles/global.css";
 import "@/styles/admin.css";
 import { fotosBase } from "@/contenido/base";
-import { site } from "@/content/site";
+import { esOficial, site } from "@/content/site";
 import PanelAdmin from "@/panel/PanelAdmin";
 import { textos } from "@/panel/datos";
 import { listarAccesos } from "@/servidor/accesos";
@@ -54,7 +54,7 @@ const titulo = faltan.length
     <link rel="icon" href="/favicon.png" type="image/png" />
   </head>
   <body class:list={["adm", !datos && "adm--entrada"]}>
-    {process.env.VERCEL_ENV !== "production" && (
+    {!esOficial(Astro.url) && (
       <p class="adm-aviso">
         <span class="estado estado--prototipo">{textos.estado}</span>
         {textos.aviso}

@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import type { APIRoute } from "astro";
+import { esOficial } from "@/content/site";
 import { textos } from "@/panel/datos";
 import { contenidoPublicado } from "@/servidor/contenido";
 import { consultar, hayBase } from "@/servidor/db";
@@ -45,12 +46,11 @@ export const POST: APIRoute = async (ctx) => {
       const { contenido } = await contenidoPublicado();
       if (!contenido.planes.some((p) => p.visible && p.id === plan)) return nada();
     } else if (!PAGINAS.has(pagina)) return nada();
-    // La vista previa comparte la base con la web oficial: no suma visitas.
-    if (process.env.VERCEL_ENV === "preview") return nada();
+    // Una dirección de prueba comparte la base con la web oficial: no suma visitas.
+    const oficial = esOficial(ctx.url);
+    if (!oficial && !import.meta.env.DEV) return nada();
     // En la web oficial no se cuenta al equipo.
-    if (process.env.VERCEL_ENV === "production" && (await usuarioActual(ctx.cookies))) {
-      return nada();
-    }
+    if (oficial && (await usuarioActual(ctx.cookies))) return nada();
 
     const utm = (d.utm ?? {}) as Record<string, unknown>;
     const ids = textos.plataformas

@@ -23,6 +23,7 @@
     "check": "npm run typecheck && npm run lint && npm run contrast && npm run licencias && npm run build && npm run links"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "14.4.11",
     "@astrojs/react": "7.1.9",
     "@astrojs/vercel": "12.0.3",
     "@tailwindcss/vite": "4.3.5",
@@ -34,6 +35,7 @@
     "react-dom": "19.1.10",
     "tailwind-merge": "3.7.1",
     "tailwindcss": "4.3.5",
+    "wrangler": "4.177.0",
     "zod": "4.6.7"
   },
   "devDependencies": {

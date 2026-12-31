@@ -4,7 +4,7 @@ import { Rechazo, type Nivel, type Usuario } from "./sesion";
 
 /**
  * Conexión con el CRM de Kaizen. El servidor le habla con una credencial por nivel, que vive en
- * Vercel y nunca llega al navegador. El CRM vuelve a revisar el permiso y solo entrega datos de CN.
+ * el servidor y nunca llega al navegador. El CRM vuelve a revisar el permiso y solo entrega datos de CN.
  */
 const NEGOCIO = "cn-colombia";
 const POR_PAGINA = 25;
@@ -43,7 +43,7 @@ async function llamar(nivel: Nivel, ruta: string, metodo = "GET", datos?: Objeto
   if (!base || !clave) throw new Rechazo("crm-apagado", 503);
   const r = await fetch(`${base}/${ruta}`, {
     method: metodo,
-    redirect: "error",
+    redirect: "manual", // Cloudflare no admite "error"; un 3xx cae como fallo abajo
     signal: AbortSignal.timeout(10000),
     headers: {
       authorization: `Bearer ${clave}`,

@@ -24,7 +24,7 @@ const leer = async (ruta) => {
   return leidas.get(ruta);
 };
 const esArchivo = (ruta) => {
-  const f = join(".vercel/output/static", decodeURIComponent(ruta));
+  const f = join("dist/client", decodeURIComponent(ruta));
   return existsSync(f) && statSync(f).isFile();
 };
 

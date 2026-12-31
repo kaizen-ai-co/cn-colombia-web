@@ -70,6 +70,8 @@ const servidor = spawn("npx", ["astro", "dev", "--host", "127.0.0.1", "--port", 
   detached: true,
   env: {
     ...process.env,
+    CLOUDFLARE_INCLUDE_PROCESS_ENV: "true", // pasa estas variables al motor de Cloudflare
+    ASTRO_DEV_BACKGROUND: "0",
     GOOGLE_CLIENT_ID: "prueba",
     CRM_URL: `http://127.0.0.1:${crm.address().port}`,
     CRM_TOKEN_LECTOR: CLAVES.lector,

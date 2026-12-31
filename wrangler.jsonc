@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Web y panel de CN en Cloudflare Workers. Las claves NO van aquí (el repositorio es público):
+  // se cargan como secretos en el panel de Cloudflare. Nombres en `.env.example`.
+  "name": "cn-colombia-web",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "vars": {
+    // Identificador público: Google lo muestra en la dirección de la pantalla de ingreso.
+    "GOOGLE_CLIENT_ID": "11178782273-mktq9klet10oc9m7fhd0g9ed0vq2asvg.apps.googleusercontent.com",
+  },
+}
