@@ -55,3 +55,7 @@ sitio (`/api/admin/crm/`); el servidor llama al CRM con la credencial del nivel 
 enciende al cargar `CRM_URL` y las tres `CRM_TOKEN_*` en Vercel, solo en producción y nunca con el
 prefijo `PUBLIC_`. El asesor usa la misma credencial del editor. Quién hizo cada cambio queda en la tabla `crm_cambios`. `npm run test:crm` la prueba
 contra un CRM ficticio.
+
+La sección «WhatsApp» solo la ve quien administra. Consulta y conecta el número de CN por la web de Kaizen
+(`/api/whatsapp/cliente`), con una clave que solo abre lo de CN. Se enciende al cargar en Vercel, solo en
+producción, `WHATSAPP_PANEL_URL` y `WHATSAPP_PANEL_CLAVE`. Quién pidió cada enlace queda en `crm_cambios`.

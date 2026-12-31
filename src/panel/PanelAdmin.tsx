@@ -4,6 +4,7 @@ import Clientes from "./Clientes";
 import { textos, type Acceso, type LinkPauta } from "./datos";
 import Links from "./Links";
 import Metricas from "./Metricas";
+import WhatsApp from "./WhatsApp";
 import type { Foto } from "@/contenido/esquema";
 import Editor from "./Editor";
 import { useEditor } from "./editor/useEditor";
@@ -31,7 +32,7 @@ export default function PanelAdmin({ logo, base, usuario, fotosBase, ...inicial 
   const editor = useEditor(edita);
   const secciones = (Object.keys(textos.secciones) as Seccion[]).filter((s) => {
     if (s === "catalogo" || s === "paginas") return EDITA.includes(usuario.nivel);
-    return s !== "accesos" || usuario.nivel === "administrador";
+    return (s !== "accesos" && s !== "whatsapp") || usuario.nivel === "administrador";
   });
   const salir = async () => {
     if (editor.cambios && !confirm(textos.editor.barra.confirmarRecargar)) return;
@@ -81,6 +82,7 @@ export default function PanelAdmin({ logo, base, usuario, fotosBase, ...inicial 
           />
         )}
         {seccion === "clientes" && <Clientes nivel={usuario.nivel} />}
+        {seccion === "whatsapp" && <WhatsApp />}
         {seccion === "accesos" && (
           <Accesos accesos={accesos} yo={usuario.correo} alCambiar={setAccesos} />
         )}

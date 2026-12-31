@@ -23,6 +23,7 @@
     "paginas": "Páginas",
     "links": "Links de pauta",
     "clientes": "Clientes",
+    "whatsapp": "WhatsApp",
     "accesos": "Accesos"
   },
   "filtros": {
@@ -97,7 +98,7 @@
       {
         "id": "administrador",
         "nombre": "Administrador",
-        "detalle": "Hace todo: también cambia el contacto y los textos legales, ve los teléfonos de los clientes y maneja las cuentas."
+        "detalle": "Hace todo: también cambia el contacto y los textos legales, ve los teléfonos de los clientes, conecta el WhatsApp y maneja las cuentas."
       },
       {
         "id": "editor",
@@ -399,7 +400,46 @@
     "crm-duda": "Se cortó la conexión y no sabemos si el cambio quedó. Actualice antes de repetirlo.",
     "cliente": "Ese cliente ya no está en el CRM.",
     "cambio": "Otra persona cambió este cliente. Actualice y vuelva a intentarlo.",
-    "ritmo": "Hay muchas consultas seguidas. Espere un minuto."
+    "ritmo": "Hay muchas consultas seguidas. Espere un minuto.",
+    "whatsapp-apagado": "Aquí se conectará el WhatsApp de la agencia con su asistente. Kaizen todavía no ha activado esta sección.",
+    "whatsapp": "No se pudo consultar la conexión de WhatsApp. Intente de nuevo en un momento.",
+    "whatsapp-conectado": "Ya hay un número conectado. Actualice para verlo.",
+    "whatsapp-tope": "Ya se crearon varios enlaces hoy. Use el último o intente mañana."
+  },
+  "whatsapp": {
+    "conectar": "Conectar el WhatsApp de la agencia",
+    "conectado": "WhatsApp conectado",
+    "texto": "Conecte el número para que el asistente reciba los mensajes. El celular sigue funcionando igual y no hay que entregar claves.",
+    "pasos": [
+      "Actualice WhatsApp Business en el celular de la agencia y téngalo a la mano.",
+      "Cree el enlace y ábralo en un computador.",
+      "Entre con la cuenta de Facebook que administra la agencia.",
+      "Escoja la opción de seguir usando WhatsApp Business y escanee el código con el celular."
+    ],
+    "crear": "Crear enlace de conexión",
+    "abrir": "Abrir la conexión",
+    "listo": "El enlace está listo: vence el {vence} y sirve una sola vez. Al terminar, vuelva aquí y presione «Actualizar».",
+    "pendiente": "Hay un enlace sin usar (vence el {vence}). Si no lo tiene, cree otro y el anterior deja de servir.",
+    "fallo": "El último intento no terminó. El enlace sigue activo (vence el {vence}): puede abrirlo otra vez o crear uno nuevo.",
+    "confirmar": "El enlace anterior dejará de servir. ¿Crear uno nuevo?",
+    "actualizar": "Actualizar",
+    "cargando": "Consultando la conexión…",
+    "numero": "Número",
+    "estado": "Conexión",
+    "envio": "Envío de mensajes",
+    "desde": "Conectado desde",
+    "sinDato": "Sin confirmar",
+    "soporte": "Para cambiar o desconectar el número, escríbale a Kaizen.",
+    "estados": {
+      "configurando": "Terminando de configurar",
+      "activa": "Activa",
+      "atencion": "Necesita revisión"
+    },
+    "envios": {
+      "AVAILABLE": "Puede enviar",
+      "LIMITED": "Limitado por Meta",
+      "BLOCKED": "Bloqueado por Meta"
+    }
   },
   "clientes": {
     "estado": "Estado",
