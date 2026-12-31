@@ -40,6 +40,20 @@ export type PaginaClientes = { clientes: Cliente[]; hayMas: boolean };
 export type Contacto = { nombre: string; telefono: string; contactable: boolean };
 export const ESTADOS_CRM = Object.keys(textos.clientes.estados);
 
+/** Número de WhatsApp de CN en la app de Kaizen, sin identificadores de Meta. */
+export type EstadoWhatsApp = {
+  conexion: {
+    numero: string;
+    nombre: string;
+    estado: string;
+    envio: string;
+    desde: string;
+    problemas: { texto: string; solucion: string }[];
+  } | null;
+  invitacion: { vence: string; vista: boolean; fallo: boolean } | null;
+};
+export type EnlaceWhatsApp = { enlace: string; vence: string };
+
 export const SIN_LINK = "sin-link";
 export const PERIODOS = [7, 30, 90];
 
