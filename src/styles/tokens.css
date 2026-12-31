@@ -9,8 +9,8 @@
   --k-cn-oceano: #4c82aa; /* solo superficies, texto grande y acentos (4,13:1 sobre blanco) */
   --k-cn-oceano-texto: #3a6a8e; /* océano oscurecido para texto: 5,05:1 sobre arena */
   --k-cn-cielo: #9ccbe8;
-  --k-cn-verde: #32cd32; /* pedido del cliente (16/12); texto encima siempre en noche (7,1:1), nunca blanco */
-  --k-cn-verde-claro: #5bdb5b; /* hover del botón verde */
+  --k-cn-verde: #00c7a2; /* pedido de Lucas (30/12); texto encima siempre en noche, nunca blanco (2,2:1) */
+  --k-cn-verde-claro: #33d3b5; /* hover del botón verde */
   --k-cn-pizarra: #2d3e46;
   --k-cn-arena: #f4efe6;
   --k-cn-arena-2: #ebe4d6;
@@ -29,7 +29,7 @@
   --k-color-border: #ebe4d6;
   --k-color-primary: #1c2541;
   --k-color-primary-fg: #ffffff;
-  --k-color-accent: #32cd32;
+  --k-color-accent: #00c7a2;
   --k-color-accent-fg: #1c2541;
   --k-color-focus: #3a6a8e;
   --k-color-danger: #9b2c1f;

@@ -18,6 +18,7 @@
 | 30/12/2026 (Lucas)    | Cuatro niveles de acceso          | Lector ve métricas; asesor crea links; editor publica catálogo y páginas; administrador maneja contacto, textos legales y accesos                                                                                                                      | `src/servidor/sesion.ts`                           |
 | 30/12/2026            | Clientes en el panel              | El servidor llama al CRM de Kaizen con una credencial por nivel (el asesor usa la del editor); el navegador nunca la recibe. La consola sigue para aprobar mensajes, viajes y abonos                                                                   | `src/servidor/crm.ts`, `src/panel/Clientes.tsx`    |
 | 30/12/2026 (Lucas)    | Acceso por empresa                | Una fila «@dominio» en Accesos deja entrar a todas las cuentas de esa empresa. Se comprueba con el dato `hd` que firma Google, nunca como administrador; la fila de una persona manda sobre la de su empresa                                           | `src/servidor/sesion.ts`                           |
+| 30/12/2026 (Lucas)    | Color de acento                   | Pasa de `#32CD32` a `#00C7A2`. El texto encima va siempre en azul noche (6,97:1); en blanco no se lee bien                                                                                                                                             | `src/styles/tokens.css`                            |
 
 ## Pendientes
 
